@@ -1,0 +1,23 @@
+node_modules/
+.env*
+.dev.vars*
+dist/server/
+dist/app.js
+.wrangler/
+.openai/
+
+# Local files and test output
+.DS_Store
+._*
+*.log
+coverage/
+.cache/
+*.tsbuildinfo
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.pem
+*.key
+!.env.example
+!.dev.vars.example

@@ -1,0 +1,8 @@
+name = "devquest-studio"
+main = "dist/server/index.js"
+compatibility_date = "2025-06-01"
+[[d1_databases]]
+binding = "DB"
+database_name = "devquest-studio"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "drizzle"
