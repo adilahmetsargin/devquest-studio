@@ -1,0 +1,23 @@
+.sumLab .langChoice button{padding:6px;font-size:13px}
+.sumLab fieldset{border:0;padding:0;margin:15px 0;min-width:0}
+.sumLab legend,.sumLab label{font-weight:600;line-height:1.5}
+.sumLab fieldset button,.sumLab>button{margin:5px 5px 0 0;min-height:44px;text-align:left;font-size:15px}
+.sumLab fieldset button[aria-pressed=true]{color:#72f7d4;border-color:#6de6c3;background:#173d3d}
+.sumLab button:disabled{opacity:.55}
+.sumLab .between strong{color:#ffcc72}
+.sumLab .between button{margin:0;min-width:48px;min-height:44px}
+.sumLab pre,.sumMap{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace;background:#090f1b;padding:12px;border-radius:10px;color:#a3e5ff}
+.sumLab textarea{width:100%;min-height:92px;margin:8px 0;font-size:16px}
+.sumLab .cm-editor{min-height:185px;font-size:14px}
+.sumLab .cm-scroller{max-height:45dvh}
+.sumLab .sumClock{position:sticky;top:0;display:block;background:#182237;color:#ffd88f;text-align:center;padding:8px;z-index:4}
+.sumArray{display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0}
+.sumArray>div{height:102px;text-align:center;font:14px monospace}
+.sumArray b{display:block;width:48px;padding:10px 0;border:2px solid #36435d;border-radius:10px;font-size:18px;margin-bottom:5px}
+.sumArray .a,.sumMap b{color:#72edc9}
+.sumArray .b{color:#ffb874}
+.sumArray .a b,.sumArray .b b{border-color:currentColor}
+.sumMap b{margin:0 6px}
+.library .sumLab p{font-size:16px;line-height:1.55}
+.sumLab .studio{margin:12px 0}
+.sumLab .tsLine[role=button]{cursor:pointer}

@@ -47,3 +47,8 @@
 .langChoice button[aria-pressed=true]{background:#174439;color:#78f6d2;box-shadow:inset 0 0 0 1px #2b7761}
 .course .mini pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:640px){.studyTabs{grid-template-columns:repeat(6,1fr)}.studyTabs button{grid-column:span 2}.studyTabs button:nth-child(n+4){grid-column:span 3}.library .mini .langChoice{margin:6px 0}}
+
+.tracks.studyTabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.library .sumEntry{margin:14px 0;width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;color:#7ef1d1;background:#143039;border:1px solid #347466;padding:14px}
+.library .sumEntry small{color:#e3efff;font-size:13px}
+@media(max-width:720px){.tracks.studyTabs button:nth-child(n){grid-column:span 2;overflow-wrap:anywhere}}

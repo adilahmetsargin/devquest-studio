@@ -1,0 +1,150 @@
+#Soruyu çözümle|Understand the problem
+İndeks mi değer mi?|Index or value?
+Koddan önce cevabın şeklini belirle. Two Sum sorusunda iki farklı konumdaki sayının toplamı hedef olmalı. Cevapta konumları istiyoruz.|Define the output before coding. Two Sum needs values from distinct positions adding to the target. Return their positions.
+nums = [8, 1, 6]^target = 7^nums[1] + nums[~2~] = 7
+0,1
+1 ve 6 toplamı 7. Soldan sıfırla sayınca 1 ikinci, 6 üçüncü kutuda. Çıktı [1,2].|1 and 6 add to 7. Counting from zero they occupy the second and third slots. Return [1,2].
+Orijinal konumları kaybetmeden çalışmalısın. Sıralama yaparsan her değerin eski indeksini de yanında taşı.|Preserve original positions. If sorting, carry the original index with each value.
+Hangi cevabı döndürürsün?|Which answer should you return?;[1,2];[1,6];[2,3]
+8 hangi indekste?|Where is 8?;0;1;8
+[4,9,1] ve hedef 5 için cevap?|For [4,9,1] and target 5?;[0,2];[4,1];[1,2]
+Geçerli çiftler|Valid pairs
+Bir sayının kendisiyle eşleşmesi ve aynı çifti ters sırayla saymak iki farklı hatadır. İkinci aramayı bir sonraki konumdan başlat.|Pairing a value with itself and counting a reversed pair are different errors. Start the second search one position later.
+for (let i=0; i<n; i++)^  for (let j=~i+1~; j<n; j++)^    check(i, j)
+i,0
+Üç kutu varsa (0,1), (0,2), (1,2) denenir. (1,1) veya (2,1) denenmez.|Three slots give (0,1), (0,2), (1,2). Neither (1,1) nor (2,1) is visited.
+i daima j’den küçük. Bu kural farklı indeksleri garanti eder. İki kutudaki sayılar aynı olabilir.|i is always less than j. This ensures distinct positions. Values in those positions may match.
+n=4 için kaç çift?|How many pairs for n=4?;6;12;16
+[3,3], hedef 6 için geçerli çift?|Valid pair for [3,3], target 6?;[0,1];[0,0];[1,1]
+n=5 ve i=2 için kaç j denenir?|How many j values for n=5 and i=2?;2;3;5
+Sınır durumları|Edge cases
+Normal örnekten sonra yaklaşımını bozabilecek en küçük örneği üret. Geçerli sonuç yoksa bu alıştırmada boş dizi döndürüyoruz.|After a normal case, construct the smallest counterexample. In this exercise return an empty array for no match.
+[3]   target 6 → ~[]~^[3,3] target 6 → [0,1]
+[0],null
+Tek 3 için [0,0] yanlış. İki tane 3 varsa iki farklı indeks bulunduğu için cevap geçerli.|A single 3 cannot produce [0,0]. Two copies can match because they occupy different positions.
+Bir algoritmayı çürütmek için tek karşı örnek yeter. Boş giriş, tekrarlar, negatifler ve indeks 0 için ayrı test düşün.|One counterexample disproves a solution. Test empty input, duplicates, negatives and index zero separately.
+[−2,5], hedef 3 için cevap?|For [−2,5], target 3?;[0,1];[];[1,1]
+Boş girişte kaç çift var?|Pairs in an empty input?;0;1;2
+[0,4], hedef 4 için cevap?|For [0,4], target 4?;[0,1];[];[1,1]
+Kısıtları oku|Read constraints
+En büyük giriş, algoritma seçimini değiştirir. Bir çözümün küçük örnekte çalışması büyük girişte yeterince hızlı olduğunu göstermez.|Maximum input size affects the algorithm choice. Success on a tiny example does not establish performance on large input.
+pairs = n * (n - 1) / ~2~^n = 100000
+1,4
+100 bin sayı için yaklaşık 5 milyar çift var. Aynı veriyi bir defa gezmek 100 bin ziyaret gerektirir.|100,000 values have nearly five billion pairs. A single pass visits 100,000 values.
+Bunlar işlem sayılarıdır. Saniyeye çevirmek için çalışma ortamını bilmelisin. Önce büyümeyi karşılaştır.|These are operation counts. Converting them to seconds depends on the environment. Compare growth first.
+100 sayıda kaç çift var?|Pairs among 100 items?;4950;10000;100
+Tek geçişte kaç ziyaret var?|Visits in one scan of 100000 items?;100000;50000;10000000000
+10 sayıda en fazla kaç farklı indeks çifti var?|How many unordered index pairs for 10 values?;45;90;10
+
+#Zaman ve bellek hesabı|Time and memory costs
+Baskın terim|Dominant term
+Big O işlem sayısının girdi büyüdükçe nasıl arttığını üstten sınırlar. Burada mümkün olan en sıkı büyüme sınıfını seçiyoruz.|Big O bounds how work grows with input. Here we choose the tightest growth class offered.
+T(n) = 3n + 20^T(10) = 50^T(100) = ~320~
+300,500
+10’dan 100’e geçince sabit 20 aynı kaldı. Her ek eleman üç işlem daha getiriyor.|From 10 to 100 the fixed 20 stays unchanged. Each additional item adds three operations.
+3n ve n doğrusal büyür. n²+n ifadesinde büyük n için n² baskın. Katsayıları yok saymak gerçek sürelerin eşit olduğu anlamına gelmez.|3n and n both grow linearly. In n²+n the square dominates. Ignoring constants does not mean equal running times.
+3n+20 hangi sınıfta?|Growth of 3n+20?;O(n);O(1);O(n²)
+n²+n hangi sınıfta?|Growth of n²+n?;O(n²);O(n);O(1)
+İki ardışık n taraması?|Two consecutive scans of n elements?;O(n);O(n²);O(1)
+İç içe döngüler|Nested loops
+Döngüleri saymak yerine içteki işlemin kaç kez çalıştığını say. İç sınır sabit mi, n mi, yoksa dış sayaca mı bağlı?|Count executions of the inner action. Is its bound constant, n or dependent on the outer counter?
+for (let i=0; i<n; i++)^  for (let j=0; j<~3~; j++)^    work()^// 3n
+n,0
+n=4 için her kutuda üç kontrol, toplam 12. n=8 olunca 24. İki döngüye rağmen doğrusal.|For n=4 there are 12 checks. For n=8 there are 24. Two loops can still be linear.
+j sınırı n olsaydı n² olurdu. i+1’den n’e taramak da n(n−1)/2 yapar ve karesel kalır.|A limit of n gives n². Scanning from i+1 to n gives n(n−1)/2 and is still quadratic.
+n=7 için work kaç kez?|Calls at n=7?;21;49;10
+İç sınır n olursa?|If the inner bound becomes n?;O(n²);O(n);O(log n)
+İç döngü yalnız 10 kez çalışırsa?|If the inner loop always runs ten times?;O(n);O(1);O(n²)
+Yarıya bölme|Halving
+Her adımda kalan adayların yarısını eliyorsan n büyüse bile çok az yeni adım gerekir. Bu logaritmik büyümedir.|Eliminating half the remaining candidates each step adds few steps as n grows. This is logarithmic growth.
+let n = 16^while (n > 1) n = Math.floor(n / ~2~)
+1,4
+16 → 8 → 4 → 2 → 1. Dört tur yeter. 32 ile başlarsan beş tur gerekir.|16 → 8 → 4 → 2 → 1. Four rounds suffice. Start at 32 and you need five.
+n iki katına çıkınca bir tur eklenir. İkili arama sıralı veride yanlış yarıyı güvenle eleyebilir.|Doubling n adds one round. Binary search can safely eliminate the wrong half of sorted input.
+64 için tur sayısı?|Rounds for 64?;6;8;32
+Bu döngünün maliyeti?|Cost of this loop?;O(log n);O(n);O(1)
+1 ile başlarsan?|If starting at 1?;0;1;2
+Ek bellek|Auxiliary space
+Aynı anda kaç ek değerin saklandığını düşün. Bir sayacı n kez değiştirmek ile n ayrı değeri biriktirmek farklıdır.|Count extra values stored at the same time. Updating one counter n times differs from retaining n separate entries.
+const seen = new Set<number>()^for (const x of nums) seen.~add~(x)
+get,put
+[2,2,2] için tek kayıt var. [1,2,3] için üç. En kötü durumda n farklı sayı olabilir.|[2,2,2] holds one entry. [1,2,3] holds three. The worst case has n distinct entries.
+Girdi zaten verildi. Yeni Set O(n) alan tutar. Tek sayaç O(1). Özyinelemeli çağrıların canlı yığınını da hesaba kat.|Input already exists. The new Set uses O(n) space. One counter uses O(1). Count active recursive calls too.
+En kötü ek alan?|Worst extra space?;O(n);O(1);O(n²)
+[4,4,7] için boyut?|Size for [4,4,7]?;2;3;1
+Her çağrı sabit alan ve derinlik n ise yığın?|Stack for depth n with constant space per call?;O(n);O(1);O(log n)
+#Tekrarlanan işi azalt|Remove repeated work
+Tamamlayıcı sayı|Complement
+Hedef toplamı iki parçaya ayır. Bir parçayı biliyorsan diğerini çıkarma işlemiyle bulursun. Böylece ikinci bir tarama yerine tek bir değer sorabilirsin.|Split the target into two parts. Subtraction gives the missing part. That turns a second scan into a lookup for a specific value.
+const target = 12^const x = 5^const need = target ~-~ x
++,*
+5 ile hangi sayı 12 yapar? 12−5=7. Şimdi 7’yi daha önce gördüm mü diye sor.|What combines with 5 to make 12? 12−5=7. Ask whether 7 was seen earlier.
+Bu dönüşüm yalnız arananı bulur. Aramayı hızlandırmak için önceki değerleri de hatırlamak gerekir.|This transformation identifies what to find. Fast retrieval also requires remembering earlier values.
+need kaç?|Value of need?;7;17;5
+x=−2 ve hedef 3 olursa?|If x=−2 and target=3?;5;1;−5
+Hedef 0 ve x=7 olursa?|If target=0 and x=7?;−7;7;0
+Set mi Map mi?|Set or Map?
+Set bir değer var mı sorusunu cevaplar. Hangi indekste gördüm sorusu için değeri indekse bağlayan bir Map tut.|A Set answers membership. For the index, use a Map from value to position.
+const seen = new Map<number, number>()^seen.set(8, 0)^seen.set(2, 1)^const index = seen.~get~(8)
+has,delete
+8→0 ve 2→1 saklandı. 8’in adresi 0. JavaScript’te 0 koşul içinde yanlış gibi davranır.|The entries are 8→0 and 2→1. The index of 8 is zero, which is falsy in JavaScript.
+Bu yüzden if (seen.get(8)) yerine seen.has(8) kullan. Java’da karşılığı containsKey. Arama ortalama sabit zaman alır.|Use seen.has(8) rather than testing seen.get(8) as a boolean. Java uses containsKey. Lookup takes constant time on average.
+index kaç?|Value of index?;0;8;1
+seen.has(8) sonucu?|Result of seen.has(8)?;true;false;0
+Sadece varlık bilgisi için yeterli yapı?|Which stores membership alone?;Set;Queue;Stack
+Önce ara sonra ekle|Check before inserting
+Bir algoritmanın her tur başında doğru kalması gereken kuralına invariant denir. Buradaki kural tabloda yalnız önceki indekslerin olmasıdır.|An invariant is a condition that remains true at each iteration. Here the map must contain only earlier indices.
+nums = [3,3], target = 6^i = 0 → {}^i = 1 → {3: ~0~}
+1,3
+İlk 3 kendini bulamaz. Sonra 3→0 kaydedilir. İkinci 3 artık ilk 3’ü bulur.|The first 3 cannot find itself. Then store 3→0. The second 3 can now find the first.
+Önce ekleseydin [3] girişinde aynı kutu iki kez seçilebilirdi. Bir karşı örnekle işlem sırasının önemini açıkladın.|Inserting first could reuse the only slot of [3]. This counterexample explains why order matters.
+İlk tur başında tablo boyutu?|Initial map size?;0;1;2
+İkinci 3 hangi önceki indeksi bulur?|Which prior index does the second 3 find?;0;1;3
+i=4 başlamadan önce en büyük kayıtlı indeks ne olabilir?|Largest stored index before iteration i=4?;3;4;5
+Zaman ve alan takası|Time versus space
+Bir çözümü iyileştirirken neyin karşılığında ne kazandığını söyle. Fazladan tablo kullanmak tekrar aramayı önleyebilir.|Explain what you gain and what you spend. An extra table can avoid repeated searches.
+n = 1000^pairs = ~499500~^map lookups ≤ 1000
+1000,1000000
+Her çifti denemek sabit ek alanla yapılabilir. Map en fazla bin kayıt tutar ama her eleman için yalnız bir üyelik kontrolü gerekir.|Checking all pairs takes constant extra space. A map may hold a thousand entries but needs just one membership check per element.
+Sıralı girişte iki uçtan tarama doğrusal zaman ve sabit alan sunar. Sırasız girişte orijinal indeksler gerekiyorsa sıralarken eşlemeyi kaybetme.|On sorted input opposite pointers give linear time and constant extra space. Sorting unordered data may lose original positions.
+Map ile ortalama zaman?|Average time using a map?;O(n);O(1);O(n²)
+Çift taramada ek alan?|Extra space checking pairs directly?;O(1);O(n);O(n²)
+Sıralı dizide iki uçla ek alan?|Extra space using two ends on sorted input?;O(1);O(n);O(log n)
+
+#Yeni soruya aktar|Transfer to new problems
+İki uçtan tarama|Two pointers
+Küçükten büyüğe sıralı sayılarda iki uçtan başla. Toplam küçükse soldakini artır. Büyükse sağdakini azalt.|Start at opposite ends of a sorted sequence. Move left inward if the sum is low and right inward if high.
+a = [1,3,6,10], target = 9^1 + 10 > 9 → ~r--~^1 + 6 < 9 → l++
+l++,r++
+10 en küçük sayı olan 1 ile bile fazla. Sonra 1 kalan en büyük sayı 6 ile bile yetersiz. 3+6 hedef.|Even with 1, the smallest value, 10 is too big. Then 1 is too small even with 6. The pair 3+6 works.
+Her adım imkânsız bir adayı eler. Dizi sıralı değilse bu çıkarım geçerli olmaz.|Each step excludes an impossible candidate. Without ordering the deduction fails.
+Aranan çiftin değerleri?|Matching values?;[3,6];[1,10];[1,6]
+Toplam küçükse?|When the sum is low?;l++;r--;l--
+İki uç toplamda en çok kaç kez kayar?|Maximum combined moves for n items?;n−1;n²;2ⁿ
+Kayan pencere|Sliding window
+Ardışık üç günün toplamını hesaplarken her seferinde üç sayıyı yeniden toplama. Çıkanı düş, gireni ekle.|For three consecutive days reuse the previous sum. Subtract the item leaving and add the new one.
+a = [2,5,1,8]^sum = 2+5+1^next = sum - ~2~ + 8
+1,5
+İlk pencere 8 eder. İkinci pencere [5,1,8]. 8−2+8=14.|The first window sums to 8. The next is [5,1,8]. Its sum is 8−2+8=14.
+Pencere kesintisizdir. İki ayrı indeksi seçmekle aynı problem değil. Her kaydırma iki aritmetik işlem gerektirir.|A window is contiguous. Picking two arbitrary indices is a different task. Each slide takes two arithmetic operations.
+İkinci toplam?|Second sum?;14;16;8
+İki pencerede ortak kaç sayı var?|How many shared entries?;2;1;3
+10 elemanda uzunluğu 3 olan kaç pencere var?|How many length-three windows in ten items?;8;7;10
+Ön toplam|Prefix sum
+Sabit bir dizi üzerinde birçok farklı aralık soruluyorsa bir kez birikimli toplam oluştur. p[i] ilk i sayının toplamıdır.|For repeated ranges over fixed data, precompute cumulative totals. p[i] sums the first i entries.
+a = [2,5,1,8]^p = [0,2,7,8,16]^sum(1..2) = p[3] - p[~1~]
+0,2
+1 ve 2 numaralı kutular 5 ve 1. İlk üç sayının toplamından ilk sayıyı çıkar. 8−2=6.|Indices 1 and 2 contain 5 and 1. Subtract the first element from the sum of the first three. 8−2=6.
+Dahil aralık [l,r] için p[r+1]−p[l] kullanılır. Kurulum O(n) zaman ve alan, sonraki sorgu O(1).|For inclusive [l,r] use p[r+1]−p[l]. Setup costs O(n) time and space. Each query costs O(1).
+sum(1..2) kaç?|Value of sum(1..2)?;6;8;7
+p[0] kaç?|What is p[0]?;0;2;1
+Hazırlık sonrası tek sorgu?|One query after setup?;O(1);O(n);O(n²)
+Mülakatta savun|Defend the approach
+Görmediğin bir soruda önce doğru ama yavaş yolu anlat. Tekrar eden işlemi bul. Hangi bilgiyi saklarsan o işin ortadan kalkacağını söyle.|For an unfamiliar problem first explain a correct slow approach. Identify repeated work and what to remember to avoid it.
+[9,1,9,2] → duplicate?^seen = {9,1}^seen.has(~9~) → true
+2,5
+Bir tekrar var mı sorusunda tüm çiftleri denemek yerine her sayıyı bir Set içinde ara. 9 ikinci kez gelince cevap evet.|For duplicate detection, check a Set instead of all pairs. The second 9 gives a positive answer.
+I trade linear extra space for average linear time. Before each check, my set contains only earlier values. Bu iki cümleyi şimdi kendi örneğinle sesli söyle.|I trade linear extra space for average linear time. Before each check, my set contains only earlier values. Say this aloud with your own example.
+İlk tekrar hangi indekste okunur?|At which index is a repeat first read?;2;0;3
+Ek alan en kötü ne kadar?|Worst extra space?;O(n);O(1);O(n²)
+İlk tekrarın eski indeksini de istersek hangi yapı?|Which structure also retrieves the original index?;Map;Set;Queue

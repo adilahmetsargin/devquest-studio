@@ -17,7 +17,10 @@ import Art from './art'
 import {lessons as core,units as original,interviewStart} from './curriculum'
 import {javaCourse} from './javaCourse'
 const backend=javaCourse(core.length)
-const lessons=core.concat(backend.lessons),units=original.concat(backend.units)
+import algorithm from './algorithm.txt'
+const algo=javaCourse(core.length+backend.lessons.length,algorithm)
+Object.assign(backend.examples,algo.examples)
+const lessons=core.concat(backend.lessons,algo.lessons),units=original.concat(backend.units,algo.units)
 const key=i=>'lesson:'+i
 export const earned=notes=>lessons.filter((_,i)=>notes[key(i)]?.done).length*30
 function streak(notes,today){
@@ -41,12 +44,12 @@ function order(count,seed){
  for(let i=count-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let j=(seed>>>12)%(i+1);[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
-const paths=[original.slice(0,interviewStart),original.slice(interviewStart),[],backend.units.slice(0,6),backend.units.slice(6)]
+const paths=[original.slice(0,interviewStart),original.slice(interviewStart),[],backend.units.slice(0,6),backend.units.slice(6),algo.units]
 export default function Learn(props){
  const [choice,select]=useState(null)
- const path=choice??([1,2,3,4].includes(props.notes.coursePath)?props.notes.coursePath:0)
+ const path=choice??([1,2,3,4,5].includes(props.notes.coursePath)?props.notes.coursePath:0)
  const {t}=props
- return <><div className="tracks studyTabs">{[t('Temeller','Foundations'),t('Mülakat','Interview'),'LeetCode 150','Java','Spring Boot'].map((v,j)=><button key={j} aria-pressed={path===j} onClick={()=>{select(j);props.write({...props.notes,coursePath:j})}}>{v}</button>)}</div>{path===2?<Reader {...props}/>:<Track key={path} {...props} path={path}/>}</>
+ return <>{props.notes.twoSum?.due<=props.today&&path!==2&&<button className="primary" onClick={()=>{select(2);props.write({...props.notes,coursePath:2})}}>{t('Two Sum tekrar zamanı','Two Sum review due')}</button>}<div className="tracks studyTabs">{[t('Temeller','Foundations'),t('Mülakat','Interview'),'LeetCode 150','Java','Spring Boot',t('Algoritmalar','Algorithms')].map((v,j)=><button key={j} aria-pressed={path===j} onClick={()=>{select(j);props.write({...props.notes,coursePath:j})}}>{v}</button>)}</div>{path===2?<Reader {...props}/>:<Track key={path} {...props} path={path}/>}</>
 }
 function Track({notes,t,today,write,path,switchPath}){
  const units=paths[path],offset=paths.slice(0,path).reduce((sum,items)=>sum+items.length,0)

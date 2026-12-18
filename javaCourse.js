@@ -1,9 +1,9 @@
 import raw from './javaLessons.txt'
 
 // Append to the original lesson IDs so existing saved progress keeps its meaning.
-export function javaCourse(base){
+export function javaCourse(base,content=raw){
  const lessons=[],units=[],examples={}
- const rows=raw.trim().split('\n').filter(Boolean)
+ const rows=content.trim().split('\n').filter(Boolean)
  let unit
  while(rows.length){
   if(rows[0].startsWith('#')){

@@ -10,7 +10,7 @@ function tokens(line){
 }
 export default function CodePanel({id,pos,t,custom,onLine}){
  const lang=React.useContext(Language)
- const {code,lines}=lang?.java?java[id]:custom??solutions[id],line=lines[pos]
+ const {code,lines}=custom?.frames?custom:lang?.java?java[id]:custom??solutions[id],line=lines[pos]
  const rows=useMemo(()=>code.split('\n').map(tokens),[code])
  const box=useRef(null),active=useRef(null)
  const [large,setLarge]=useState(false),[copied,setCopied]=useState(null)
