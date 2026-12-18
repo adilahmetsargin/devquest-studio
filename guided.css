@@ -1,0 +1,46 @@
+.library .mini:has(.guide){width:min(590px,100%);padding:16px;overscroll-behavior:contain}
+.library .mini:has(.guide) h2{font-size:21px;margin:6px 0 12px}
+.guide{min-width:0}
+.guide .gTop,.gNav,.gControls,.gVars{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gTop span{color:#6de6c3;font-weight:700;font-size:14px;white-space:nowrap}
+.library .gTop select{max-width:78%;min-width:0;font-size:15px;font-weight:600;padding:6px 8px;min-height:44px}
+.gProgress{display:flex;gap:4px;margin:10px 0 17px}
+.gProgress i{background:#323d54;flex:1;height:4px;border-radius:4px}
+.gProgress i.lit{background:#63e5bf}
+.gExample,.gStrip,.guide .gExplain{background:#0a1020;padding:13px;border-radius:12px;overflow-wrap:anywhere}
+.gExample{color:#b3dfff;font:15px/1.8 ui-monospace,monospace;margin:14px 0}
+.gExample div:last-child{color:#7df2cc}
+.guide .gExplain{font-size:16px;line-height:1.5;border-left:3px solid #61dfc2;margin:10px 0}
+.gExplain b{color:#77f2cf}
+.gStrip{display:flex;gap:4px;align-items:center;padding:6px 9px;margin:4px 0}
+.gStrip>b{min-width:20px;color:#bcccea;font:14px monospace}
+.gStrip>div{flex:1;max-width:60px;text-align:center;font:12px/17px monospace;min-width:0}
+.library .mini .gStrip small{display:block;font-size:11px;margin:0}
+.gStrip strong{display:block;border:2px solid #39465c;font:bold 17px/32px monospace;border-radius:8px;background:#1a2336}
+.gStrip>div>div{min-height:18px}
+.gStrip .gChange strong{color:#ffe09c;background:#493820}
+.gVars{justify-content:flex-start;flex-wrap:wrap;margin-top:9px;font:13px/1.5 monospace}
+.gVars span{padding:3px 7px;background:#242f46;border-radius:6px}
+.gVars del{opacity:.7}
+.library .guide input[type=range]{min-height:24px;margin:3px 0;padding:0;accent-color:#67e4bf}
+.gControls button,.gNav button{min-height:44px;min-width:44px;padding:8px 12px}
+.gControls svg{width:18px;height:18px}
+.gControls b{font-size:14px;color:#83ebcc}
+.gNav{margin-top:16px}
+.library .gNav .primary{margin:0;width:auto}
+.guide button:disabled{opacity:.53}
+.guide .option{display:block;text-align:left;width:100%;padding:12px;margin:8px 0;min-height:46px;overflow-wrap:anywhere}
+.guide button.option:disabled{opacity:.85}
+.guide button.right{background:#133e35;color:#90f6cc}
+.guide button.wrong{background:#472638;color:#ffbaba}
+.guide .tsScroll{max-height:145px}
+.guide .tsScroll.tall{max-height:55dvh}
+.guide .tsLine[role=button]{cursor:pointer}
+.guide .tsLine[role=button]:hover{outline:1px solid #6de6c3}
+.gScore{color:#ffd17b;font-size:38px;letter-spacing:6px}
+.guide details{padding:10px 0}
+@media(max-width:420px){.library .mini:has(.guide){padding:12px}.library .guide p{font-size:16px}.gTop span{font-size:12px}.library .gTop select{font-size:14px}.gStrip>div{font-size:11px}}
+.guide .tsLine code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:none;color:inherit;padding:0;border:none}
+.guide .tsBar button{display:grid;place-items:center;background:transparent;color:#d0deee;border:none;width:44px;height:44px;padding:0;margin:0}
+.guide .tsScroll{max-height:122px}
+.guide .tsScroll.tall{max-height:55dvh}

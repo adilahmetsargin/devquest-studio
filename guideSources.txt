@@ -1,0 +1,218 @@
+[[1,2,3,0,0,0],3,[2,5,6],3]
+function merge(a:number[],m:number,b:number[],n:number){
+  let i=m-1 // A’da m=3 sayı var. Saymaya 0’dan başladığımız için son gerçek sayı 2 numaralı kutuda.|i points to the last real value in A. Use m to identify the spare slots.
+  let j=n-1 // j, B’nin son sayısında başlar.|j starts at the last number in B.
+  let k=m+n-1 // k, dolduracağımız en sağdaki kutu.|k marks the rightmost slot to fill.
+  while(j>=0){ // B’de okunmamış sayı var mı?|Is anything left in B?
+    if(i>=0 && a[i]>b[j]){ // A’daki {a.i}, B’deki {b.j} sayısından büyük mü? Eşitlerse B’yi seç.|Is {a.i} in A larger than {b.j} in B? On a tie take B.
+      a[k]=a[i] // Büyük olan {a.i} sayısını A’nın {k} numaralı kutusuna yaz.|Write the larger value {a.i} into A at index {k}.
+      i-- // A’dan bir sayı kullandık. i bir sola gider.|We used a number from A. Move i left.
+    }else{
+      a[k]=b[j] // B’den {b.j} sayısını A’nın {k} numaralı kutusuna yaz. Eşit sayıları koru.|Copy {b.j} from B into A at index {k}. Keep duplicates.
+      j-- // B’den bir sayı kullandık. −1 olursa B biter.|Move left in B. At −1 there are no values left.
+    }
+    k-- // Yazdığımız kutu tamam. Bir sola geç.|That slot is final. Move the write position left.
+  }
+}
+---
+[[3,2,2,3],3]
+function remove(a:number[],target:number){
+  let w=0 // w hem yazılacak yer hem de tuttuğumuz sayı adedi.|w counts kept items and points to the next free slot.
+  for(let i=0;i<a.length;i++){ // Sıradaki sayı {a.i}.|Read {a.i}.
+    if(a[i]!==target){ // {a.i} hedef {target} değerinden farklı mı? Aynıysa atla.|Does {a.i} differ from {target}? If equal, skip it.
+      a[w]=a[i] // {a.i} kalsın. {w} numaralı kutuya kopyala.|Keep {a.i}. Copy it to slot {w}.
+      w++ // Geçerli bölüm artık {w} elemanlı.|The valid prefix now has {w} items.
+    }
+  }
+  return w // İlk {w} kutu geçerli. Dizinin geri kalanı önemsiz.|Only the first {w} slots count. Ignore the rest.
+}
+---
+[[1,1,3,3,5]]
+function unique(a:number[]){
+  let w=0 // Henüz hiçbir değer tutmadık.|No values kept yet.
+  for(let i=0;i<a.length;i++){ // {a.i} sayısını oku.|Read {a.i}.
+    if(w===0 || a[i]!==a[w-1]){ // İlk sayı mı ya da son tuttuğumuzdan farklı mı? İkisi de değilse atla.|First number or different from the last kept one? Otherwise skip.
+      a[w]=a[i] // Yeni sayı {a.i} için {w} numaralı kutuyu kullan.|Write the new value {a.i} at index {w}.
+      w++ // Geçerli uzunluk {w} oldu.|The valid length is now {w}.
+    }
+  }
+  return w // İlk {w} kutuda her değer bir kez var.|Each value appears once in the first {w} slots.
+}
+---
+[[1,1,1,2,2,3]]
+function twice(a:number[]){
+  let w=0 // w, şu ana kadar kabul edilenlerin sayısı.|w counts accepted values.
+  for(let i=0;i<a.length;i++){ // Şimdi {a.i} sayısına bak.|Inspect {a.i}.
+    if(w<2 || a[i]!==a[w-2]){ // İlk iki kutudan birini mi dolduruyoruz veya sayı iki geridekinden farklı mı? Evetse yaz.|Keep the first two. Later, accept only if the value two output slots back differs.
+      a[w]=a[i] // {a.i} sayısını boş sıraya yaz.|Write {a.i} at the next free position.
+      w++ // Artık {w} sayı geçerli.|Now {w} entries count.
+    }
+  }
+  return w // İlk {w} sayıda hiçbir değer ikiden fazla görünmez.|No value appears more than twice in the first {w} slots.
+}
+---
+[[2,1,2,3,2]]
+function majority(a:number[]){
+  let candidate=a[0] // İlk sayıyı geçici aday seç.|Start with the first value as a provisional candidate.
+  let votes=0 // Henüz oy saymadık.|No votes counted yet.
+  for(let i=0;i<a.length;i++){ // Gelen oy {a.i}.|The next vote is {a.i}.
+    if(votes===0){ // Önceki oylar birbirini götürdü mü?|Have all previous votes canceled?
+      candidate=a[i] // Yeni aday {candidate}.|The new candidate is {candidate}.
+    }
+    votes+=a[i]===candidate?1:-1 // {a.i} ile {candidate} aynıysa bir ekle, farklıysa bir çıkar. Kalan oy {votes}.|Add one if {a.i} matches {candidate}, subtract one otherwise. Balance is {votes}.
+  }
+  return candidate // Çoğunluk garanti edildiği için kalan aday {candidate} kazanır.|A majority is guaranteed, so the surviving candidate {candidate} wins.
+}
+---
+[[1,2,3,4,5],2]
+function rotate(a:number[],k:number){
+  if(!a.length) return // Boş dizi varsa dur.|Stop on an empty array.
+  k%=a.length // Tam turları çıkar. Kalan kayma {k}.|Remove full turns. Shift by {k}.
+  function reverse(l:number,r:number){
+    while(l<r){ // Sol ve sağ uçlar henüz karşılaşmadı mı?|Are the two ends still apart?
+      const temp=a[l] // Soldaki {temp} değerini kaybetmemek için sakla.|Save the left value {temp} before overwriting it.
+      a[l]=a[r] // Sağdaki {a.r} değerini sola yaz.|Copy {a.r} from right to left.
+      a[r]=temp // Sakladığımız {temp} sağa gider.|Put the saved {temp} on the right.
+      l++ // Sol ucu içeri al.|Move the left end inward.
+      r-- // Sağ ucu içeri al.|Move the right end inward.
+    }
+  }
+  reverse(0,a.length-1) // Tüm diziyi ters çevir. Son grup başa gelir.|Reverse the entire array to bring the last group forward.
+  reverse(0,k-1) // İlk {k} sayının kendi sırasını düzelt.|Restore the order of the first {k} values.
+  reverse(k,a.length-1) // Kalan grubun sırasını düzelt.|Restore the order of the remaining group.
+}
+---
+[[7,2,5,1,4]]
+function profit(a:number[]){
+  let low=a[0] // İlk fiyat {low}, şimdilik en ucuzu.|The first price {low} is the cheapest so far.
+  let best=0 // Zarar etmek yerine işlem yapmayabiliriz.|We can skip trading to avoid a loss.
+  for(let i=1;i<a.length;i++){ // Bugünkü fiyat {a.i}.|Today’s price is {a.i}.
+    const gain=a[i]-low // Bugün satarsan {a.i} − {low} = {gain}.|Selling today gives {a.i} − {low} = {gain}.
+    best=Math.max(best,gain) // Şimdiye kadarki en iyi kâr {best}.|The best profit so far is {best}.
+    low=Math.min(low,a[i]) // Yarın için en ucuz alış fiyatı {low}.|The lowest purchase price for tomorrow is {low}.
+  }
+  return best // Tek işlemde en fazla {best} kazanılır.|One trade earns at most {best}.
+}
+---
+[[1,4,2,6]]
+function profit(a:number[]){
+  let total=0 // Kazancı sıfırdan başlat.|Start with zero profit.
+  for(let i=1;i<a.length;i++){ // Bugünün fiyatı {a.i}. Dünle karşılaştır.|Today’s price is {a.i}. Compare it with yesterday.
+    const gain=a[i]-a[i-1] // Bir günlük değişim {gain}.|The daily change is {gain}.
+    if(gain>0){ // Yükseliş varsa al. Düşüşü atla.|Capture an increase. Skip a drop.
+      total+=gain // {gain} daha kazandık. Toplam {total}.|Add {gain} for a total of {total}.
+    }
+  }
+  return total // Tüm yükselişler {total} getirir.|The gains sum to {total}.
+}
+---
+[[2,0,2,0,1]]
+function reachable(a:number[]){
+  let far=0 // Başta yalnızca 0 numaralı kutudayız.|Initially only index 0 is reachable.
+  for(let i=0;i<a.length;i++){ // {i} numaralı kutuyu incele.|Inspect index {i}.
+    if(i>far) return false // {i} numaralı kutu, erişebildiğimiz {far} sınırının dışında mı?|Is index {i} beyond our reach of {far}?
+    far=Math.max(far,i+a[i]) // {i} + {a.i} ile önceki sınırdan büyük olanı sakla. Sınır {far}.|Keep the larger of {i} + {a.i} and the old reach. Now it is {far}.
+    if(far>=a.length-1) return true // Son kutuya kadar ulaşabiliyor muyuz? Evetse bitir.|Does this cover the last slot? If so, finish.
+  }
+  return false
+}
+---
+[[2,3,1,1,4]]
+function jumps(a:number[]){
+  let count=0 // Henüz zıplamadık.|No jumps yet.
+  let end=0 // Bu kadar zıplamayla erişilen son kutu 0.|With zero jumps the boundary is 0.
+  let far=0 // Sonraki zıplama için seçenekleri toplayacağız.|Track the best reach for one more jump.
+  for(let i=0;i<a.length-1;i++){ // {i} numaralı kutunun katkısını incele.|Check what index {i} offers.
+    far=Math.max(far,i+a[i]) // {i} + {a.i} seçeneğini de düşününce en uzak sınır {far}.|Including {i} + {a.i}, the farthest reach is {far}.
+    if(i===end){ // Mevcut turdaki bütün seçenekleri gördük mü?|Have we scanned the entire current layer?
+      count++ // Yeni bölge için bir zıplama harca. Toplam {count}.|Spend one jump to enter the next layer. Total {count}.
+      end=far // Bu turda artık {end} konumuna kadar gidebiliriz.|We can now reach index {end}.
+    }
+  }
+  return count // En az {count} zıplama gerekiyor.|The minimum is {count} jumps.
+}
+---
+[[3,0,6,1,5]]
+function hIndex(a:number[]){
+  a.sort((x,y)=>y-x) // Atıf sayılarını büyükten küçüğe sırala.|Sort citations from highest to lowest.
+  let h=0 // Henüz hiçbir makaleyi saymadık.|No papers counted yet.
+  while(h<a.length && a[h]>=h+1){ // Sıradaki makalenin atıf sayısı kendi sırasına yetiyor mu?|Does the next paper have at least as many citations as its rank?
+    h++ // İlk {h} makalenin her birinde en az {h} atıf var.|Each of the top {h} papers has at least {h} citations.
+  }
+  return h // Daha yüksek bir eşik sağlanamaz. Cevap {h}.|The next threshold fails. Return {h}.
+}
+---
+[]
+class RandomizedSet {
+  a:number[]=[] // Sayıları boşluksuz bir dizide tut.|Store values in a dense array.
+  pos=new Map<number,number>() // Her sayının kutu numarasını ayrıca sakla.|Map each value to its index.
+  insert(x:number){
+    if(this.pos.has(x)) return false // {x} zaten kayıtlı mı?|Is {x} already present?
+    this.pos.set(x,this.a.length) // {x} için sıradaki boş indeksi kaydet.|Record the next available index for {x}.
+    this.a.push(x) // {x} değerini sona ekle.|Append {x}.
+    return true // Ekleme başarılı.|Insertion succeeded.
+  }
+  remove(x:number){
+    const i=this.pos.get(x) // Silinecek {x} sayısının yerini bul.|Look up the position of {x}.
+    if(i===undefined) return false // Sayı eksik mi? 0 geçerli bir indekstir.|Is the value missing? Index 0 is valid.
+    const last=this.a[this.a.length-1] // Son sayı {last} boşluğu doldurabilir.|The last value {last} can fill the gap.
+    this.a[i]=last // {i} numaralı yere {last} yaz.|Put {last} at index {i}.
+    this.pos.set(last,i) // Taşınan sayının yeni yerini kaydet.|Update the moved value’s position.
+    this.a.pop() // Artık gereksiz son kutuyu kaldır.|Drop the redundant last slot.
+    this.pos.delete(x) // {x} kaydını tablodan da sil.|Delete the entry for {x} too.
+    return true // Silme tamamlandı.|Removal succeeded.
+  }
+  getRandom(){
+    const i=Math.floor(Math.random()*this.a.length) // Rastgele bir indeks seç. Bu örnekte {i}.|Choose a random index. This example picks {i}.
+    return this.a[i] // Seçilen kutudaki {a.i} değerini döndür.|Return {a.i} from that slot.
+  }
+}
+---
+[[2,3,4]]
+function products(a:number[]){
+  const out=Array<number>(a.length).fill(1) // Her kutuyu 1 ile başlat. 1 çarpımı değiştirmez.|Start with ones because multiplying by one changes nothing.
+  let left=1 // İlk sayının solunda hiçbir şey yok.|Nothing is left of the first value.
+  for(let i=0;i<a.length;i++){ // {a.i} değerine geldik. Henüz çarpıma katma.|At {a.i}, keep this value out for now.
+    out[i]=left // Yalnızca soldakilerin çarpımı {left}.|The product strictly to the left is {left}.
+    left*=a[i] // Bir sonraki kutu için {a.i} değerini de kat. Sonuç {left}.|Include {a.i} for the next slot. The product is now {left}.
+  }
+  let right=1 // Son sayının sağında hiçbir şey yok.|Nothing is right of the last value.
+  for(let i=a.length-1;i>=0;i--){ // Bu kez sağdan sola ilerle.|Now walk from right to left.
+    out[i]*=right // Soldaki çarpıma sağdaki {right} çarpanını kat. Cevap {out.i}.|Multiply the saved left product by {right}. This slot becomes {out.i}.
+    right*=a[i] // Sola geçmeden önce {a.i} değerini kat. Sağ çarpım {right}.|Include {a.i} before moving left. The right product is {right}.
+  }
+  return out // Her kutuda kendi dışındaki sayıların çarpımı var.|Each result excludes its own input.
+}
+---
+[[1,3,4],[3,2,2]]
+function circuit(gas:number[],cost:number[]){
+  let start=0 // İlk istasyonu aday göster.|Try the first station.
+  let tank=0 // Başlangıçta depo boş.|Start with an empty tank.
+  let total=0 // Tüm turun net yakıtını ayrıca say.|Track the net fuel for the whole trip separately.
+  for(let i=0;i<gas.length;i++){ // {i} numaralı istasyondayız.|Visit station {i}.
+    const net=gas[i]-cost[i] // {gas.i} alıp {cost.i} harcayınca fark {net}.|Collect {gas.i} and spend {cost.i}. Net change is {net}.
+    total+=net // Genel yakıt farkı {total}.|The overall balance is {total}.
+    tank+=net // Aday başlangıçtan beri depoda {tank} kaldı.|Since the proposed start the tank balance is {tank}.
+    if(tank<0){ // Depo eksiye düştü mü? Öyleyse yeni bir başlangıç seç.|Is the balance negative? If so, rule out this start.
+      start=i+1 // Sonraki adayı {start} yap.|Try index {start} next.
+      tank=0 // Yeni denemede depo yine boş.|Reset the tank for the new attempt.
+    }
+  }
+  return total<0?-1:start // Toplam yakıt yeterliyse {start} konumundan başla. Yetmezse −1 döndür.|If total fuel is sufficient start at {start}. Otherwise return −1.
+}
+---
+[[1,3,2,1]]
+function candy(a:number[]){
+  const c=Array<number>(a.length).fill(1) // Her çocuğa bir şeker ver.|Give every child one candy.
+  for(let i=1;i<a.length;i++){ // Puanı {a.i} olan çocuğu sol komşusuyla karşılaştır.|Compare the child rated {a.i} with the left neighbor.
+    if(a[i]>a[i-1]){ // Soldan daha yüksek puan aldı mı?|Is the rating higher than the left neighbor’s?
+      c[i]=c[i-1]+1 // Soldan bir fazla ver. Şimdi {c.i} şekeri var.|Give one more than the left neighbor. Now this child has {c.i}.
+    }
+  }
+  for(let i=a.length-2;i>=0;i--){ // Şimdi sağ komşuya bakarak geri dön.|Walk back, comparing with the right neighbor.
+    if(a[i]>a[i+1]){ // Puanı sağdakinden daha yüksek mi?|Is the rating higher than the right neighbor’s?
+      c[i]=Math.max(c[i],c[i+1]+1) // Soldaki kuralı bozmadan en az sağdan bir fazla ver. Sonuç {c.i}.|Keep the left requirement and give at least one more than the right. Result {c.i}.
+    }
+  }
+  return c.reduce((sum,x)=>sum+x,0) // Kutulardaki şeker sayılarını topla.|Sum the candies in all slots.
+}

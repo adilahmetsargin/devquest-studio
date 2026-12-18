@@ -4,17 +4,20 @@ import englishExamples from './walkthrough.en.txt'
 const englishCases=englishExamples.trim().split('\n').map(x=>x.split('|'))
 const turkishCases=examples.trim().split('\n').map(x=>x.split('|'))
 function Teaching({id,l,t,tr,start}){
- const cases=t(turkishCases,englishCases)
+ const sample=backend.examples[id]?.map(tr)??t(turkishCases,englishCases)[id]
  const [page,P]=useState(0)
  return <div className="reading" key={page}>
  <em>{t('Konu anlatımı','Lesson')} · {page+1}/3</em>
- {page===0?<><p>{tr(l[1])}</p><pre>{l[2]}</pre></>:<><h3>{page===1?t('Örnek üzerinden düşün','Worked example'):t('Neden böyle?','Explanation')}</h3>{page===2&&<small>{cases[id][0]}</small>}<p lang={t('tr','en')}>{cases[id][page-1]}</p></>}
+ {page===0?<><p>{tr(l[1])}</p><pre>{l[2]}</pre></>:<><h3>{page===1?t('Örnek üzerinden düşün','Worked example'):t('Neden böyle?','Explanation')}</h3>{backend.examples[id]&&<pre>{l[2]}</pre>}{page===2&&<small>{sample[0]}</small>}<p lang={t('tr','en')}>{sample[page-1]}</p></>}
  <div className="pager">{page>0&&<button onClick={()=>P(page-1)}>{t('Geri','Back')}</button>}<button className="primary" onClick={()=>page<2?P(page+1):start()}>{page===2?t('3 soruluk teste geç','Start 3 questions'):t('Devam','Continue')}</button></div></div>
 }
 import React,{useState} from 'react'
 import {Star,Flame,Trophy,Lock,Check,Play,X,Flag,BookOpen,ChevronRight,MapPin,Code2,Layers,Box,Network,Palette,Eye,Cpu,Globe,Database,Blocks,ShieldCheck,Zap} from 'lucide-react'
 import Art from './art'
-import {lessons,units,interviewStart} from './curriculum'
+import {lessons as core,units as original,interviewStart} from './curriculum'
+import {javaCourse} from './javaCourse'
+const backend=javaCourse(core.length)
+const lessons=core.concat(backend.lessons),units=original.concat(backend.units)
 const key=i=>'lesson:'+i
 export const earned=notes=>lessons.filter((_,i)=>notes[key(i)]?.done).length*30
 function streak(notes,today){
@@ -38,15 +41,15 @@ function order(count,seed){
  for(let i=count-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let j=(seed>>>12)%(i+1);[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
-const paths=[units.slice(0,interviewStart),units.slice(interviewStart)]
+const paths=[original.slice(0,interviewStart),original.slice(interviewStart),[],backend.units.slice(0,6),backend.units.slice(6)]
 export default function Learn(props){
  const [choice,select]=useState(null)
- const path=choice??([1,2].includes(props.notes.coursePath)?props.notes.coursePath:0)
+ const path=choice??([1,2,3,4].includes(props.notes.coursePath)?props.notes.coursePath:0)
  const {t}=props
- return <><div className="tracks studyTabs">{[t('Temeller','Foundations'),t('Mülakat','Interview'),'LeetCode 150'].map((v,j)=><button key={j} aria-pressed={path===j} onClick={()=>{select(j);props.write({...props.notes,coursePath:j})}}>{v}</button>)}</div>{path===2?<Reader {...props}/>:<Track key={path} {...props} path={path}/>}</>
+ return <><div className="tracks studyTabs">{[t('Temeller','Foundations'),t('Mülakat','Interview'),'LeetCode 150','Java','Spring Boot'].map((v,j)=><button key={j} aria-pressed={path===j} onClick={()=>{select(j);props.write({...props.notes,coursePath:j})}}>{v}</button>)}</div>{path===2?<Reader {...props}/>:<Track key={path} {...props} path={path}/>}</>
 }
 function Track({notes,t,today,write,path,switchPath}){
- const units=paths[path],offset=path?interviewStart:0
+ const units=paths[path],offset=paths.slice(0,path).reduce((sum,items)=>sum+items.length,0)
  const gateKey=i=>'gate:'+(i+offset)
  const finished=units.filter((_,i)=>notes[gateKey(i)]?.done).length
  const target=units.findIndex((_,i)=>!notes[gateKey(i)]?.done)
@@ -84,10 +87,10 @@ function Track({notes,t,today,write,path,switchPath}){
  const solved=ids.filter(i=>notes[key(i)]?.done).length
  const colors=['#63efc4','#b9a3ff','#ffb76d','#76cfff']
  return <div className="course" style={{'--accent':colors[u%4]}}>
- {path===1&&<div className="coach"><button onClick={practice}><Zap/>{t('5 soruluk prova','5-question drill')}</button><small>{Object.values(rec).filter(v=>v===false).length} {t('tekrar','to review')}</small></div>}
+ {(path===1||path>=3)&&<div className="coach"><button onClick={practice}><Zap/>{t('5 soruluk prova','5-question drill')}</button><small>{Object.values(rec).filter(v=>v===false).length} {t('tekrar','to review')}</small></div>}
  {weak.length>0&&<button className="weak" onClick={()=>{const id=weak[0];B(units.findIndex(v=>v.ids.includes(id)));M(id);F(null)}}><MapPin/>{t('Pekiştir','Review')} · {tr(lessons[weak[0]][0])}</button>}
  {drill&&<div className="overlay"><section role="dialog" className="bo mini" key={drill.step}><div className="between"><em>{t('Mülakat provası','Interview drill')} · {Math.min(5,drill.step+1)}/5</em><button aria-label={t('Kapat','Close')} onClick={()=>D(null)}><X/></button></div>
- {questionData?<><h2>{tr(questionData[0])}</h2>{order(3,qi*7919+25).map(j=><button key={j} disabled={drill.pick!=null} className={'option '+(drill.pick==null?'':j===0?'right':drill.pick===j?'wrong':'')} onClick={()=>{D({...drill,pick:j,hits:drill.hits+Number(j===0)});write({...notes,['practiceSet:'+path]:{...rec,[qi]:j===0},['study:'+today]:true})}}>{tr(questionData[2][j])}</button>)}
+ {questionData?<><h2>{tr(questionData[0])}</h2>{path>=3&&<pre>{questionData[1]}</pre>}{order(3,qi*7919+25).map(j=><button key={j} disabled={drill.pick!=null} className={'option '+(drill.pick==null?'':j===0?'right':drill.pick===j?'wrong':'')} onClick={()=>{D({...drill,pick:j,hits:drill.hits+Number(j===0)});write({...notes,['practiceSet:'+path]:{...rec,[qi]:j===0},['study:'+today]:true})}}>{tr(questionData[2][j])}</button>)}
  {drill.pick!=null&&<><p>{tr(questionData[4])}</p><button className="primary" onClick={()=>D({...drill,pick:null,step:drill.step+1})}>{t('Devam','Continue')}</button></>}</>:<><h2>{drill.hits} / 5</h2><p>{t('Yanlışların sonraki provada önce gelir.','Missed questions come first in the next drill.')}</p><button className="primary" onClick={()=>D(null)}>{t('Yola dön','Back to path')}</button></>}</section></div>}
  <div className="questStats"><button onClick={()=>document.getElementById("syllabus").scrollIntoView()}><BookOpen/>{t("Üniteler","Units")}</button><span><Star fill="currentColor"/>{total} / {pool.length*3}</span><span><Flame/>{streak(notes,today)} {t('gün','days')}</span><span><Trophy/>{passed} / {units.length}</span></div>
  <div className="atlas"><div className="world">
@@ -114,7 +117,7 @@ function Track({notes,t,today,write,path,switchPath}){
  <button className="primary" onClick={()=>{if(exam&&!feedback.pass)start();else jump(exam&&u+1<units.length?u+1:u)}}>{exam&&!feedback.pass?t('Tekrar dene','Retry'):exam&&u+1<units.length?t('Sonraki ünite','Next unit'):t('Yola dön','Back to path')}</button>
  {!exam&&points<3&&<button className="link" onClick={start}>{t('Yıldızları yükselt','Improve stars')}</button>}</>:!data.active&&!feedback?<><h2>{exam?tr(unit.name):tr(l[0])}</h2>{exam?<p>{count} {t('soru. Her soru için tek cevap. Geçiş için gereken doğru sayısı','questions. One answer per question. Correct answers needed')} {Math.ceil(count*.75)}.</p>:<Teaching id={mode} l={l} tr={tr} t={t} start={start}/>}{exam&&<button className="primary" onClick={start}>{t('Sınava başla','Start test')}</button>}</>:<>
  <div className="steps">{qs.map((_,j)=><i key={j} className={j<count-queue.length?'lit':''}/>)}</div>
- <small>{t('Kalan','Remaining')} · {queue.length}</small><h3>{tr(q[0])}</h3>{q[1]&&<pre>{Array.isArray(q[2])?tr(q[1]):q[1]}</pre>}
+ <small>{t('Kalan','Remaining')} · {queue.length}</small><h3>{tr(q[0])}</h3>{q[1]&&<pre>{path>=3?q[1]:Array.isArray(q[2])?tr(q[1]):q[1]}</pre>}
  {(()=>{const opts=Array.isArray(q[2])?q[2]:q[2].split('|');return order(opts.length,(data.seed||0)+question*89).map(j=><button key={j} className={'option '+(!feedback?'':j===q[3]?'right':j===feedback.j?'wrong':'')} disabled={!!feedback} onClick={()=>answer(j)}>{mode===9&&question===2?t(opts[j],['No','Yes'][j]):tr(opts[j])}{feedback&&j===q[3]&&<Check/>}</button>)})()}
  {feedback&&<div aria-live="polite"><h3 className={feedback.ok?'good':'bad'}>{feedback.ok?t('Doğru!','Correct!'):exam?t('Yanlış','Incorrect'):t('Tekrar çalışacağız','Review coming up')}</h3><p>{tr(q[4])}</p><button className="primary" onClick={()=>F(feedback.end?{...feedback,summary:true}:null)}>{feedback.end?t('Sonucu gör','See result'):t('Devam','Continue')}</button></div>}</>}
  </section></div>}</div>

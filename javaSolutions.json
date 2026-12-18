@@ -1,0 +1,1742 @@
+[
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void merge(int[] a, int m, int[] b, int n) {\n    int i = m - 1;\n    int j = n - 1;\n    int k = m + n - 1;\n    while (j >= 0) {\n      if (i >= 0 && a[i] > b[j]) {\n        a[k] = a[i];\n        i--;\n      } else {\n        a[k] = b[j];\n        j--;\n      }\n      k--;\n    }\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   11,
+   12,
+   14,
+   6,
+   7,
+   11,
+   12,
+   14,
+   6,
+   7,
+   8,
+   9,
+   14,
+   6,
+   7,
+   11,
+   12,
+   14,
+   6
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int removeElement(int[] a, int target) {\n    int w = 0;\n    for (int i = 0; i < a.length; i++) {\n      if (a[i] != target) {\n        a[w] = a[i];\n        w++;\n      }\n    }\n    return w;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int removeDuplicates(int[] a) {\n    int w = 0;\n    for (int i = 0; i < a.length; i++) {\n      if (w == 0 || a[i] != a[w - 1]) {\n        a[w] = a[i];\n        w++;\n      }\n    }\n    return w;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   4,
+   5,
+   6,
+   7,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int removeDuplicates(int[] a) {\n    int w = 0;\n    for (int i = 0; i < a.length; i++) {\n      if (w < 2 || a[i] != a[w - 2]) {\n        a[w] = a[i];\n        w++;\n      }\n    }\n    return w;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   6,
+   7,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int majorityElement(int[] a) {\n    int candidate = a[0];\n    int votes = 0;\n    for (int i = 0; i < a.length; i++) {\n      if (votes == 0) {\n        candidate = a[i];\n      }\n      votes += a[i] == candidate ? 1 : -1;\n    }\n    return candidate;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   5,
+   6,
+   9,
+   5,
+   6,
+   7,
+   9,
+   5,
+   6,
+   9,
+   5,
+   6,
+   7,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void reverse(int[] a, int l, int r) {\n    while (l < r) {\n      int temp = a[l];\n      a[l] = a[r];\n      a[r] = temp;\n      l++;\n      r--;\n    }\n  }\n  public void rotate(int[] a, int k) {\n    if (a.length == 0) return;\n    k %= a.length;\n    reverse(a, 0, a.length - 1);\n    reverse(a, 0, k - 1);\n    reverse(a, k, a.length - 1);\n  }\n}",
+  "lines": [
+   12,
+   13,
+   14,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   3,
+   15,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   3,
+   16,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   3
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxProfit(int[] a) {\n    int low = a[0];\n    int best = 0;\n    for (int i = 1; i < a.length; i++) {\n      int gain = a[i] - low;\n      best = Math.max(best, gain);\n      low = Math.min(low, a[i]);\n    }\n    return best;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   5,
+   6,
+   7,
+   8,
+   5,
+   6,
+   7,
+   8,
+   5,
+   6,
+   7,
+   8,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxProfit(int[] a) {\n    int total = 0;\n    for (int i = 1; i < a.length; i++) {\n      int gain = a[i] - a[i - 1];\n      if (gain > 0) {\n        total += gain;\n      }\n    }\n    return total;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   6,
+   4,
+   5,
+   6,
+   7,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean canJump(int[] a) {\n    int far = 0;\n    for (int i = 0; i < a.length; i++) {\n      if (i > far) return false;\n      far = Math.max(far, i + a[i]);\n      if (far >= a.length - 1) return true;\n    }\n    return false;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   6,
+   7,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int jump(int[] a) {\n    int count = 0;\n    int end = 0;\n    int far = 0;\n    for (int i = 0; i < a.length - 1; i++) {\n      far = Math.max(far, i + a[i]);\n      if (i == end) {\n        count++;\n        end = far;\n      }\n    }\n    return count;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   6,
+   7,
+   8,
+   6,
+   7,
+   8,
+   9,
+   10,
+   6,
+   7,
+   8,
+   13
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int hIndex(int[] citations) {\n    Integer[] a = Arrays.stream(citations)\n      .boxed()\n      .toArray(Integer[]::new);\n    Arrays.sort(a, Comparator.reverseOrder());\n    int h = 0;\n    while (h < a.length && a[h] >= h + 1) {\n      h++;\n    }\n    return h;\n  }\n}",
+  "lines": [
+   6,
+   7,
+   8,
+   9,
+   8,
+   9,
+   8,
+   9,
+   8,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass RandomizedSet {\n  List<Integer> a = new ArrayList<>();\n  Map<Integer, Integer> pos = new HashMap<>();\n  public boolean insert(int x) {\n    if (pos.containsKey(x)) return false;\n    pos.put(x, a.size());\n    a.add(x);\n    return true;\n  }\n  public boolean remove(int x) {\n    Integer i = pos.get(x);\n    if (i == null) return false;\n    int last = a.get(a.size() - 1);\n    a.set(i, last);\n    pos.put(last, i);\n    a.remove(a.size() - 1);\n    pos.remove(x);\n    return true;\n  }\n  public int getRandom() {\n    int i = new Random().nextInt(a.size());\n    return a.get(i);\n  }\n}",
+  "lines": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   5,
+   6,
+   7,
+   8,
+   5,
+   6,
+   7,
+   8,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   21,
+   22
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int[] productExceptSelf(int[] a) {\n    int[] out = new int[a.length];\n    Arrays.fill(out, 1);\n    int left = 1;\n    for (int i = 0; i < a.length; i++) {\n      out[i] = left;\n      left *= a[i];\n    }\n    int right = 1;\n    for (int i = a.length - 1; i >= 0; i--) {\n      out[i] *= right;\n      right *= a[i];\n    }\n    return out;\n  }\n}",
+  "lines": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   6,
+   7,
+   8,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   13,
+   11,
+   12,
+   13,
+   11,
+   12,
+   13,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int canCompleteCircuit(int[] gas, int[] cost) {\n    int start = 0;\n    int tank = 0;\n    int total = 0;\n    for (int i = 0; i < gas.length; i++) {\n      int net = gas[i] - cost[i];\n      total += net;\n      tank += net;\n      if (tank < 0) {\n        start = i + 1;\n        tank = 0;\n      }\n    }\n    return total < 0 ? -1 : start;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   6,
+   7,
+   8,
+   9,
+   10,
+   6,
+   7,
+   8,
+   9,
+   10,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int candy(int[] a) {\n    int[] c = new int[a.length];\n    Arrays.fill(c, 1);\n    for (int i = 1; i < a.length; i++) {\n      if (a[i] > a[i - 1]) {\n        c[i] = c[i - 1] + 1;\n      }\n    }\n    for (int i = a.length - 2; i >= 0; i--) {\n      if (a[i] > a[i + 1]) {\n        c[i] = Math.max(c[i], c[i + 1] + 1);\n      }\n    }\n    return Arrays.stream(c).sum();\n  }\n}",
+  "lines": [
+   4,
+   5,
+   6,
+   7,
+   5,
+   6,
+   5,
+   6,
+   10,
+   11,
+   12,
+   10,
+   11,
+   12,
+   10,
+   11,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int trap(int[] a) {\n    int[] right = new int[a.length + 1];\n    for (int i = a.length - 1; i >= 0; i--) {\n      right[i] = Math.max(right[i + 1], a[i]);\n    }\n    int left = 0,\n      sum = 0;\n    for (int i = 0; i < a.length; i++) {\n      left = Math.max(left, a[i]);\n      sum += Math.min(left, right[i]) - a[i];\n    }\n    return sum;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   11,
+   11,
+   11,
+   13
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int romanToInt(String s) {\n    int[] v = new int[128];\n    int i = 0;\n    for (char c : \"IVXLCDM\".toCharArray())\n      v[c] = new int[] { 1, 5, 10, 50, 100, 500, 1000 }[\n        i++\n      ];\n    int sum = 0;\n    for (i = 0; i < s.length(); i++) {\n      int x = v[s.charAt(i)];\n      if (i + 1 < s.length() && x < v[s.charAt(i + 1)]) {\n        sum -= x;\n      } else {\n        sum += x;\n      }\n    }\n    return sum;\n  }\n}",
+  "lines": [
+   9,
+   15,
+   13,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public String intToRoman(int n) {\n    StringBuilder s = new StringBuilder();\n    int[] v = {\n      1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1,\n    };\n    String[] r = \"M CM D CD C XC L XL X IX V IV I\".split(\n      \" \"\n    );\n    for (int i = 0; i < v.length; i++) while (n >= v[i]) {\n      n -= v[i];\n      s.append(r[i]);\n    }\n    return s.toString();\n  }\n}",
+  "lines": [
+   3,
+   12,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int lengthOfLastWord(String s) {\n    int i = s.length() - 1;\n    while (i >= 0 && s.charAt(i) == ' ') {\n      i--;\n    }\n    int n = 0;\n    while (i >= 0 && s.charAt(i--) != ' ') {\n      n++;\n    }\n    return n;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   5,
+   9,
+   9,
+   9,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public String longestCommonPrefix(String[] a) {\n    String s = a[0];\n    for (\n      int i = 0;\n      i < s.length();\n      i++\n    ) for (String x : a) {\n      if (i >= x.length() || s.charAt(i) != x.charAt(i)) {\n        return s.substring(0, i);\n      }\n    }\n    return s;\n  }\n}",
+  "lines": [
+   3,
+   9,
+   9,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public String reverseWords(String s) {\n    String[] a = s.trim().split(\"\\\\s+\");\n    StringJoiner out = new StringJoiner(\" \");\n    for (int i = a.length - 1; i >= 0; i--) {\n      out.add(a[i]);\n    }\n    return out.toString();\n  }\n}",
+  "lines": [
+   3,
+   4,
+   6,
+   6,
+   6,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public String convert(String s, int n) {\n    if (n == 1) return s;\n    StringBuilder[] a = new StringBuilder[n];\n    Arrays.setAll(a, i -> new StringBuilder());\n    int row = 0,\n      d = 1;\n    for (char c : s.toCharArray()) {\n      a[row].append(c);\n      if (row == 0) d = 1;\n      if (row == n - 1) d = -1;\n      row += d;\n    }\n    return String.join(\"\", a);\n  }\n}",
+  "lines": [
+   4,
+   9,
+   9,
+   9,
+   9,
+   9,
+   14
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int strStr(String s, String p) {\n    for (int i = 0; i + p.length() <= s.length(); i++) {\n      int j = 0;\n      while (\n          j < p.length() && s.charAt(i + j) == p.charAt(j)\n        )\n        j++;\n      if (j < p.length()) continue;\n      return i;\n    }\n    return -1;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   5,
+   9,
+   5,
+   5,
+   5,
+   5,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<String> fullJustify(String[] a, int w) {\n    List<String> out = new ArrayList<>();\n    for (int i = 0; i < a.length; ) {\n      int j = i,\n        n = 0;\n      while (\n        j < a.length && n + a[j].length() + j - i <= w\n      ) {\n        n += a[j++].length();\n      }\n      int spaces = w - n;\n      StringBuilder line = new StringBuilder(a[i]);\n      for (int k = i + 1; k < j; k++) {\n        int pad =\n          j == a.length\n            ? 1\n            : (spaces + j - k - 1) / (j - k);\n        line.append(\" \".repeat(pad)).append(a[k]);\n        spaces -= pad;\n      }\n      out.add(line + \" \".repeat(w - line.length()));\n      i = j;\n    }\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   10,
+   12,
+   22
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isPalindrome(String s) {\n    int l = 0,\n      r = s.length() - 1;\n    while (l < r) {\n      if (!Character.isLetterOrDigit(s.charAt(l))) {\n        l++;\n        continue;\n      }\n      if (!Character.isLetterOrDigit(s.charAt(r))) {\n        r--;\n        continue;\n      }\n      if (\n        Character.toLowerCase(s.charAt(l++)) !=\n        Character.toLowerCase(s.charAt(r--))\n      ) return false;\n    }\n    return true;\n  }\n}",
+  "lines": [
+   3,
+   14,
+   7,
+   14,
+   19
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isSubsequence(String s, String t) {\n    int i = 0;\n    for (char c : t.toCharArray()) {\n      if (i < s.length() && s.charAt(i) == c) {\n        i++;\n      } else {\n        continue;\n      }\n    }\n    return i == s.length();\n  }\n}",
+  "lines": [
+   3,
+   6,
+   8,
+   6,
+   8,
+   6,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int[] twoSum(int[] a, int target) {\n    int l = 0,\n      r = a.length - 1;\n    while (l < r) {\n      int sum = a[l] + a[r];\n      if (sum < target) {\n        l++;\n      } else if (sum > target) {\n        r--;\n      } else {\n        return new int[] { l + 1, r + 1 };\n      }\n    }\n    return new int[0];\n  }\n}",
+  "lines": [
+   3,
+   10,
+   8,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxArea(int[] a) {\n    int l = 0,\n      r = a.length - 1,\n      best = 0;\n    while (l < r) {\n      best = Math.max(best, (r - l) * Math.min(a[l], a[r]));\n      if (a[l] < a[r]) l++;\n      else r--;\n    }\n    return best;\n  }\n}",
+  "lines": [
+   3,
+   7,
+   7,
+   7
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<List<Integer>> threeSum(int[] a) {\n    Arrays.sort(a);\n    List<List<Integer>> out = new ArrayList<>();\n    for (int i = 0; i < a.length; i++) {\n      if (i > 0 && a[i] == a[i - 1]) continue;\n      int l = i + 1,\n        r = a.length - 1;\n      while (l < r) {\n        int n = a[i] + a[l] + a[r];\n        if (n < 0) {\n          l++;\n        } else if (n > 0) r--;\n        else {\n          out.add(List.of(a[i], a[l], a[r]));\n          l++;\n          r--;\n          while (l < r && a[l] == a[l - 1]) l++;\n        }\n      }\n    }\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   12,
+   15,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int minSubArrayLen(int target, int[] a) {\n    int best = a.length + 1,\n      sum = 0,\n      l = 0;\n    for (int r = 0; r < a.length; r++) {\n      sum += a[r];\n      while (sum >= target) {\n        best = Math.min(best, r - l + 1);\n        sum -= a[l++];\n      }\n    }\n    return best > a.length ? 0 : best;\n  }\n}",
+  "lines": [
+   7,
+   7,
+   7,
+   9,
+   10,
+   7,
+   9,
+   10,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int lengthOfLongestSubstring(String s) {\n    int[] next = new int[65536];\n    int l = 0,\n      best = 0;\n    for (int r = 0; r < s.length(); r++) {\n      l = Math.max(l, next[s.charAt(r)]);\n      next[s.charAt(r)] = r + 1;\n      best = Math.max(best, r - l + 1);\n    }\n    return best;\n  }\n}",
+  "lines": [
+   4,
+   9,
+   9,
+   7,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<Integer> findSubstring(\n    String s,\n    String[] words\n  ) {\n    int k = words[0].length();\n    List<Integer> out = new ArrayList<>();\n    Map<String, Integer> need = new HashMap<>();\n    for (String w : words) need.merge(w, 1, Integer::sum);\n    for (int start = 0; start < k; start++) {\n      int l = start;\n      Map<String, Integer> have = new HashMap<>();\n      for (int i = start; i + k <= s.length(); i += k) {\n        String w = s.substring(i, i + k);\n        have.merge(w, 1, Integer::sum);\n        while (have.get(w) > need.getOrDefault(w, 0)) {\n          have.merge(\n            s.substring(l, l + k),\n            -1,\n            Integer::sum\n          );\n          l += k;\n        }\n        if (i + k - l == k * words.length) {\n          out.add(l);\n        }\n      }\n    }\n    Collections.sort(out);\n    return out;\n  }\n}",
+  "lines": [
+   6,
+   15,
+   25,
+   15,
+   17,
+   17
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public String minWindow(String s, String t) {\n    int[] need = new int[128];\n    for (char c : t.toCharArray()) need[c]++;\n    int missing = t.length(),\n      l = 0,\n      start = 0,\n      len = Integer.MAX_VALUE;\n    for (int r = 0; r < s.length(); r++) {\n      if (need[s.charAt(r)]-- > 0) missing--;\n      while (missing == 0) {\n        if (r - l + 1 < len) {\n          start = l;\n          len = r - l + 1;\n        }\n        if (++need[s.charAt(l++)] > 0) missing++;\n      }\n    }\n    return len == Integer.MAX_VALUE\n      ? \"\"\n      : s.substring(start, start + len);\n  }\n}",
+  "lines": [
+   3,
+   10,
+   14,
+   16,
+   10,
+   10,
+   10,
+   14
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isValidSudoku(char[][] a) {\n    Set<String> s = new HashSet<>();\n    for (int i = 0; i < 9; i++) for (\n      int j = 0;\n      j < 9;\n      j++\n    ) {\n      char c = a[i][j];\n      if (c == '.') continue;\n      for (String k : List.of(\n        \"r\" + i + c,\n        \"c\" + j + c,\n        \"b\" + ((i / 3) * 3 + j / 3) + c\n      )) {\n        if (!s.add(k)) {\n          return false;\n        }\n      }\n    }\n    return true;\n  }\n}",
+  "lines": [
+   3,
+   16,
+   17,
+   17
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<Integer> spiralOrder(int[][] a) {\n    List<Integer> out = new ArrayList<>();\n    int t = 0,\n      b = a.length - 1,\n      l = 0,\n      r = a[0].length - 1;\n    while (t <= b && l <= r) {\n      for (int i = l; i <= r; i++) {\n        out.add(a[t][i]);\n      }\n      t++;\n      for (int i = t; i <= b; i++) {\n        out.add(a[i][r]);\n      }\n      r--;\n      if (t <= b) for (int i = r; i >= l; i--) {\n        out.add(a[b][i]);\n      }\n      b--;\n      if (l <= r) for (int i = b; i >= t; i--) {\n        out.add(a[i][l]);\n      }\n      l++;\n    }\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   10,
+   10,
+   10,
+   14,
+   14,
+   18,
+   18,
+   22,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void rotate(int[][] a) {\n    int n = a.length;\n    for (int i = 0; i < n; i++) for (\n      int j = i + 1;\n      j < n;\n      j++\n    ) {\n      int x = a[i][j];\n      a[i][j] = a[j][i];\n      a[j][i] = x;\n    }\n    for (int[] row : a)\n      for (int i = 0; i < n / 2; i++) {\n        int x = row[i];\n        row[i] = row[n - 1 - i];\n        row[n - 1 - i] = x;\n      }\n  }\n}",
+  "lines": [
+   3,
+   11,
+   17,
+   17
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void setZeroes(int[][] a) {\n    boolean[] r = new boolean[a.length],\n      c = new boolean[a[0].length];\n    for (int i = 0; i < r.length; i++) for (\n      int j = 0;\n      j < c.length;\n      j++\n    ) if (a[i][j] == 0) {\n      r[i] = true;\n      c[j] = true;\n    }\n    for (int i = 0; i < r.length; i++) for (\n      int j = 0;\n      j < c.length;\n      j++\n    ) if (r[i] || c[j]) {\n      a[i][j] = 0;\n    }\n  }\n}",
+  "lines": [
+   3,
+   10,
+   11,
+   18
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void gameOfLife(int[][] a) {\n    int m = a.length,\n      n = a[0].length;\n    int[][] b = new int[m][n];\n    for (int i = 0; i < m; i++) for (\n      int j = 0;\n      j < n;\n      j++\n    ) {\n      int k = -a[i][j];\n      for (\n        int r = Math.max(i - 1, 0);\n        r <= Math.min(i + 1, m - 1);\n        r++\n      ) for (\n        int c = Math.max(j - 1, 0);\n        c <= Math.min(j + 1, n - 1);\n        c++\n      ) k += a[r][c];\n      b[i][j] = k == 3 || (k == 2 && a[i][j] == 1) ? 1 : 0;\n    }\n    System.arraycopy(b, 0, a, 0, m);\n  }\n}",
+  "lines": [
+   3,
+   21,
+   21,
+   21,
+   21,
+   21,
+   23
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean canConstruct(\n    String note,\n    String magazine\n  ) {\n    int[] n = new int[128];\n    for (char c : magazine.toCharArray()) {\n      n[c]++;\n    }\n    for (char c : note.toCharArray()) {\n      if (--n[c] < 0) {\n        return false;\n      }\n    }\n    return true;\n  }\n}",
+  "lines": [
+   8,
+   8,
+   11,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isIsomorphic(String s, String t) {\n    int[] a = new int[256],\n      b = new int[256];\n    for (int i = 0; i < s.length(); i++) {\n      char x = s.charAt(i),\n        y = t.charAt(i);\n      if (a[x] != b[y]) {\n        return false;\n      }\n      a[x] = b[y] = i + 1;\n    }\n    return true;\n  }\n}",
+  "lines": [
+   3,
+   11,
+   8,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean wordPattern(String p, String s) {\n    String[] a = s.split(\" \");\n    if (a.length != p.length()) return false;\n    Map<Object, Integer> last = new HashMap<>();\n    for (int i = 0; i < a.length; i++) {\n      if (\n        !Objects.equals(\n          last.put(p.charAt(i), i),\n          last.put(a[i], i)\n        )\n      ) return false;\n    }\n    return true;\n  }\n}",
+  "lines": [
+   3,
+   7,
+   7,
+   7,
+   7,
+   14
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isAnagram(String s, String t) {\n    if (s.length() != t.length()) return false;\n    int[] n = new int[128];\n    for (char c : s.toCharArray()) {\n      n[c]++;\n    }\n    for (char c : t.toCharArray()) {\n      if (--n[c] < 0) return false;\n    }\n    return true;\n  }\n}",
+  "lines": [
+   6,
+   6,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<List<String>> groupAnagrams(String[] a) {\n    Map<String, List<String>> g = new HashMap<>();\n    for (String s : a) {\n      char[] c = s.toCharArray();\n      Arrays.sort(c);\n      g.computeIfAbsent(new String(c), k ->\n        new ArrayList<>()\n      ).add(s);\n    }\n    return new ArrayList<>(g.values());\n  }\n}",
+  "lines": [
+   3,
+   7,
+   7,
+   7,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int[] twoSum(int[] a, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < a.length; i++) {\n      int need = target - a[i];\n      if (seen.containsKey(need)) {\n        return new int[] { seen.get(need), i };\n      }\n      seen.put(a[i], i);\n    }\n    return new int[0];\n  }\n}",
+  "lines": [
+   3,
+   9,
+   9,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isHappy(int n) {\n    Set<Integer> s = new HashSet<>();\n    while (n != 1 && s.add(n)) {\n      int sum = 0;\n      while (n > 0) {\n        sum += (n % 10) * (n % 10);\n        n /= 10;\n      }\n      n = sum;\n    }\n    return n == 1;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   10,
+   10,
+   10,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean containsNearbyDuplicate(int[] a, int k) {\n    Map<Integer, Integer> last = new HashMap<>();\n    for (int i = 0; i < a.length; i++) {\n      Integer j = last.get(a[i]);\n      if (j != null && i - j <= k) {\n        return true;\n      }\n      last.put(a[i], i);\n    }\n    return false;\n  }\n}",
+  "lines": [
+   3,
+   9,
+   9,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int longestConsecutive(int[] a) {\n    Set<Integer> s = new HashSet<>();\n    for (int x : a) s.add(x);\n    int best = 0;\n    for (int x : s) {\n      if (s.contains(x - 1)) {\n        continue;\n      }\n      int n = 0;\n      while (s.contains(x + n)) {\n        best = Math.max(best, ++n);\n      }\n    }\n    return best;\n  }\n}",
+  "lines": [
+   3,
+   8,
+   12,
+   12,
+   12,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<String> summaryRanges(int[] a) {\n    List<String> out = new ArrayList<>();\n    for (int i = 0; i < a.length; i++) {\n      int x = a[i];\n      while (i + 1 < a.length && a[i + 1] == a[i] + 1) {\n        i++;\n      }\n      out.add(x == a[i] ? \"\" + x : x + \"->\" + a[i]);\n    }\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   7,
+   7,
+   9,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int[][] merge(int[][] a) {\n    Arrays.sort(a, Comparator.comparingInt(x -> x[0]));\n    List<int[]> out = new ArrayList<>();\n    for (int[] x : a) {\n      if (\n        !out.isEmpty() && out.get(out.size() - 1)[1] >= x[0]\n      ) {\n        int[] last = out.get(out.size() - 1);\n        last[1] = Math.max(last[1], x[1]);\n      } else {\n        out.add(x);\n      }\n    }\n    return out.toArray(int[][]::new);\n  }\n}",
+  "lines": [
+   3,
+   12,
+   10,
+   10,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int[][] insert(int[][] a, int[] b) {\n    List<int[]> out = new ArrayList<>();\n    int i = 0;\n    while (i < a.length && a[i][1] < b[0]) {\n      out.add(a[i++]);\n    }\n    while (i < a.length && a[i][0] <= b[1]) {\n      b[0] = Math.min(b[0], a[i][0]);\n      b[1] = Math.max(b[1], a[i++][1]);\n    }\n    out.add(b);\n    while (i < a.length) out.add(a[i++]);\n    return out.toArray(int[][]::new);\n  }\n}",
+  "lines": [
+   3,
+   6,
+   10,
+   10,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int findMinArrowShots(int[][] a) {\n    long end = Long.MIN_VALUE;\n    int count = 0;\n    Arrays.sort(a, Comparator.comparingInt(x -> x[1]));\n    for (int[] x : a) {\n      if (x[0] <= end) {\n        continue;\n      }\n      end = x[1];\n      count++;\n    }\n    return count;\n  }\n}",
+  "lines": [
+   3,
+   11,
+   8,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isValid(String s) {\n    Deque<Character> stack = new ArrayDeque<>();\n    for (char c : s.toCharArray()) {\n      int i = \")]}\".indexOf(c);\n      if (i < 0) {\n        stack.push(c);\n      } else {\n        if (\n          stack.isEmpty() || stack.pop() != \"([{\".charAt(i)\n        ) {\n          return false;\n        }\n      }\n    }\n    return stack.isEmpty();\n  }\n}",
+  "lines": [
+   3,
+   7,
+   7,
+   9,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public String simplifyPath(String path) {\n    Deque<String> q = new ArrayDeque<>();\n    for (String s : path.split(\"/\")) {\n      if (s.isEmpty() || s.equals(\".\")) {\n        continue;\n      }\n      if (s.equals(\"..\")) {\n        q.pollLast();\n      } else {\n        q.addLast(s);\n      }\n    }\n    return \"/\" + String.join(\"/\", q);\n  }\n}",
+  "lines": [
+   3,
+   11,
+   6,
+   11,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass MinStack {\n  Deque<int[]> s = new ArrayDeque<>();\n  public void push(int x) {\n    s.push(new int[] {\n      x,\n      s.isEmpty() ? x : Math.min(x, getMin()),\n    });\n  }\n  public void pop() {\n    s.pop();\n  }\n  public int top() {\n    return s.peek()[0];\n  }\n  public int getMin() {\n    return s.peek()[1];\n  }\n}",
+  "lines": [
+   2,
+   4,
+   4,
+   4,
+   10,
+   10,
+   16
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int evalRPN(String[] tokens) {\n    Deque<Integer> s = new ArrayDeque<>();\n    for (String t : tokens) {\n      if (!\"+-*/\".contains(t)) {\n        s.push(Integer.parseInt(t));\n        continue;\n      }\n      int b = s.pop(),\n        a = s.pop();\n      s.push(\n        switch (t) {\n          case \"+\" -> a + b;\n          case \"-\" -> a - b;\n          case \"*\" -> a * b;\n          default -> a / b;\n        }\n      );\n    }\n    return s.pop();\n  }\n}",
+  "lines": [
+   3,
+   6,
+   6,
+   11,
+   6,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int calculate(String s) {\n    int sum = 0,\n      sign = 1;\n    Deque<Integer> st = new ArrayDeque<>();\n    for (int i = 0; i < s.length(); i++) {\n      char c = s.charAt(i);\n      if (Character.isDigit(c)) {\n        int n = c - '0';\n        while (\n            i + 1 < s.length() &&\n            Character.isDigit(s.charAt(i + 1))\n          )\n          n = n * 10 + s.charAt(++i) - '0';\n        sum += sign * n;\n      } else if (c == '+' || c == '-') {\n        sign = c == '+' ? 1 : -1;\n      } else if (c == '(') {\n        st.push(sum);\n        st.push(sign);\n        sum = 0;\n        sign = 1;\n      } else if (c == ')') {\n        sum = sum * st.pop() + st.pop();\n      }\n    }\n    return sum;\n  }\n}",
+  "lines": [
+   3,
+   15,
+   17,
+   21,
+   15,
+   15,
+   24
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean hasCycle(ListNode head) {\n    ListNode slow = head,\n      fast = head;\n    while (fast != null && fast.next != null) {\n      slow = slow.next;\n      fast = fast.next.next;\n      if (slow == fast) {\n        return true;\n      }\n    }\n    return false;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   7,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode addTwoNumbers(ListNode a, ListNode b) {\n    ListNode d = new ListNode(0),\n      p = d;\n    int carry = 0;\n    while (a != null || b != null || carry != 0) {\n      int n =\n        carry +\n        (a == null ? 0 : a.val) +\n        (b == null ? 0 : b.val);\n      carry = n / 10;\n      p = p.next = new ListNode(n % 10);\n      if (a != null) a = a.next;\n      if (b != null) b = b.next;\n    }\n    return d.next;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   12,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode mergeTwoLists(ListNode a, ListNode b) {\n    ListNode d = new ListNode(0),\n      p = d;\n    while (a != null && b != null) {\n      if (a.val <= b.val) {\n        p.next = a;\n        a = a.next;\n      } else {\n        p.next = b;\n        b = b.next;\n      }\n      p = p.next;\n    }\n    p.next = a == null ? b : a;\n    return d.next;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   7,
+   10,
+   7,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public Node copyRandomList(Node head) {\n    Map<Node, Node> m = new HashMap<>();\n    for (Node p = head; p != null; p = p.next) {\n      m.put(p, new Node(p.val));\n    }\n    for (Node p = head; p != null; p = p.next) {\n      m.get(p).next = m.get(p.next);\n      m.get(p).random = m.get(p.random);\n    }\n    return m.get(head);\n  }\n}\nclass Node {\n  int val;\n  Node next, random;\n  Node(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   5,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode reverseBetween(\n    ListNode head,\n    int l,\n    int r\n  ) {\n    ListNode d = new ListNode(0),\n      p = d;\n    d.next = head;\n    for (int i = 1; i < l; i++) p = p.next;\n    ListNode t = p.next;\n    while (l++ < r) {\n      ListNode x = t.next;\n      t.next = x.next;\n      x.next = p.next;\n      p.next = x;\n    }\n    return d.next;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   7,
+   11,
+   16,
+   16
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode reverseKGroup(ListNode head, int k) {\n    ListNode end = head;\n    for (int i = 0; i < k; i++) {\n      if (end == null) {\n        return head;\n      }\n      end = end.next;\n    }\n    ListNode p = head,\n      prev = end;\n    while (p != end) {\n      ListNode n = p.next;\n      p.next = prev;\n      prev = p;\n      p = n;\n    }\n    head.next = reverseKGroup(end, k);\n    return prev;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   15,
+   15,
+   6
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode removeNthFromEnd(ListNode head, int n) {\n    ListNode d = new ListNode(0);\n    d.next = head;\n    ListNode f = d,\n      s = d;\n    while (n-- > 0) {\n      f = f.next;\n    }\n    while (f.next != null) {\n      f = f.next;\n      s = s.next;\n    }\n    s.next = s.next.next;\n    return d.next;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   5,
+   8,
+   12,
+   12,
+   14
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode deleteDuplicates(ListNode head) {\n    ListNode d = new ListNode(0),\n      p = d;\n    d.next = head;\n    while (head != null) {\n      if (head.next != null && head.val == head.next.val) {\n        int x = head.val;\n        while (head != null && head.val == x)\n          head = head.next;\n        p.next = head;\n      } else {\n        p = head;\n        head = head.next;\n      }\n    }\n    return d.next;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   13,
+   11,
+   13,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode rotateRight(ListNode head, int k) {\n    if (head == null) return null;\n    ListNode tail = head,\n      cut = head;\n    int n = 1;\n    while (tail.next != null) {\n      tail = tail.next;\n      n++;\n    }\n    for (int i = 1; i < n - (k % n); i++) {\n      cut = cut.next;\n    }\n    tail.next = head;\n    ListNode start = cut.next;\n    cut.next = null;\n    return start;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   4,
+   12,
+   14,
+   16
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode partition(ListNode head, int x) {\n    ListNode a = new ListNode(0),\n      b = new ListNode(0),\n      l = a,\n      r = b;\n    while (head != null) {\n      if (head.val < x) {\n        l = l.next = head;\n      } else {\n        r = r.next = head;\n      }\n      head = head.next;\n    }\n    r.next = null;\n    l.next = b.next;\n    return a.next;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   11,
+   9,
+   11,
+   9,
+   16
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass LRUCache {\n  Map<Integer, Integer> m = new LinkedHashMap<>();\n  int cap;\n  public LRUCache(int capacity) {\n    cap = capacity;\n  }\n  public int get(int k) {\n    if (!m.containsKey(k)) return -1;\n    int v = m.get(k);\n    put(k, v);\n    return v;\n  }\n  public void put(int k, int v) {\n    m.remove(k);\n    m.put(k, v);\n    if (m.size() > cap) {\n      m.remove(m.keySet().iterator().next());\n    }\n  }\n}",
+  "lines": [
+   2,
+   15,
+   15,
+   17
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxDepth(TreeNode p) {\n    if (p == null) return 0;\n    return (\n      1 + Math.max(maxDepth(p.left), maxDepth(p.right))\n    );\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isSameTree(TreeNode a, TreeNode b) {\n    if (a == null || b == null) return a == b;\n    if (a.val != b.val) {\n      return false;\n    }\n    return (\n      isSameTree(a.left, b.left) &&\n      isSameTree(a.right, b.right)\n    );\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   4,
+   5
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public TreeNode invertTree(TreeNode p) {\n    if (p == null) return null;\n    TreeNode l = p.left;\n    p.left = p.right;\n    p.right = l;\n    invertTree(p.left);\n    invertTree(p.right);\n    return p;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   5,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean mirror(TreeNode a, TreeNode b) {\n    if (a == null || b == null) return a == b;\n    if (a.val != b.val) return false;\n    return (\n      mirror(a.left, b.right) && mirror(a.right, b.left)\n    );\n  }\n  public boolean isSymmetric(TreeNode p) {\n    return p == null || mirror(p.left, p.right);\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   5,
+   4,
+   4,
+   3,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public TreeNode buildTree(int[] a, int[] mid) {\n    Map<Integer, Integer> index = new HashMap<>();\n    for (int i = 0; i < mid.length; i++) index.put(\n      mid[i],\n      i\n    );\n    return visit(\n      a,\n      index,\n      new int[] { 0 },\n      0,\n      a.length - 1\n    );\n  }\n  TreeNode visit(\n    int[] a,\n    Map<Integer, Integer> m,\n    int[] i,\n    int l,\n    int r\n  ) {\n    if (l > r) return null;\n    TreeNode p = new TreeNode(a[i[0]++]);\n    int j = m.get(p.val);\n    p.left = visit(a, m, i, l, j - 1);\n    p.right = visit(a, m, i, j + 1, r);\n    return p;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   24,
+   26,
+   27
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public TreeNode buildTree(int[] mid, int[] a) {\n    Map<Integer, Integer> index = new HashMap<>();\n    for (int i = 0; i < mid.length; i++) index.put(\n      mid[i],\n      i\n    );\n    return visit(\n      a,\n      index,\n      new int[] { a.length - 1 },\n      0,\n      a.length - 1\n    );\n  }\n  TreeNode visit(\n    int[] a,\n    Map<Integer, Integer> m,\n    int[] i,\n    int l,\n    int r\n  ) {\n    if (l > r) return null;\n    TreeNode p = new TreeNode(a[i[0]--]);\n    int j = m.get(p.val);\n    p.right = visit(a, m, i, j + 1, r);\n    p.left = visit(a, m, i, l, j - 1);\n    return p;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   24,
+   26,
+   27
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public Node connect(Node root) {\n    Node level = root;\n    while (level != null) {\n      Node d = new Node(0),\n        tail = d;\n      for (Node p = level; p != null; p = p.next) {\n        for (Node child : new Node[] { p.left, p.right })\n          if (child != null) {\n            tail = tail.next = child;\n          }\n      }\n      tail.next = null;\n      level = d.next;\n    }\n    return root;\n  }\n}\nclass Node {\n  int val;\n  Node left, right, next;\n  Node(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   10,
+   10,
+   13
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void flatten(TreeNode root) {\n    Deque<TreeNode> s = new ArrayDeque<>();\n    if (root != null) s.push(root);\n    while (!s.isEmpty()) {\n      TreeNode p = s.pop();\n      if (p.right != null) s.push(p.right);\n      if (p.left != null) s.push(p.left);\n      p.left = null;\n      p.right = s.peek();\n    }\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   10,
+   10,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean hasPathSum(TreeNode p, int target) {\n    if (p == null) return false;\n    int rest = target - p.val;\n    if (p.left == null && p.right == null) return rest == 0;\n    return (\n      hasPathSum(p.left, rest) || hasPathSum(p.right, rest)\n    );\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int sumNumbers(TreeNode root) {\n    int[] total = { 0 };\n    visit(root, 0, total);\n    return total[0];\n  }\n  void visit(TreeNode p, int n, int[] total) {\n    if (p == null) return;\n    n = n * 10 + p.val;\n    if (p.left == null && p.right == null) {\n      total[0] += n;\n    }\n    visit(p.left, n, total);\n    visit(p.right, n, total);\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   9,
+   11,
+   11,
+   14
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxPathSum(TreeNode root) {\n    int[] best = { Integer.MIN_VALUE };\n    gain(root, best);\n    return best[0];\n  }\n  int gain(TreeNode p, int[] best) {\n    if (p == null) return 0;\n    int l = Math.max(0, gain(p.left, best)),\n      r = Math.max(0, gain(p.right, best));\n    best[0] = Math.max(best[0], p.val + l + r);\n    return p.val + Math.max(l, r);\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   11,
+   11,
+   11,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass BSTIterator {\n  Deque<TreeNode> s = new ArrayDeque<>();\n  public BSTIterator(TreeNode root) {\n    pushLeft(root);\n  }\n  void pushLeft(TreeNode p) {\n    while (p != null) {\n      s.push(p);\n      p = p.left;\n    }\n  }\n  public int next() {\n    TreeNode p = s.pop();\n    pushLeft(p.right);\n    return p.val;\n  }\n  public boolean hasNext() {\n    return !s.isEmpty();\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   2,
+   8,
+   8,
+   15,
+   15,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int countNodes(TreeNode root) {\n    int l = 0,\n      r = 0;\n    for (TreeNode p = root; p != null; p = p.left) {\n      l++;\n    }\n    for (TreeNode p = root; p != null; p = p.right) {\n      r++;\n    }\n    if (l == r) {\n      return (1 << l) - 1;\n    }\n    return (\n      1 + countNodes(root.left) + countNodes(root.right)\n    );\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   6,
+   9,
+   12,
+   14,
+   14
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public TreeNode lowestCommonAncestor(\n    TreeNode root,\n    TreeNode p,\n    TreeNode q\n  ) {\n    if (root == null || root == p || root == q) return root;\n    TreeNode l = lowestCommonAncestor(root.left, p, q),\n      r = lowestCommonAncestor(root.right, p, q);\n    return l == null ? r : r == null ? l : root;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   7,
+   7,
+   10,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<Integer> rightSideView(TreeNode root) {\n    Queue<TreeNode> q = new ArrayDeque<>();\n    if (root != null) q.add(root);\n    List<Integer> out = new ArrayList<>();\n    while (!q.isEmpty()) {\n      int n = q.size();\n      for (int i = 0; i < n; i++) {\n        TreeNode p = q.remove();\n        if (p.left != null) q.add(p.left);\n        if (p.right != null) q.add(p.right);\n        if (i == n - 1) {\n          out.add(p.val);\n        }\n      }\n    }\n    return out;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   13,
+   13,
+   13
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<Double> averageOfLevels(TreeNode root) {\n    Queue<TreeNode> q = new ArrayDeque<>();\n    if (root != null) q.add(root);\n    List<Double> out = new ArrayList<>();\n    while (!q.isEmpty()) {\n      int n = q.size();\n      double sum = 0;\n      for (int i = 0; i < n; i++) {\n        TreeNode p = q.remove();\n        if (p.left != null) q.add(p.left);\n        if (p.right != null) q.add(p.right);\n        sum += p.val;\n      }\n      out.add(sum / n);\n    }\n    return out;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   13,
+   13,
+   15,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<List<Integer>> levelOrder(TreeNode root) {\n    Queue<TreeNode> q = new ArrayDeque<>();\n    if (root != null) q.add(root);\n    List<List<Integer>> out = new ArrayList<>();\n    while (!q.isEmpty()) {\n      int n = q.size();\n      List<Integer> row = new ArrayList<>();\n      for (int i = 0; i < n; i++) {\n        TreeNode p = q.remove();\n        if (p.left != null) q.add(p.left);\n        if (p.right != null) q.add(p.right);\n        row.add(p.val);\n      }\n      out.add(row);\n    }\n    return out;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   13,
+   13,
+   13,
+   13
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<List<Integer>> zigzagLevelOrder(\n    TreeNode root\n  ) {\n    Queue<TreeNode> q = new ArrayDeque<>();\n    if (root != null) q.add(root);\n    List<List<Integer>> out = new ArrayList<>();\n    while (!q.isEmpty()) {\n      int n = q.size();\n      Integer[] row = new Integer[n];\n      for (int i = 0; i < n; i++) {\n        TreeNode p = q.remove();\n        if (p.left != null) q.add(p.left);\n        if (p.right != null) q.add(p.right);\n        row[out.size() % 2 == 0 ? i : n - 1 - i] = p.val;\n      }\n      out.add(Arrays.asList(row));\n    }\n    return out;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   5,
+   15,
+   15,
+   15,
+   15,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int getMinimumDifference(TreeNode p) {\n    int best = Integer.MAX_VALUE,\n      prev = -1;\n    Deque<TreeNode> s = new ArrayDeque<>();\n    while (p != null || !s.isEmpty()) {\n      while (p != null) {\n        s.push(p);\n        p = p.left;\n      }\n      p = s.pop();\n      if (prev >= 0) {\n        best = Math.min(best, p.val - prev);\n      }\n      prev = p.val;\n      p = p.right;\n    }\n    return best;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   13,
+   13,
+   13,
+   18
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int kthSmallest(TreeNode p, int k) {\n    Deque<TreeNode> s = new ArrayDeque<>();\n    while (p != null || !s.isEmpty()) {\n      while (p != null) {\n        s.push(p);\n        p = p.left;\n      }\n      p = s.pop();\n      if (--k == 0) {\n        return p.val;\n      }\n      p = p.right;\n    }\n    throw new IllegalArgumentException();\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   10,
+   10,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isValidBST(TreeNode p) {\n    return valid(p, Long.MIN_VALUE, Long.MAX_VALUE);\n  }\n  boolean valid(TreeNode p, long l, long r) {\n    if (p == null) return true;\n    if (p.val <= l || p.val >= r) {\n      return false;\n    }\n    return (\n      valid(p.left, l, p.val) && valid(p.right, p.val, r)\n    );\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   7,
+   7,
+   7,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void sink(char[][] a, int i, int j) {\n    if (\n      i < 0 ||\n      j < 0 ||\n      i >= a.length ||\n      j >= a[0].length ||\n      a[i][j] != '1'\n    ) return;\n    a[i][j] = '0';\n    sink(a, i + 1, j);\n    sink(a, i - 1, j);\n    sink(a, i, j + 1);\n    sink(a, i, j - 1);\n  }\n  public int numIslands(char[][] a) {\n    int count = 0;\n    for (int i = 0; i < a.length; i++) for (\n      int j = 0;\n      j < a[i].length;\n      j++\n    ) if (a[i][j] == '1') {\n      count++;\n      sink(a, i, j);\n    }\n    return count;\n  }\n}",
+  "lines": [
+   17,
+   23,
+   10,
+   10,
+   10,
+   23
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void solve(char[][] a) {\n    int m = a.length,\n      n = a[0].length;\n    for (int i = 0; i < m; i++) {\n      mark(a, i, 0);\n      mark(a, i, n - 1);\n    }\n    for (int j = 0; j < n; j++) {\n      mark(a, 0, j);\n      mark(a, m - 1, j);\n    }\n    for (char[] row : a)\n      for (int j = 0; j < n; j++) {\n        if (row[j] == '#') {\n          row[j] = 'O';\n        } else {\n          row[j] = 'X';\n        }\n      }\n  }\n  void mark(char[][] a, int i, int j) {\n    if (\n      i < 0 ||\n      j < 0 ||\n      i >= a.length ||\n      j >= a[0].length ||\n      a[i][j] != 'O'\n    ) return;\n    a[i][j] = '#';\n    mark(a, i + 1, j);\n    mark(a, i - 1, j);\n    mark(a, i, j + 1);\n    mark(a, i, j - 1);\n  }\n}",
+  "lines": [
+   3,
+   30,
+   18,
+   18,
+   16
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public Node cloneGraph(Node node) {\n    return visit(node, new HashMap<>());\n  }\n  Node visit(Node p, Map<Node, Node> m) {\n    if (p == null) return null;\n    if (m.containsKey(p)) return m.get(p);\n    Node q = new Node(p.val);\n    m.put(p, q);\n    for (Node v : p.neighbors) {\n      q.neighbors.add(visit(v, m));\n    }\n    return q;\n  }\n}\nclass Node {\n  int val;\n  List<Node> neighbors = new ArrayList<>();\n  Node(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   3,
+   9,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public double[] calcEquation(\n    List<List<String>> eq,\n    double[] values,\n    List<List<String>> queries\n  ) {\n    Map<String, Map<String, Double>> g = new HashMap<>();\n    for (int i = 0; i < values.length; i++) {\n      String a = eq.get(i).get(0),\n        b = eq.get(i).get(1);\n      g.computeIfAbsent(a, k -> new HashMap<>()).put(\n        b,\n        values[i]\n      );\n      g.computeIfAbsent(b, k -> new HashMap<>()).put(\n        a,\n        1 / values[i]\n      );\n    }\n    double[] out = new double[queries.size()];\n    for (int i = 0; i < out.length; i++) {\n      out[i] = dfs(\n        g,\n        queries.get(i).get(0),\n        queries.get(i).get(1),\n        new HashSet<>()\n      );\n    }\n    return out;\n  }\n  double dfs(\n    Map<String, Map<String, Double>> g,\n    String a,\n    String b,\n    Set<String> seen\n  ) {\n    if (!g.containsKey(a) || !seen.add(a)) return -1;\n    if (a.equals(b)) return 1;\n    for (var e : g.get(a).entrySet()) {\n      double n = dfs(g, e.getKey(), b, seen);\n      if (n > 0) {\n        return e.getValue() * n;\n      }\n    }\n    return -1;\n  }\n}",
+  "lines": [
+   7,
+   22,
+   42,
+   42,
+   22,
+   42,
+   42
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean canFinish(int n, int[][] edges) {\n    int[] in = new int[n],\n      out = new int[n];\n    List<List<Integer>> g = new ArrayList<>();\n    for (int i = 0; i < n; i++) g.add(new ArrayList<>());\n    for (int[] e : edges) {\n      g.get(e[1]).add(e[0]);\n      in[e[0]]++;\n    }\n    Queue<Integer> q = new ArrayDeque<>();\n    for (int i = 0; i < n; i++) if (in[i] == 0) q.add(i);\n    int k = 0;\n    while (!q.isEmpty()) {\n      int u = q.remove();\n      out[k++] = u;\n      for (int v : g.get(u)) {\n        if (--in[v] == 0) q.add(v);\n      }\n    }\n    return k == n;\n  }\n}",
+  "lines": [
+   3,
+   11,
+   18,
+   21
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int[] findOrder(int n, int[][] edges) {\n    int[] in = new int[n],\n      out = new int[n];\n    List<List<Integer>> g = new ArrayList<>();\n    for (int i = 0; i < n; i++) g.add(new ArrayList<>());\n    for (int[] e : edges) {\n      g.get(e[1]).add(e[0]);\n      in[e[0]]++;\n    }\n    Queue<Integer> q = new ArrayDeque<>();\n    for (int i = 0; i < n; i++) if (in[i] == 0) q.add(i);\n    int k = 0;\n    while (!q.isEmpty()) {\n      int u = q.remove();\n      out[k++] = u;\n      for (int v : g.get(u)) {\n        if (--in[v] == 0) q.add(v);\n      }\n    }\n    return k == n ? out : new int[0];\n  }\n}",
+  "lines": [
+   3,
+   11,
+   18,
+   18,
+   16
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int snakesAndLadders(int[][] a) {\n    int n = a.length;\n    boolean[] seen = new boolean[n * n + 1];\n    Queue<int[]> q = new ArrayDeque<>();\n    q.add(new int[] { 1, 0 });\n    while (!q.isEmpty()) {\n      int[] p = q.remove();\n      if (p[0] == n * n) return p[1];\n      for (\n        int y = p[0] + 1;\n        y <= Math.min(n * n, p[0] + 6);\n        y++\n      ) {\n        int r = (y - 1) / n,\n          c = (y - 1) % n;\n        int v = a[n - 1 - r][r % 2 == 0 ? c : n - 1 - c];\n        if (v == -1) v = y;\n        if (!seen[v]) {\n          seen[v] = true;\n          q.add(new int[] { v, p[1] + 1 });\n        }\n      }\n    }\n    return -1;\n  }\n}",
+  "lines": [
+   3,
+   15,
+   17,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int minMutation(\n    String start,\n    String end,\n    String[] bank\n  ) {\n    Set<String> pool = new HashSet<>(Arrays.asList(bank));\n    Queue<String> q = new ArrayDeque<>();\n    q.add(start);\n    pool.remove(start);\n    int depth = 0;\n    while (!q.isEmpty()) {\n      for (int n = q.size(); n > 0; n--) {\n        String s = q.remove();\n        if (s.equals(end)) return depth;\n        for (\n          int i = 0;\n          i < s.length();\n          i++\n        ) for (char c : \"ACGT\".toCharArray()) {\n          String next =\n            s.substring(0, i) + c + s.substring(i + 1);\n          if (pool.remove(next)) {\n            q.add(next);\n          }\n        }\n      }\n      depth++;\n    }\n    return -1;\n  }\n}",
+  "lines": [
+   7,
+   15,
+   24,
+   24
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int ladderLength(\n    String start,\n    String end,\n    List<String> bank\n  ) {\n    Set<String> pool = new HashSet<>(bank);\n    Queue<String> q = new ArrayDeque<>();\n    q.add(start);\n    pool.remove(start);\n    int depth = 1;\n    while (!q.isEmpty()) {\n      for (int n = q.size(); n > 0; n--) {\n        String s = q.remove();\n        if (s.equals(end)) return depth;\n        for (\n          int i = 0;\n          i < s.length();\n          i++\n        ) for (char c : \"abcdefghijklmnopqrstuvwxyz\".toCharArray()) {\n          String next =\n            s.substring(0, i) + c + s.substring(i + 1);\n          if (pool.remove(next)) {\n            q.add(next);\n          }\n        }\n      }\n      depth++;\n    }\n    return 0;\n  }\n}",
+  "lines": [
+   7,
+   15,
+   24,
+   24,
+   24,
+   24
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Trie {\n  Map<Character, Trie> children = new HashMap<>();\n  boolean end;\n  public void insert(String s) {\n    Trie p = this;\n    for (char c : s.toCharArray()) {\n      p = p.children.computeIfAbsent(c, k -> new Trie());\n    }\n    p.end = true;\n  }\n  Trie find(String s) {\n    Trie p = this;\n    for (char c : s.toCharArray()) {\n      p = p.children.get(c);\n      if (p == null) return null;\n    }\n    return p;\n  }\n  public boolean startsWith(String s) {\n    return find(s) != null;\n  }\n  public boolean search(String s) {\n    Trie p = find(s);\n    return p != null && p.end;\n  }\n}",
+  "lines": [
+   2,
+   7,
+   7,
+   20,
+   24,
+   24
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass WordDictionary {\n  Map<Character, WordDictionary> children = new HashMap<>();\n  boolean end;\n  public void addWord(String s) {\n    WordDictionary p = this;\n    for (char c : s.toCharArray())\n      p = p.children.computeIfAbsent(c, k ->\n        new WordDictionary()\n      );\n    p.end = true;\n  }\n  public boolean search(String s) {\n    return visit(s, 0);\n  }\n  boolean visit(String s, int i) {\n    if (i == s.length()) return end;\n    char c = s.charAt(i);\n    if (c != '.') {\n      return (\n        children.containsKey(c) &&\n        children.get(c).visit(s, i + 1)\n      );\n    }\n    for (var child : children.values())\n      if (child.visit(s, i + 1)) return true;\n    return false;\n  }\n}",
+  "lines": [
+   16,
+   19,
+   24,
+   19
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<String> findWords(\n    char[][] a,\n    String[] words\n  ) {\n    Branch root = new Branch();\n    List<String> out = new ArrayList<>();\n    for (String s : words) {\n      Branch p = root;\n      for (char c : s.toCharArray())\n        p = p.next.computeIfAbsent(c, k -> new Branch());\n      p.word = s;\n    }\n    for (int i = 0; i < a.length; i++) for (\n      int j = 0;\n      j < a[i].length;\n      j++\n    ) visit(a, i, j, root, out);\n    return out;\n  }\n  class Branch {\n    Map<Character, Branch> next = new HashMap<>();\n    String word;\n  }\n  void visit(\n    char[][] a,\n    int i,\n    int j,\n    Branch p,\n    List<String> out\n  ) {\n    if (\n      i < 0 || j < 0 || i >= a.length || j >= a[0].length\n    ) return;\n    char c = a[i][j];\n    Branch b = p.next.get(c);\n    if (b == null) return;\n    if (b.word != null) {\n      out.add(b.word);\n      b.word = null;\n    }\n    a[i][j] = '#';\n    visit(a, i + 1, j, b, out);\n    visit(a, i - 1, j, b, out);\n    visit(a, i, j + 1, b, out);\n    visit(a, i, j - 1, b, out);\n    a[i][j] = c;\n  }\n}",
+  "lines": [
+   6,
+   36,
+   36,
+   39,
+   47
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<String> letterCombinations(String digits) {\n    List<String> out = new ArrayList<>();\n    if (!digits.isEmpty()) out.add(\"\");\n    String[] letters = {\n      \"\",\n      \"\",\n      \"abc\",\n      \"def\",\n      \"ghi\",\n      \"jkl\",\n      \"mno\",\n      \"pqrs\",\n      \"tuv\",\n      \"wxyz\",\n    };\n    for (char d : digits.toCharArray()) {\n      List<String> next = new ArrayList<>();\n      for (String s : out)\n        for (char c : letters[d - '0'].toCharArray()) {\n          next.add(s + c);\n        }\n      out = next;\n    }\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   21,
+   21,
+   21,
+   21,
+   21
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<List<Integer>> combine(int n, int k) {\n    List<List<Integer>> out = new ArrayList<>();\n    visit(n, k, 1, new ArrayList<>(), out);\n    return out;\n  }\n  void visit(\n    int n,\n    int k,\n    int start,\n    List<Integer> path,\n    List<List<Integer>> out\n  ) {\n    if (k == 0) {\n      out.add(new ArrayList<>(path));\n      return;\n    }\n    for (int i = start; i <= n; i++) {\n      path.add(i);\n      visit(n, k - 1, i + 1, path, out);\n      path.remove(path.size() - 1);\n    }\n  }\n}",
+  "lines": [
+   3,
+   15,
+   15,
+   15,
+   15,
+   15,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public void visit(\n    int[] a,\n    List<Integer> p,\n    List<List<Integer>> out\n  ) {\n    if (p.size() == a.length) out.add(new ArrayList<>(p));\n    for (int x : a)\n      if (!p.contains(x)) {\n        p.add(x);\n        visit(a, p, out);\n        p.remove(p.size() - 1);\n      }\n  }\n  public List<List<Integer>> permute(int[] a) {\n    List<List<Integer>> out = new ArrayList<>();\n    visit(a, new ArrayList<>(), out);\n    return out;\n  }\n}",
+  "lines": [
+   16,
+   10,
+   10,
+   10,
+   10,
+   10,
+   18
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<List<Integer>> combinationSum(\n    int[] a,\n    int target\n  ) {\n    List<List<Integer>> out = new ArrayList<>();\n    visit(a, target, 0, new ArrayList<>(), out);\n    return out;\n  }\n  void visit(\n    int[] a,\n    int left,\n    int start,\n    List<Integer> p,\n    List<List<Integer>> out\n  ) {\n    if (left == 0) {\n      out.add(new ArrayList<>(p));\n      return;\n    }\n    for (int i = start; i < a.length; i++) if (\n      a[i] <= left\n    ) {\n      p.add(a[i]);\n      visit(a, left - a[i], i, p, out);\n      p.remove(p.size() - 1);\n    }\n  }\n}",
+  "lines": [
+   6,
+   25,
+   25,
+   18,
+   18
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int totalNQueens(int n) {\n    return visit(new int[n], 0);\n  }\n  int visit(int[] cols, int row) {\n    if (row == cols.length) {\n      return 1;\n    }\n    int count = 0;\n    for (int c = 0; c < cols.length; c++) {\n      boolean ok = true;\n      for (int i = 0; i < row; i++) if (\n        cols[i] == c || Math.abs(cols[i] - c) == row - i\n      ) ok = false;\n      if (ok) {\n        cols[row] = c;\n        count += visit(cols, row + 1);\n      }\n    }\n    return count;\n  }\n}",
+  "lines": [
+   3,
+   16,
+   16,
+   16,
+   7,
+   7
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<String> generateParenthesis(int n) {\n    List<String> out = new ArrayList<>();\n    visit(n, 0, 0, \"\", out);\n    return out;\n  }\n  void visit(\n    int n,\n    int l,\n    int r,\n    String path,\n    List<String> out\n  ) {\n    if (r == n) out.add(path);\n    if (l < n) {\n      visit(n, l + 1, r, path + \"(\", out);\n    }\n    if (r < l) {\n      visit(n, l, r + 1, path + \")\", out);\n    }\n  }\n}",
+  "lines": [
+   3,
+   16,
+   16,
+   19,
+   19,
+   5
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean exist(char[][] a, String word) {\n    for (int i = 0; i < a.length; i++) for (\n      int j = 0;\n      j < a[i].length;\n      j++\n    ) if (visit(a, i, j, word, 0)) return true;\n    return false;\n  }\n  boolean visit(char[][] a, int i, int j, String s, int k) {\n    if (\n      i < 0 ||\n      j < 0 ||\n      i >= a.length ||\n      j >= a[0].length ||\n      a[i][j] != s.charAt(k)\n    ) return false;\n    char c = a[i][j];\n    if (k == s.length() - 1) {\n      return true;\n    }\n    a[i][j] = '#';\n    boolean ok =\n      visit(a, i + 1, j, s, k + 1) ||\n      visit(a, i - 1, j, s, k + 1) ||\n      visit(a, i, j + 1, s, k + 1) ||\n      visit(a, i, j - 1, s, k + 1);\n    a[i][j] = c;\n    return ok;\n  }\n}",
+  "lines": [
+   3,
+   18,
+   18,
+   18,
+   20
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public TreeNode sortedArrayToBST(int[] a) {\n    return build(a, 0, a.length - 1);\n  }\n  TreeNode build(int[] a, int l, int r) {\n    if (l > r) return null;\n    int m = (l + r) / 2;\n    TreeNode p = new TreeNode(a[m]);\n    p.left = build(a, l, m - 1);\n    p.right = build(a, m + 1, r);\n    return p;\n  }\n}\nclass TreeNode {\n  int val;\n  TreeNode left, right;\n  TreeNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   7,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode sortList(ListNode h) {\n    if (h == null || h.next == null) return h;\n    ListNode s = h,\n      f = h.next;\n    while (f != null && f.next != null) {\n      s = s.next;\n      f = f.next.next;\n    }\n    ListNode mid = s.next;\n    s.next = null;\n    ListNode a = sortList(h),\n      b = sortList(mid),\n      d = new ListNode(0),\n      p = d;\n    while (a != null && b != null) {\n      if (a.val < b.val) {\n        p = p.next = a;\n        a = a.next;\n      } else {\n        p = p.next = b;\n        b = b.next;\n      }\n    }\n    p.next = a == null ? b : a;\n    return d.next;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   4,
+   11,
+   12,
+   25
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public Node construct(int[][] a) {\n    return quad(a, 0, 0, a.length);\n  }\n  Node quad(int[][] a, int i, int j, int n) {\n    int val = a[i][j];\n    boolean same = true;\n    for (int r = i; r < i + n; r++) for (\n      int c = j;\n      c < j + n;\n      c++\n    ) if (a[r][c] != val) same = false;\n    if (same) {\n      return new Node(val == 1, true);\n    }\n    int h = n / 2;\n    return new Node(\n      false,\n      false,\n      quad(a, i, j, h),\n      quad(a, i, j + h, h),\n      quad(a, i + h, j, h),\n      quad(a, i + h, j + h, h)\n    );\n  }\n}\nclass Node {\n  boolean val, isLeaf;\n  Node topLeft, topRight, bottomLeft, bottomRight;\n  Node(boolean v, boolean l) {\n    val = v;\n    isLeaf = l;\n  }\n  Node(\n    boolean v,\n    boolean l,\n    Node a,\n    Node b,\n    Node c,\n    Node d\n  ) {\n    this(v, l);\n    topLeft = a;\n    topRight = b;\n    bottomLeft = c;\n    bottomRight = d;\n  }\n}",
+  "lines": [
+   6,
+   14,
+   14,
+   14,
+   14,
+   17
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public ListNode mergeKLists(ListNode[] lists) {\n    PriorityQueue<ListNode> q = new PriorityQueue<>(\n      Comparator.comparingInt(x -> x.val)\n    );\n    for (ListNode p : lists) if (p != null) q.add(p);\n    ListNode d = new ListNode(0),\n      tail = d;\n    while (!q.isEmpty()) {\n      ListNode p = q.remove();\n      if (p.next != null) q.add(p.next);\n      tail = tail.next = p;\n    }\n    return d.next;\n  }\n}\nclass ListNode {\n  int val;\n  ListNode next;\n  ListNode(int v) {\n    val = v;\n  }\n}",
+  "lines": [
+   7,
+   12,
+   12,
+   12,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxSubArray(int[] a) {\n    int best = Integer.MIN_VALUE,\n      sum = 0;\n    for (int x : a) {\n      sum = Math.max(x, sum + x);\n      best = Math.max(best, sum);\n    }\n    return best;\n  }\n}",
+  "lines": [
+   3,
+   7,
+   7,
+   7,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxSubarraySumCircular(int[] a) {\n    int min = Integer.MAX_VALUE,\n      max = Integer.MIN_VALUE,\n      total = 0,\n      lo = 0,\n      hi = 0;\n    for (int x : a) {\n      total += x;\n      lo = Math.min(x, x + lo);\n      hi = Math.max(x, x + hi);\n      min = Math.min(min, lo);\n      max = Math.max(max, hi);\n    }\n    int wrap = total - min;\n    return max < 0 ? max : Math.max(max, wrap);\n  }\n}",
+  "lines": [
+   3,
+   12,
+   12,
+   12,
+   15,
+   16
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int searchInsert(int[] a, int target) {\n    int l = 0,\n      r = a.length;\n    while (l < r) {\n      int m = (l + r) / 2;\n      if (a[m] < target) {\n        l = m + 1;\n      } else {\n        r = m;\n      }\n    }\n    return l;\n  }\n}",
+  "lines": [
+   3,
+   10,
+   8,
+   13
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean searchMatrix(int[][] a, int target) {\n    int n = a[0].length,\n      l = 0,\n      r = n * a.length - 1;\n    while (l <= r) {\n      int m = (l + r) / 2;\n      int x = a[m / n][m % n];\n      if (x == target) {\n        return true;\n      }\n      if (x < target) l = m + 1;\n      else r = m - 1;\n    }\n    return false;\n  }\n}",
+  "lines": [
+   3,
+   8,
+   8,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int findPeakElement(int[] a) {\n    int l = 0,\n      r = a.length - 1;\n    while (l < r) {\n      int m = (l + r) / 2;\n      if (a[m] < a[m + 1]) {\n        l = m + 1;\n      } else {\n        r = m;\n      }\n    }\n    return l;\n  }\n}",
+  "lines": [
+   3,
+   8,
+   10,
+   13
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int search(int[] a, int target) {\n    int l = 0,\n      r = a.length - 1;\n    while (l <= r) {\n      int m = (l + r) / 2;\n      if (a[m] == target) {\n        return m;\n      }\n      if (a[l] <= a[m]) {\n        if (a[l] <= target && target < a[m]) r = m - 1;\n        else l = m + 1;\n      } else if (a[m] < target && target <= a[r]) l = m + 1;\n      else r = m - 1;\n    }\n    return -1;\n  }\n}",
+  "lines": [
+   3,
+   6,
+   6,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int lower(int[] a, long x) {\n    int l = 0,\n      r = a.length;\n    while (l < r) {\n      int m = (l + r) / 2;\n      if (a[m] < x) l = m + 1;\n      else r = m;\n    }\n    return l;\n  }\n  public int[] searchRange(int[] a, int target) {\n    int first = lower(a, target);\n    if (\n      first == a.length || a[first] != target\n    ) return new int[] { -1, -1 };\n    int last = lower(a, target + 1L) - 1;\n    return new int[] { first, last };\n  }\n}",
+  "lines": [
+   3,
+   13,
+   17,
+   18
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int findMin(int[] a) {\n    int l = 0,\n      r = a.length - 1;\n    while (l < r) {\n      int m = (l + r) / 2;\n      if (a[m] > a[r]) {\n        l = m + 1;\n      } else {\n        r = m;\n      }\n    }\n    return a[l];\n  }\n}",
+  "lines": [
+   3,
+   8,
+   10,
+   13
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public double findMedianSortedArrays(int[] a, int[] b) {\n    int n = a.length + b.length,\n      half = (n + 1) / 2,\n      l = Math.max(0, half - b.length),\n      r = Math.min(half, a.length);\n    while (l <= r) {\n      int i = (l + r + 1) / 2,\n        j = half - i;\n      long al = i == 0 ? Long.MIN_VALUE : a[i - 1],\n        ar = i == a.length ? Long.MAX_VALUE : a[i],\n        bl = j == 0 ? Long.MIN_VALUE : b[j - 1],\n        br = j == b.length ? Long.MAX_VALUE : b[j];\n      if (al > br) {\n        r = i - 1;\n      } else if (bl > ar) l = i + 1;\n      else {\n        long left = Math.max(al, bl);\n        return n % 2 == 1\n          ? left\n          : (left + Math.min(ar, br)) / 2.0;\n      }\n    }\n    throw new IllegalArgumentException();\n  }\n}",
+  "lines": [
+   3,
+   15,
+   18,
+   19
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int findKthLargest(int[] a, int k) {\n    PriorityQueue<Integer> q = new PriorityQueue<>();\n    for (int x : a) {\n      q.add(x);\n      if (q.size() > k) {\n        q.remove();\n      }\n    }\n    return q.element();\n  }\n}",
+  "lines": [
+   3,
+   5,
+   5,
+   7,
+   7,
+   7,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int findMaximizedCapital(\n    int k,\n    int w,\n    int[] profits,\n    int[] capital\n  ) {\n    PriorityQueue<Integer> q = new PriorityQueue<>(\n      Comparator.reverseOrder()\n    );\n    Integer[] ids = new Integer[profits.length];\n    Arrays.setAll(ids, i -> i);\n    Arrays.sort(\n      ids,\n      Comparator.comparingInt(i -> capital[i])\n    );\n    int i = 0;\n    while (k-- > 0) {\n      while (i < ids.length && capital[ids[i]] <= w) {\n        q.add(profits[ids[i++]]);\n      }\n      if (q.isEmpty()) break;\n      w += q.remove();\n    }\n    return w;\n  }\n}",
+  "lines": [
+   8,
+   20,
+   23,
+   23
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public List<List<Integer>> kSmallestPairs(\n    int[] a,\n    int[] b,\n    int k\n  ) {\n    List<List<Integer>> out = new ArrayList<>();\n    PriorityQueue<int[]> q = new PriorityQueue<>(\n      Comparator.comparingInt(x -> x[0])\n    );\n    for (int i = 0; i < Math.min(a.length, k); i++) {\n      q.add(new int[] { a[i] + b[0], i, 0 });\n    }\n    while (!q.isEmpty() && k-- > 0) {\n      int[] x = q.remove();\n      int i = x[1],\n        j = x[2];\n      out.add(List.of(a[i], b[j]));\n      if (++j < b.length) q.add(new int[] {\n        a[i] + b[j],\n        i,\n        j,\n      });\n    }\n    return out;\n  }\n}",
+  "lines": [
+   7,
+   12,
+   18,
+   18
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass MedianFinder {\n  PriorityQueue<Integer> low = new PriorityQueue<>(\n      Comparator.reverseOrder()\n    ),\n    high = new PriorityQueue<>();\n  public void addNum(int x) {\n    low.add(x);\n    high.add(low.remove());\n    if (high.size() > low.size()) {\n      low.add(high.remove());\n    }\n  }\n  public double findMedian() {\n    return low.size() > high.size()\n      ? low.element()\n      : ((double) low.element() + high.element()) / 2;\n  }\n}",
+  "lines": [
+   10,
+   8,
+   10,
+   14
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public String addBinary(String a, String b) {\n    int i = a.length() - 1,\n      j = b.length() - 1,\n      carry = 0;\n    StringBuilder s = new StringBuilder();\n    while (i >= 0 || j >= 0 || carry != 0) {\n      if (i >= 0) carry += a.charAt(i--) - '0';\n      if (j >= 0) carry += b.charAt(j--) - '0';\n      s.append(carry % 2);\n      carry /= 2;\n    }\n    return s.reverse().toString();\n  }\n}",
+  "lines": [
+   3,
+   10,
+   10,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int reverseBits(int n) {\n    int out = 0;\n    for (int i = 0; i < 32; i++) {\n      out = (out << 1) | (n & 1);\n      n >>>= 1;\n    }\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   5,
+   5,
+   5,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int hammingWeight(int n) {\n    int count = 0;\n    while (n != 0) {\n      n &= n - 1;\n      count++;\n    }\n    return count;\n  }\n}",
+  "lines": [
+   3,
+   6,
+   6,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int singleNumber(int[] a) {\n    int xor = 0;\n    for (int x : a) {\n      xor ^= x;\n    }\n    return xor;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   5,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int singleNumber(int[] a) {\n    int[] bits = new int[32];\n    for (int x : a)\n      for (int i = 0; i < 32; i++) {\n        bits[i] += (x >>> i) & 1;\n      }\n    int out = 0;\n    for (int i = 0; i < 32; i++) {\n      out |= (bits[i] % 3) << i;\n    }\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   3,
+   6,
+   10,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int rangeBitwiseAnd(int l, int r) {\n    int shift = 0;\n    while (l != r) {\n      l >>>= 1;\n      r >>>= 1;\n      shift++;\n    }\n    return l << shift;\n  }\n}",
+  "lines": [
+   3,
+   7,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isPalindrome(int x) {\n    if (x < 0 || (x % 10 == 0 && x != 0)) return false;\n    int rev = 0;\n    while (x > rev) {\n      rev = rev * 10 + (x % 10);\n      x /= 10;\n    }\n    return x == rev || x == rev / 10;\n  }\n}",
+  "lines": [
+   4,
+   7,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int[] plusOne(int[] a) {\n    for (int i = a.length - 1; i >= 0; i--) {\n      if (a[i] < 9) {\n        a[i]++;\n        return a;\n      }\n      a[i] = 0;\n    }\n    int[] out = new int[a.length + 1];\n    out[0] = 1;\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   8,
+   8,
+   5
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int trailingZeroes(int n) {\n    int count = 0;\n    for (long d = 5; d <= n; d *= 5) {\n      count += n / d;\n    }\n    return count;\n  }\n}",
+  "lines": [
+   3,
+   5,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int mySqrt(int x) {\n    int l = 1,\n      r = x,\n      best = 0;\n    while (l <= r) {\n      int m = l + (r - l) / 2;\n      if ((long) m * m <= x) {\n        best = m;\n        l = m + 1;\n      } else {\n        r = m - 1;\n      }\n    }\n    return best;\n  }\n}",
+  "lines": [
+   3,
+   12,
+   9,
+   9,
+   12,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public double myPow(double x, int n) {\n    double out = 1;\n    long p = n;\n    if (p < 0) {\n      p = -p;\n      x = 1 / x;\n    }\n    while (p > 0) {\n      if (p % 2 != 0) out *= x;\n      x *= x;\n      p /= 2;\n    }\n    return out;\n  }\n}",
+  "lines": [
+   3,
+   12,
+   12,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxPoints(int[][] a) {\n    int best = 1;\n    for (int i = 0; i < a.length; i++) {\n      Map<String, Integer> m = new HashMap<>();\n      for (int j = i + 1; j < a.length; j++) {\n        int x = a[i][0] - a[j][0],\n          y = a[i][1] - a[j][1],\n          d = gcd(x, y);\n        String k = x / d + \"/\" + y / d;\n        best = Math.max(\n          best,\n          1 + m.merge(k, 1, Integer::sum)\n        );\n      }\n    }\n    return best;\n  }\n  int gcd(int x, int y) {\n    return y == 0 ? x : gcd(y, x % y);\n  }\n}",
+  "lines": [
+   3,
+   11,
+   11,
+   17
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int climbStairs(int n) {\n    int a = 1;\n    int b = 1;\n    for (int i = 2; i <= n; i++) {\n      int next = a + b;\n      a = b;\n      b = next;\n    }\n    return b;\n  }\n}",
+  "lines": [
+   3,
+   4,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int rob(int[] a) {\n    int take = 0,\n      skip = 0;\n    for (int x : a) {\n      int next = skip + x;\n      skip = Math.max(take, skip);\n      take = next;\n    }\n    return Math.max(take, skip);\n  }\n}",
+  "lines": [
+   3,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean wordBreak(String s, List<String> words) {\n    boolean[] dp = new boolean[s.length() + 1];\n    dp[0] = true;\n    for (int i = 0; i < s.length(); i++) if (\n      dp[i]\n    ) for (String w : words)\n      if (s.startsWith(w, i)) {\n        dp[i + w.length()] = true;\n      }\n    return dp[s.length()];\n  }\n}",
+  "lines": [
+   4,
+   9,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int coinChange(int[] coins, int amount) {\n    int[] dp = new int[amount + 1];\n    Arrays.fill(dp, amount + 1);\n    dp[0] = 0;\n    for (int i = 1; i <= amount; i++) for (int c : coins)\n      if (c <= i) {\n        dp[i] = Math.min(dp[i], dp[i - c] + 1);\n      }\n    return dp[amount] > amount ? -1 : dp[amount];\n  }\n}",
+  "lines": [
+   5,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int lengthOfLIS(int[] a) {\n    int[] tails = new int[a.length];\n    int n = 0;\n    for (int x : a) {\n      int i = Arrays.binarySearch(tails, 0, n, x);\n      if (i < 0) i = -i - 1;\n      tails[i] = x;\n      if (i == n) n++;\n    }\n    return n;\n  }\n}",
+  "lines": [
+   3,
+   8,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int minimumTotal(List<List<Integer>> a) {\n    int[] dp = new int[a.size() + 1];\n    for (int i = a.size() - 1; i >= 0; i--) for (\n      int j = 0;\n      j <= i;\n      j++\n    ) {\n      dp[j] = a.get(i).get(j) + Math.min(dp[j], dp[j + 1]);\n    }\n    return dp[0];\n  }\n}",
+  "lines": [
+   3,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int minPathSum(int[][] a) {\n    int[] dp = new int[a[0].length];\n    Arrays.fill(dp, Integer.MAX_VALUE);\n    dp[0] = 0;\n    for (int[] row : a)\n      for (int j = 0; j < row.length; j++) {\n        dp[j] =\n          row[j] +\n          Math.min(\n            dp[j],\n            j == 0 ? Integer.MAX_VALUE : dp[j - 1]\n          );\n      }\n    return dp[dp.length - 1];\n  }\n}",
+  "lines": [
+   5,
+   8,
+   8,
+   8,
+   15
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int uniquePathsWithObstacles(int[][] a) {\n    int[] dp = new int[a[0].length];\n    dp[0] = 1;\n    for (int[] row : a)\n      for (int j = 0; j < row.length; j++) {\n        if (row[j] == 1) {\n          dp[j] = 0;\n        } else if (j > 0) {\n          dp[j] += dp[j - 1];\n        }\n      }\n    return dp[dp.length - 1];\n  }\n}",
+  "lines": [
+   4,
+   10,
+   8,
+   10,
+   10,
+   10,
+   10
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public String longestPalindrome(String s) {\n    int start = 0,\n      len = 1;\n    for (int i = 0; i < 2 * s.length() - 1; i++) {\n      int l = i / 2,\n        r = (i + 1) / 2;\n      while (\n        l >= 0 &&\n        r < s.length() &&\n        s.charAt(l) == s.charAt(r)\n      ) {\n        if (r - l + 1 > len) {\n          start = l;\n          len = r - l + 1;\n        }\n        l--;\n        r++;\n      }\n    }\n    return s.substring(start, start + len);\n  }\n}",
+  "lines": [
+   3,
+   8,
+   15,
+   8
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public boolean isInterleave(\n    String a,\n    String b,\n    String c\n  ) {\n    if (a.length() + b.length() != c.length()) return false;\n    boolean[] dp = new boolean[b.length() + 1];\n    dp[0] = true;\n    for (int i = 0; i <= a.length(); i++) for (\n      int j = 0;\n      j <= b.length();\n      j++\n    ) {\n      if (i + j == 0) continue;\n      char x = c.charAt(i + j - 1);\n      dp[j] =\n        (i > 0 && dp[j] && a.charAt(i - 1) == x) ||\n        (j > 0 && dp[j - 1] && b.charAt(j - 1) == x);\n    }\n    return dp[b.length()];\n  }\n}",
+  "lines": [
+   9,
+   17,
+   17,
+   17,
+   21
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int minDistance(String a, String b) {\n    int[][] dp = new int[a.length() + 1][b.length() + 1];\n    for (int i = 0; i <= a.length(); i++) for (\n      int j = 0;\n      j <= b.length();\n      j++\n    ) {\n      if (i == 0 || j == 0) dp[i][j] = i + j;\n      else if (a.charAt(i - 1) == b.charAt(j - 1)) {\n        dp[i][j] = dp[i - 1][j - 1];\n      } else {\n        dp[i][j] =\n          1 +\n          Math.min(\n            dp[i - 1][j - 1],\n            Math.min(dp[i - 1][j], dp[i][j - 1])\n          );\n      }\n    }\n    return dp[a.length()][b.length()];\n  }\n}",
+  "lines": [
+   3,
+   11,
+   13,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxProfit(int[] a) {\n    int b1 = Integer.MIN_VALUE,\n      s1 = 0,\n      b2 = Integer.MIN_VALUE,\n      s2 = 0;\n    for (int p : a) {\n      b1 = Math.max(b1, -p);\n      s1 = Math.max(s1, b1 + p);\n      b2 = Math.max(b2, s1 - p);\n      s2 = Math.max(s2, b2 + p);\n    }\n    return s2;\n  }\n}",
+  "lines": [
+   3,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maxProfit(int k, int[] a) {\n    int[] buy = new int[k + 1],\n      sell = new int[k + 1];\n    Arrays.fill(buy, Integer.MIN_VALUE);\n    for (int p : a)\n      for (int i = 1; i <= k; i++) {\n        buy[i] = Math.max(buy[i], sell[i - 1] - p);\n        sell[i] = Math.max(sell[i], buy[i] + p);\n      }\n    return sell[k];\n  }\n}",
+  "lines": [
+   3,
+   8,
+   9,
+   8,
+   9
+  ]
+ },
+ {
+  "code": "import java.util.*;\nclass Solution {\n  public int maximalSquare(char[][] a) {\n    int[] dp = new int[a[0].length + 1];\n    int best = 0;\n    for (char[] row : a) {\n      int diag = 0;\n      for (int j = 1; j <= row.length; j++) {\n        int prev = dp[j];\n        dp[j] =\n          row[j - 1] == '1'\n            ? 1 + Math.min(diag, Math.min(dp[j], dp[j - 1]))\n            : 0;\n        diag = prev;\n        best = Math.max(best, dp[j]);\n      }\n    }\n    return best * best;\n  }\n}",
+  "lines": [
+   3,
+   14,
+   14,
+   14,
+   17
+  ]
+ }
+]

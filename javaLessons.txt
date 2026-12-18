@@ -1,0 +1,376 @@
+#İlk Java programın|Your first Java program
+Merhaba Java|Hello Java
+Java 17 ile başlayalım. JDK, kodu derlemek ve çalıştırmak için gereken araçları içerir. Main.java dosyasına bu programı yaz.|Start with Java 17. The JDK includes the tools to compile and run code. Save this program as Main.java.
+public class Main {^  public static void ~main~(String[] args) {^    System.out.println("Hi");^  }^}
+start,render
+Terminalde aynı klasörde javac Main.java çalıştır. Main.class oluşur. Ardından java Main yaz. Ekrana Hi gelir.|Run javac Main.java in that directory to produce Main.class. Then run java Main. You see Hi.
+JVM derlenmiş kodu çalıştırır. main başlangıç metodudur. println metni yazıp alt satıra geçer. Hi yerine adını koyup tekrar derle.|The JVM runs compiled code. main is the entry method. println prints text and a newline. Replace Hi with your name and recompile.
+Ne yazdırılır?|What is printed?;Hi;Main;args
+Hangi araç derler?|Which tool compiles?;javac;java;node
+Derleme hangi dosyayı oluşturur?|Which file is produced by compilation?;Main.class;Main.ts;Main.jar
+Türler ve değişkenler|Types and variables
+Bundan sonraki kısa ifadeleri main içine koyabilirsin. int tam sayı, double ondalıklı sayı, String metin ve boolean doğru ya da yanlış tutar.|Put the next short statements inside main. int stores integers, double decimals, String text and boolean true or false.
+~int~ tasks = 3;^tasks = tasks + 2;^System.out.println(tasks);
+boolean,void
+İlk satır tasks adında bir kutuya 3 koyar. İkinci satır eski değeri okur ve üzerine 2 ekleyip 5 yazar.|The first line puts 3 in a slot named tasks. The second reads the old value, adds 2 and stores 5.
+Tek eşittir atama yapar. int kutusuna metin koyamazsın. tasks değerini 10 yapıp sonucu tahmin et.|A single equals sign assigns a value. An int cannot hold text. Change the initial value to 10 and predict the result.
+Son değer?|Final value?;5;3;32
+Görev tamamlandı mı bilgisinin türü?|Type for whether a task is complete?;boolean;String[];void
+2.5 için hangi tür uygun?|Which type fits 2.5?;double;int;boolean
+Metin ve eşitlik|Text and equality
+String bir nesnedir. Metinleri içeriklerine göre karşılaştırmak için equals çağır. == iki referansın aynı nesneyi gösterip göstermediğine bakar.|String is an object. Call equals to compare contents. == checks whether two references point to the same object.
+String a = new String("OK");^String b = new String("OK");^System.out.println(a.~equals~(b));
+length,substring
+İki new iki ayrı nesne üretir. İçlerinde aynı iki harf var. equals true verirken a == b false verir.|Two new expressions produce distinct objects holding the same letters. equals returns true while a == b returns false.
+length() karakter birimlerini sayar. OK için 2 döner. Metin metodunu çağırdığın değişken null ise hata alırsın.|length() counts character units. OK has two. Calling a method on a null reference fails.
+a.equals(b) ne verir?|What does a.equals(b) return?;true;false;2
+a == b ne verir?|What does a == b return?;false;true;OK
+a.length() kaç?|What is a.length()?;2;1;0
+Karar verme|Decisions
+Bir koşul doğru olduğunda if bloğu çalışır. Aksi halde else bloğu çalışır. >= eşitlik durumunu da içerir.|An if block runs when a condition is true. Otherwise the else block runs. >= includes equality.
+int score = 75;^~if~ (score >= 75) {^  System.out.println("Pass");^} else {^  System.out.println("Retry");^}
+for,return
+75 sınırın tam üzerinde. Program Pass yazdırır ve else kısmını atlar.|75 is exactly the threshold. The program prints Pass and skips else.
+Sadece > kullanırsan 75 geçemez. 74, 75 ve 76 ile sınırı test et.|With > alone, 75 fails. Check boundary values 74, 75 and 76.
+75 için çıktı?|Output at 75?;Pass;Retry;75
+74 için çıktı?|Output at 74?;Retry;Pass;74
+75 > 75 sonucu?|Result of 75 > 75?;false;true;75
+
+#Diziler ve metotlar|Arrays and methods
+Dizi indeksleri|Array indices
+Dizi aynı türde değerleri sabit sayıda kutuda saklar. İlk kutunun indeksi 0. Dizilerde length bir alan, metinlerde length() bir metottur.|An array stores a fixed number of values of one type. Indexing starts at zero. Arrays have a length field and strings have a length() method.
+int[] a = {4, 7, 2};^int last = a.~length~ - 1;^System.out.println(a[last]);
+size(),length()
+Üç kutunun indeksleri 0, 1, 2. length−1 işlemi 2 verir. a[2] içindeki değer de 2.|Three slots have indices 0, 1, 2. length−1 gives index 2. Here the value at a[2] also happens to be 2.
+Son sayıyı 9 yap. Son indeks yine 2, ama değer 9. Boş dizide son eleman okumadan önce uzunluğu kontrol et.|Replace the last number with 9. Its index stays 2 but its value becomes 9. Check the length before reading from an empty array.
+a[1] kaç?|What is a[1]?;7;4;2
+Dizide kaç kutu var?|How many slots?;3;2;4
+Hangi indeks geçersiz?|Which index is invalid?;3;2;0
+Döngüyle toplama|Looping
+for önce sayacı başlatır. Koşul doğru olduğu sürece gövde çalışır ve her tur sonunda sayaç artar.|for initializes a counter. While the condition holds, the body runs and then the counter advances.
+int[] a = {3, 5, 2};^int sum = 0;^for (int i=0; i ~<~ a.length; i++) {^  sum += a[i];^}
+<=,>
+i sırasıyla 0, 1 ve 2 olur. sum önce 3, sonra 8, sonra 10 olur. i=3 iken koşul yanlış.|i visits 0, 1 and 2. sum becomes 3, then 8, then 10. At i=3 the condition fails.
+<= kullanmak a[3] okumaya çalışır. Son turdan sonra dizinin dışına çıkarsın. i++ bir ekler.|Using <= tries to read a[3], beyond the array. i++ adds one.
+Son toplam?|Final sum?;10;8;5
+İkinci tur sonundaki toplam?|Sum after the second pass?;8;5;3
+Gövde kaç kez çalışır?|How often does the body run?;3;4;2
+Metot ve return|Methods and return
+Metot bir işi adlandırır. Bu metodu Main sınıfında main dışına yaz. static sayesinde main içinden doğrudan çağırabilirsin. İlk int geri dönen türdür.|A method names a task. Place this inside Main but outside main. static allows a direct call from main. The first int is the return type.
+static int max(int[] a) {^  int best = a[0];^  for (int x : a) {^    if (x > best) best = x;^  }^  ~return~ best;^}
+break,continue
+main içinde max(new int[]{3,9,5}) çağır. best 3 ile başlar, 9 olur ve 5 gelince değişmez.|Call max(new int[]{3,9,5}) inside main. best starts at 3, becomes 9 and stays there when 5 arrives.
+return metodu hemen bitirir. Döngünün içinde ilk turda dönseydin 3 alırdın. Bu örnek en az bir sayı bekler.|return exits immediately. Returning in the first iteration would give 3. This example requires at least one number.
+[3,9,5] için sonuç?|Result for [3,9,5]?;9;3;5
+[−5,−2] için sonuç?|Result for [−5,−2]?;−2;0;−5
+Boş dizide hangi ifade sorun çıkarır?|Which expression fails on empty input?;a[0];a.length;int
+Hataları ele al|Handling errors
+Geçersiz bir girdi geldiğinde throw ile nedenini belirt. try içinde hata olursa uygun catch bloğu devreye girebilir.|Use throw to signal invalid input. A matching catch can handle a failure in a try block.
+static int first(int[] a) {^  if (a == null || a.length == 0) {^    ~throw~ new IllegalArgumentException();^  }^  return a[0];^}
+throws,break
+Boş dizi geldiğinde ilk kutuya bakmadan istisna fırlatılır. [6,2] gelirse 6 döner.|Empty input throws before the first slot is read. Input [6,2] returns 6.
+İlk koşul doğruysa mantıksal VEYA sağ tarafı çalıştırmaz. Böylece null üzerinde length okunmaz. Çağıran taraf geçerli veri isteyebilir.|Logical OR skips the right side when the left is true. That prevents reading length on null. The caller can request valid data.
+[6,2] sonucu?|Result for [6,2]?;6;2;8
+Boş dizide ne fırlatılır?|What is thrown for an empty array?;IllegalArgumentException;IOException;Error
+Hangi blok istisnayı yakalar?|Which block handles an exception?;catch;throw;return
+
+#Nesne yönelimli Java|Object-oriented Java
+Sınıf ve nesne|Classes and objects
+Sınıf bir görevde hangi verilerin saklandığını tarif eder. new o tariften bağımsız bir nesne oluşturur. Kurucu ilk değerleri ayarlar.|A class describes the data in a task. new creates an independent instance. The constructor sets initial values.
+class Task {^  String title;^  Task(String title) {^    ~this~.title = title;^  }^}
+super,int
+Task a = new Task("Read") ile bir görev oluştur. a.title artık Read. Yeni bir Task daha oluşturursan ayrı bir başlığı olur.|Create Task a = new Task("Read"). Now a.title is Read. A second Task has its own title.
+this.title nesnenin alanı, sağdaki title kurucuya verilen değerdir. Kurucunun adı sınıfla aynıdır ve dönüş tipi yazılmaz.|this.title is the object field. The other title is the constructor argument. A constructor shares the class name and has no return type.
+Sınıfın adı ne?|Class name?;Task;title;Read
+Nesne oluşturan anahtar sözcük?|Keyword that creates an object?;new;this;static
+Başlığın türü?|Type of title?;String;int;Task
+Kapsülleme|Encapsulation
+private alanı dış kodun doğrudan değiştirmesini engeller. Değişikliği metot üzerinden yaparak iş kuralını tek yerde uygularız.|A private field prevents direct changes from outside. A method can enforce a rule in one place.
+class Task {^  ~private~ boolean done;^  void complete() { done = true; }^  boolean isDone() { return done; }^}
+public,abstract
+Yeni görevde done varsayılan olarak false. complete çağrısı bunu true yapar. isDone sonucu okur.|A new task has done set to false by default. complete sets it to true. isDone reads it.
+Alanı doğrudan açmak yerine complete metoduna ileride tarih kaydı da ekleyebilirsin. void değer döndürmez.|You can later record a completion date in complete without exposing the field. void returns no value.
+Başlangıçta done nedir?|Initial done value?;false;true;null
+complete sonrasında isDone ne verir?|What does isDone return after complete?;true;false;null
+complete metodunun dönüş türü?|Return type of complete?;void;boolean;String
+Arayüz ve davranış|Interfaces
+Bir interface hangi davranışın sunulacağını belirtir. implements kullanan sınıf davranışı gerçekleştirir. Aynı arayüzün farklı uygulamaları olabilir.|An interface describes a behavior. An implementing class supplies it. Multiple classes can provide different implementations.
+interface Label { String text(); }^class Ready ~implements~ Label {^  public String text() {^    return "Ready";^  }^}
+extends,import
+Label item = new Ready() yaz. item.text() çağrısı Ready içindeki kodu çalıştırır.|Write Label item = new Ready(). Calling item.text() runs the method in Ready.
+Aynı arayüzle Waiting sınıfı ekleyebilirsin. Çağıran sadece text metodunu bilir. Bir sınıftan kalıtım almak için extends kullanılır.|You could add a Waiting implementation. The caller only needs text. To inherit from another class use extends.
+Arayüzün adı?|Interface name?;Label;Ready;String
+item.text() çıktısı?|Result of item.text()?;Ready;Label;null
+Bir sınıfı miras alan sınıf hangi sözcüğü kullanır?|Which keyword subclasses a class?;extends;implements;return
+Record ve DTO|Records and DTOs
+DTO katmanlar arasında taşınacak veridir. record kısa bir veri tipi tanımlar. Java bileşenlere erişim metotları ve değer karşılaştırması üretir.|A DTO transfers data between layers. A record defines a compact data type. Java generates component accessors and value equality.
+~record~ TaskView(long id, String title) {}
+class,enum
+TaskView t = new TaskView(7L,"Read") oluştur. t.title() Read, t.id() ise 7 verir.|Create TaskView t = new TaskView(7L,"Read"). t.title() returns Read and t.id() returns 7.
+Başlığı değiştirmek için yeni bir değer oluştur. Record içindeki referanslar sabit olsa da içlerinde saklanan listeler değişebilir.|Create a new value for a different title. Record fields are final, but a list referenced by a field can still change.
+Kimliği okuyan metot?|Which method reads the ID?;id();getId();title()
+Başlık hangi tür?|Type of title?;String;long;int
+Aynı id ve başlıklı iki TaskView için equals?|equals on two TaskView records with identical values?;true;false;null
+#Koleksiyonlar|Collections
+ArrayList ve generics|ArrayList and generics
+import java.util.* ile koleksiyonları kullan. List<String> sadece metin kabul eder. ArrayList gerektiğinde büyür. Sayı listesi için int yerine Integer kullan.|Import java.util.* for collections. List<String> accepts strings. ArrayList grows as needed. Use Integer rather than int as a type argument.
+List<String> tasks = new ~ArrayList~<>();^tasks.add("Read");^tasks.add("Code");^System.out.println(tasks.get(1));
+HashSet,HashMap
+İlk ekleme indeks 0’a, ikinci 1’e gider. get(1) ikinci metni döndürür.|The first insertion goes to index 0 and the second to 1. get(1) returns the second string.
+size() dolu eleman sayısıdır. İndeksle okuma sabit zamandır. Ortadan silme sonrakileri kaydırabilir.|size() counts elements. Indexed reads are constant time. Removing from the middle may shift later items.
+Çıktı?|Output?;Code;Read;1
+tasks.size() kaç?|What is tasks.size()?;2;1;0
+Tam sayı listesi için tür?|Type for a list of integers?;List<Integer>;List<int>;List<double>
+HashSet ile tekilleştirme|Distinct values with HashSet
+Set her değerden bir tane tutar. HashSet içinde arama genelde hızlıdır. Elemanların eklenme sırasını koruyacağını varsayma.|A set keeps one copy of each value. HashSet supports fast average lookups. Do not assume insertion order.
+Set<Integer> seen = new ~HashSet~<>();^seen.add(4);^boolean added = seen.add(4);
+ArrayList,TreeMap
+İlk 4 eklenir ve true döner. İkinci 4 zaten vardır. add false verir ve boyut değişmez.|The first 4 is added and returns true. The second already exists. add returns false and the size stays fixed.
+Bir dizide tekrar ararken add false verdiği anda tekrar buldun. contains üyelik kontrol eder.|While scanning for duplicates, the first false from add identifies a repeat. contains checks membership.
+added nedir?|Value of added?;false;true;4
+seen.size() kaç?|What is seen.size()?;1;2;4
+seen.contains(4) sonucu?|Result of seen.contains(4)?;true;false;null
+HashMap ile sayma|Counting with HashMap
+Map anahtarı değere bağlar. Bir kelimeyi anahtar, kaç kez geçtiğini değer yap. put aynı anahtarda önceki değeri değiştirir.|Map links a key to a value. Use a word as the key and its frequency as the value. put replaces an earlier value for that key.
+Map<String,Integer> m = new HashMap<>();^for (String s : List.of("a","b","a")) {^  m.put(s, m.~getOrDefault~(s, 0) + 1);^}
+containsKey,get
+İlk a bulunamaz, varsayılan 0 üzerine 1 eklenir. b de 1 olur. Son a eski değer 1’i 2’ye çıkarır.|The first a is absent so 0 becomes 1. b becomes 1 too. The last a updates 1 to 2.
+Eksik anahtar için get null verebilir. getOrDefault ile sayımı sıfırdan başlatırız. m.size() farklı anahtarları sayar.|get can return null for a missing key. getOrDefault starts the count at zero. m.size() counts distinct keys.
+m.get("a") kaç?|What is m.get("a")?;2;1;3
+m.get("b") kaç?|What is m.get("b")?;1;2;0
+m.size() kaç?|What is m.size()?;2;3;1
+Deque ile sıra ve yığın|Queues and stacks
+Deque iki uçtan işlem yapabilir. Kuyrukta sona ekleyip baştan alırız. Yığında aynı uçtan ekleyip çıkarırız.|Deque supports both ends. A queue adds at the back and removes at the front. A stack uses the same end for both.
+Deque<Integer> q = new ArrayDeque<>();^q.addLast(3);^q.addLast(8);^int first = q.~removeFirst~();
+removeLast,size
+3 önce, 8 sonra bekler. İlk geleni çıkarınca first 3 olur. İçeride 8 kalır.|3 arrives before 8. Removing the first arrival gives 3. Only 8 remains.
+Bu davranış FIFO. Son ekleneni önce almak istersen removeLast kullan. Boş sırada pollFirst null döndürür.|This is FIFO. Use removeLast for the newest item instead. pollFirst returns null on an empty queue.
+first kaç?|Value of first?;3;8;2
+İçeride kaç öğe kalır?|How many items remain?;1;0;2
+Son ekleneni önce alma kuralı?|What is newest-first order called?;LIFO;FIFO;BFS
+
+#Modern Java ve test|Modern Java and testing
+Lambda ifadeleri|Lambdas
+Bir işlevi değişken gibi taşıyabilirsin. Predicate bir değer alıp boolean veren davranıştır. java.util.function paketindedir.|A function can be passed as a value. Predicate takes one input and returns a boolean. It lives in java.util.function.
+Predicate<Integer> pass = n ~->~ n >= 75;^boolean ok = pass.test(80);
+=>,==
+Okun solu girdi, sağı çalışacak ifade. test(80) ile n yerine 80 gelir ve 80 >= 75 değerlendirilir.|The left side names the input and the right side is the expression. test(80) evaluates 80 >= 75.
+Aynı koşulu farklı sayılarda kullanabilirsin. Java lambdası için ok -> şeklindedir.|Reuse the condition across different scores. Java uses the arrow -> for lambdas.
+ok nedir?|Value of ok?;true;false;80
+pass.test(74) sonucu?|Result for pass.test(74)?;false;true;74
+Predicate hangi türü döndürür?|What does a Predicate return?;boolean;String;void
+Stream ile dönüşüm|Stream transformations
+stream bir işlem dizisi başlatır. filter koşula uyanları geçirir, map her birini dönüştürür. toList sonuçları toplar.|stream starts a pipeline. filter retains matches, map transforms each value and toList collects the results.
+var result = List.of(1,2,3).stream()^  .~filter~(x -> x > 1)^  .map(x -> x * 2)^  .toList();
+map,count
+Önce 1 elenir. 2 ve 3 sırayla 4 ve 6 olur. Başlangıç listesi değişmez.|First 1 is discarded. Then 2 and 3 become 4 and 6. The original list stays unchanged.
+filter ve map ara işlemlerdir. toList gibi son işlem çalışmayı başlatır. var türü derleme sırasında çıkartır.|filter and map are intermediate operations. A terminal operation like toList starts processing. var infers a type at compile time.
+İlk sonuç kaç?|First output value?;4;2;6
+Sonuçta kaç değer var?|How many results?;2;3;1
+Hangisi son işlemdir?|Which operation is terminal?;toList;filter;map
+Optional
+Bir arama sonuç bulamayabilir. Optional<T> bu ihtimali görünür kılar. orElse boş durumda kullanılacak değeri verir.|A search may find nothing. Optional<T> makes absence visible. orElse supplies a fallback.
+Optional<String> name = Optional.empty();^String text = name.~orElse~("Guest");
+get,isPresent
+Boş kutu için text Guest olur. Optional.of("Ada") olsaydı text Ada olurdu.|An empty container gives Guest. Optional.of("Ada") would give Ada.
+Boş Optional üzerinde get çağırmak hata üretir. isPresent varlığı sorgular. orElseThrow hata vermek istediğinde kullanılır.|Calling get on an empty Optional throws. isPresent tests presence. Use orElseThrow when absence should fail.
+text değeri?|Value of text?;Guest;null;Ada
+name.isPresent() sonucu?|Result of name.isPresent()?;false;true;Guest
+Yoksa istisna atan metot?|Which method throws on absence?;orElseThrow;isPresent;orElse
+JUnit ile birim testi|Unit testing with JUnit
+JUnit bir test kütüphanesi. JUnit Jupiter bağımlılığı olan projede src/test/java altına test yaz. @Test çalıştırılacak metodu işaretler.|JUnit is a testing library. In a project with JUnit Jupiter, put tests under src/test/java. @Test marks a test method.
+@~Test~^void largerWins() {^  int result = Math.max(3, 9);^  assertEquals(9, result);^}
+Service,Override
+Önce veriyi seç, metodu çağır, beklenenle karşılaştır. Burada sonuç 9 olduğu için test geçer.|Choose inputs, call the method and compare against the expected value. The result is 9 so the test passes.
+Test için org.junit.jupiter.api.Test ve statik Assertions.assertEquals kullan. İkinci denemede negatif sayılarla sınırları kontrol et.|Import org.junit.jupiter.api.Test and statically import Assertions.assertEquals. Try a second case with negative inputs.
+Beklenen değer?|Expected value?;9;3;12
+Math.max(-5,-2) sonucu?|Result of Math.max(-5,-2)?;-2;-5;0
+JUnit test metodu hangi ekle işaretlenir?|Which annotation marks a JUnit test method?;@Test;@Service;@Entity
+#JVM ve eşzamanlılık|JVM and concurrency
+Referanslar ve bellek|References and memory
+JVM, Java bytecode çalıştırır. Metot çağrıları için her iş parçacığının kendi çağrı yığını vardır. Nesneler kavramsal olarak ortak heap alanında yaşar.|The JVM runs Java bytecode. Each thread has its own call stack. Objects conceptually live on the shared heap.
+int[] a = {2, 5};^int[] b = ~a~;^b[0] = 9;^System.out.println(a[0]);
+a.clone(),null
+Program 9 yazar. a ve b aynı diziyi gösteriyor. Bir değişkene diğerini atamak, dizinin tamamını kopyalamaz.|The program prints 9. Both names point to the same array. Assigning one variable to the other does not duplicate its contents.
+Bağımsız bir int dizisi istersen a.clone() çağır. Java referansın değerini kopyalar. Metot içindeki bir parametreyi başka diziye bağlamak çağıranın değişkenini değiştirmez.|Use a.clone() for an independent int array. Java copies the value of a reference. Reassigning a method parameter to another array does not reassign the caller’s variable.
+a[0] kaç?|What is a[0]?;9;2;5
+Bağımsız int dizisi üreten ifade?|Which expression makes an independent int array?;a.clone();a;b
+Her iş parçacığına özel olan hangisi?|Which belongs to each individual thread?;Stack;Heap;Class
+Garbage collection
+Bir nesneye artık çalışan koddan güçlü referanslarla ulaşılamıyorsa çöp toplayıcı belleğini geri kazanabilir. Tam zamanını uygulama belirlemez.|When an object is no longer strongly reachable from live roots, garbage collection can reclaim its memory. Application code does not choose the exact time.
+List<String> a = new ArrayList<>();^a.add("Read");^List<String> b = a;^a = ~null~;^System.out.println(b.size());
+b,a
+a bağlantısı silinir ama b üzerinden listeye hâlâ erişilir. b.size() 1 döndürür. a değişkenini boşaltmak listeyi temizlemez.|The link from a is removed but b still reaches the list. b.size() returns 1. Clearing a does not empty the list.
+Geçersiz referans için null kullanılır. Canlı bir koleksiyonda gereksiz nesneleri tutmak bellek tüketir. Dosya gibi kaynakları kapatmak için try-with-resources kullan.|null represents no reference. Unneeded objects in a live collection can retain memory. Use try-with-resources to close resources like files.
+b.size() sonucu?|Result of b.size()?;1;0;2
+Listeye hangi değişken erişir?|Which variable reaches the list?;b;a;null
+Dosya kapatma için hangi yapı?|Which construct closes a file resource?;try-with-resources;System.gc();new
+Thread ve join|Threads and join
+Thread bağımsız bir yürütme akışıdır. start yeni iş parçacığını başlatır. join çağıran akışı o iş bitene kadar bekletir.|A Thread is a separate flow of execution. start launches it. join waits for it to finish.
+static void demo() throws InterruptedException {^  Thread worker = new Thread(() -> System.out.print("A"));^  worker.~start~();^  worker.join();^  System.out.print("B");^}
+join,interrupt
+worker A yazar. Ana akış join yüzünden worker bitmeden B yazamaz. Normal tamamlanmada sonuç AB olur.|The worker prints A. The calling thread cannot print B until join returns after the worker finishes. Normal output is AB.
+join satırını çıkarırsan BA da görebilirsin. run metodunu doğrudan çağırmak aynı akışta normal bir metot çağrısıdır.|Removing join also allows BA. Calling run directly is an ordinary method call on the same thread.
+Normal çıktı?|Normal output?;AB;BA;B
+Tamamlanmayı bekleyen metot?|Which method waits for completion?;join;start;run
+Yeni iş parçacığı başlatan metot?|Which method starts a new thread?;start;run;join
+Yarış durumu|Race conditions
+İki istek aynı sayacı artırırsa ikisi de eski değeri okuyup aynı sonucu yazabilir. Paylaşılan sayaç için java.util.concurrent.atomic.AtomicInteger kullanabilirsin.|Two requests may read the same old count and overwrite one another. A shared counter can use java.util.concurrent.atomic.AtomicInteger.
+AtomicInteger count = new AtomicInteger(0);^count.~incrementAndGet~();^int value = count.incrementAndGet();
+get,decrementAndGet
+Başlangıç 0. İlk çağrı 1, ikinci çağrı 2 üretir. Her artırma tek bir atomik işlem olarak görünür.|Start at 0. The first call produces 1 and the next produces 2. Each increment appears as one atomic operation.
+Normal count++ okuma, artırma ve yazma içerir. volatile görünürlük sağlar ama bunları tek atomik işlem yapmaz. Birden çok alanın ortak kuralı için ayrıca kilit gerekebilir.|Ordinary count++ reads, increments and writes. volatile provides visibility but does not make those steps atomic. A rule involving multiple fields may need locking.
+value kaç?|What is value?;2;1;0
+Sadece okuyan metot?|Which method only reads?;get;incrementAndGet;decrementAndGet
+Tek bir atomik artış hangisi?|Which performs an atomic increment?;incrementAndGet();count++;get()
+
+#Spring Boot ile ilk API|First API with Spring Boot
+Projeyi başlat|Bootstrap the project
+Spring Boot bir Java uygulamasının bileşenlerini ve web sunucusunu kurmaya yardım eder. start.spring.io üzerinden Maven, Java 17 ve Spring Web seç. Çıkan projeyi aç.|Spring Boot helps configure application components and a web server. At start.spring.io choose Maven, Java 17 and Spring Web. Open the generated project.
+@~SpringBootApplication~^public class TasksApplication {^  public static void main(String[] args) {^    SpringApplication.run(TasksApplication.class, args);^  }^}
+RestController,Bean
+Proje kökünde ./mvnw spring-boot:run çalıştır. Günlükte sunucunun portunu bul. Varsayılan 8080. Henüz bir adres tanımlamadığın için / isteği 404 verebilir.|Run ./mvnw spring-boot:run at the project root. Find the server port in the logs. The default is 8080. A request to / may return 404 before you add a route.
+main Java girişidir. run uygulama bağlamını başlatır. Controller sınıflarını ana sınıfın paketine veya altına koy ki taramada bulunsunlar.|main is the Java entry point. run starts the application context. Place controllers in the main package or below for component scanning.
+Maven bağımlılık dosyası?|Maven dependency file?;pom.xml;package.json;Main.java
+Varsayılan HTTP portu?|Default HTTP port?;8080;5432;3000
+Hangi çağrı Spring bağlamını başlatır?|What starts the Spring context?;SpringApplication.run;System.out.println;Math.max
+İlk GET isteği|First GET request
+Tarayıcı bir adrese GET gönderir. Controller hangi metodun yanıt vereceğini belirler. @RestController dönüş değerini HTTP gövdesine yazar.|A browser sends GET to a URL. A controller maps requests to methods. @RestController writes the return value to the response body.
+@RestController^class TaskController {^  @~GetMapping~("/tasks")^  List<String> all() {^    return List.of("Read", "Code");^  }^}
+PostMapping,Service
+http://localhost:8080/tasks adresini aç. İstek all metoduna gider. Spring listeyi JSON biçiminde ["Read","Code"] olarak gönderir.|Open http://localhost:8080/tasks. The request reaches all. Spring serializes the list as JSON ["Read","Code"].
+React tarafında fetch ile alacağın veri bu. Controller’a eğik çizgiden sonraki yol yazılır. GET veri okumak içindir.|This is what React can read with fetch. The mapping specifies the URL path. GET retrieves data.
+İstenen yol?|Request path?;/tasks;/all;/api
+Hangi HTTP metodu?|Which HTTP method?;GET;POST;DELETE
+Yanıtta kaç başlık var?|How many titles are returned?;2;1;0
+Yol ve sorgu|Path and query
+Belirli bir görevin kimliğini URL yolundan al. İsteğe bağlı görünüm ayarını soru işaretinden sonra gönder. Bu metodu controller içine ekle.|Read a task ID from the URL path. Send an optional display setting after the question mark. Add this method inside the controller.
+@GetMapping("/tasks/{id}")^String one(@~PathVariable~("id") long id,^  @RequestParam(defaultValue="false", name="full") boolean full) {^  return id + "/" + full;^}
+RequestBody,Service
+GET /tasks/7?full=true isteğinde id 7, full true olur. Yanıt 7/true. Bu örnek yalnız parametreleri gösteriyor.|GET /tasks/7?full=true binds id to 7 and full to true. It returns 7/true. This example only demonstrates parameter binding.
+GET /tasks/7 çağrısı full göndermez. defaultValue false kullanılır. Geçersiz bir sayısal kimlik bağlanamaz.|GET /tasks/7 omits full so the default false is used. An invalid numeric ID cannot be bound.
+/tasks/7 için id kaç?|What is id for /tasks/7?;7;0;1
+full yoksa değeri?|Value when full is missing?;false;true;null
+Sorgu parametresini hangi ek okur?|Which annotation reads a query parameter?;@RequestParam;@PathVariable;@RequestBody
+POST ve JSON|POST and JSON
+Yeni görev verisini JSON gövdesinde gönder. Spring @RequestBody ile alanları record bileşenlerine çevirir. Bu örnek henüz kayıt yapmadan veriyi geri gösterir.|Send a new task in a JSON body. @RequestBody maps fields into a record. Here we echo the data before adding storage.
+record CreateTask(String title) {}^@PostMapping("/tasks")^CreateTask echo(@~RequestBody~ CreateTask input) {^  return input;^}
+PathVariable,RequestParam
+Content-Type olarak application/json ve gövde olarak {"title":"Read"} gönder. input.title() artık Read verir.|Send Content-Type application/json with {"title":"Read"}. input.title() now returns Read.
+Girdi tipinde id yok. Kimliği daha sonra sunucu üretecek. Başlığın boş olup olmadığını ayrıca doğrulamak gerekir.|There is no ID in the input type. The server will generate it later. Nonblank titles require separate validation.
+HTTP metodu?|HTTP method?;POST;GET;HEAD
+input.title() değeri?|Value of input.title()?;Read;title;id
+JSON içerik türü?|JSON content type?;application/json;text/plain;text/html
+
+#Katmanlar ve iş kuralları|Layers and business rules
+Service ve bean|Service and beans
+Bean, Spring’in oluşturup yönettiği nesnedir. @Service bir iş kuralını HTTP detaylarından ayırmak için kullandığımız sınıfı işaretler.|A bean is an object managed by Spring. @Service marks a class where we separate business rules from HTTP details.
+@~Service~^class TaskService {^  String clean(String title) {^    return title.strip();^  }^}
+Entity,GetMapping
+clean("  Read  ") iki uçtaki boşlukları temizler. clean("Read book") ortadaki boşluğu korur.|clean("  Read  ") removes surrounding spaces. clean("Read book") keeps the inner space.
+Aynı kuralı hem controller hem zamanlanmış görev çağırabilir. Paylaşılan servis alanlarında kullanıcının isteğine özel değer tutma.|Both a controller and a scheduled job can reuse the rule. Avoid storing request-specific state in shared service fields.
+clean(" Read ") sonucu?|Result of clean(" Read ")?;Read;READ;null
+Bu sınıfı Spring’e tanıtan ek?|Which annotation registers this service?;@Service;@Id;@Test
+İş kuralının yeri?|Where does the business rule belong?;TaskService;pom.xml;JSON
+Bağımlılık enjeksiyonu|Dependency injection
+Controller servise ihtiyaç duyar. İçinde new ile servis oluşturmak yerine kurucuda iste. Spring uygun bean’i vererek nesneyi kurar.|A controller needs a service. Request it in the constructor instead of creating one inside. Spring supplies the matching bean.
+@RestController^class TaskController {^  private final TaskService service;^  ~TaskController~(TaskService service) {^    this.service = service;^  }^}
+TaskService,main
+Önce TaskService nesnesi hazır olur. Sonra controller kurucusuna gönderilir. Artık POST metodunda service.clean(input.title()) çağırabilirsin.|TaskService is prepared first, then passed into the controller constructor. The POST method can call service.clean(input.title()).
+Tek kurucuda @Autowired zorunlu değildir. Testte kurucuya deneme servisi vermek kolaydır. Önceki controller sınıfına bu kurucuyu ekle.|A single constructor needs no @Autowired. Tests can supply a substitute. Add this constructor to the earlier controller.
+Bağımlılığın türü?|Dependency type?;TaskService;String;TaskController
+Kurucunun adı?|Constructor name?;TaskController;TaskService;clean
+Alanı yeniden atamayı engelleyen sözcük?|Which keyword prevents field reassignment?;final;public;new
+Girdi doğrulama|Input validation
+Validation bağımlılığını ekle. jakarta.validation içinden @Valid ve constraints.NotBlank kullan. @NotBlank null, boş ve sadece boşluk içeren metinleri reddeder.|Add the Validation dependency. Use jakarta.validation.Valid and constraints.NotBlank. @NotBlank rejects null, empty and whitespace-only text.
+record CreateTask(@NotBlank String title) {}^@PostMapping("/tasks")^String create(@~Valid~ @RequestBody CreateTask input) {^  return service.clean(input.title());^}
+Service,Id
+Eski echo metodunun yerine bunu koy. {"title":"  "} gönderdiğinde normal ayarlarda 400 alırsın. Geçerli başlık servise ulaşır.|Replace the previous echo method. Sending {"title":"  "} normally yields 400. A valid title reaches the service.
+@RequestBody veriyi okur. @Valid kuralları çalıştırır. React formundaki kontrol sunucunun doğrulama ihtiyacını kaldırmaz.|@RequestBody reads the data. @Valid triggers validation. A React form check does not replace server validation.
+Boş başlıkta durum kodu?|Status for a blank title?;400;200;201
+Sadece boşlukları reddeden kural?|Which constraint rejects whitespace-only text?;@NotBlank;@NotNull;@Id
+Doğrulamayı tetikleyen ek?|Which annotation triggers validation?;@Valid;@Entity;@Test
+HTTP yanıtları|HTTP responses
+HTTP durum kodu çağırana işlemin sonucunu söyler. Başarılı okuma için 200, yeni kayıt için 201, bulunamayan kaynak için 404 kullan.|HTTP status communicates an outcome. Use 200 for a successful read, 201 for creation and 404 for a missing resource.
+ResponseEntity<String> reply(Optional<String> task) {^  return ResponseEntity.~of~(task);^}
+ok,created
+Optional.of("Read") doluysa 200 ve Read döner. Optional.empty() için 404 ve boş gövde oluşur.|Optional.of("Read") produces 200 and Read. Optional.empty() produces 404 with no body.
+ResponseEntity hem gövdeyi hem durumu taşır. Bulunamayan tek görev ile boş görev listesini ayır. Geçerli bir boş liste 200 dönebilir.|ResponseEntity carries the body and status. Distinguish a missing task from a valid empty collection, which can return 200.
+Tek görev yoksa?|One task is absent?;404;201;200
+Başarıyla oluşturulduysa?|Successfully created?;201;400;404
+Dolu Optional için durum?|Status for a present Optional?;200;404;500
+#JPA ve veritabanı|JPA and persistence
+Entity ve kimlik|Entity and ID
+Spring Data JPA ve yerel alıştırma için H2 ekle. jakarta.persistence ekleri Java nesnesinin veritabanındaki karşılığını tarif eder. Her Task bir satırdır.|Add Spring Data JPA and H2 for local practice. jakarta.persistence annotations describe how objects map to the database. Each Task is a row.
+@Entity^class Task {^  @~Id~ @GeneratedValue Long id;^  String title;^  protected Task() {}^  Task(String title) { this.title = title; }^}
+Valid,Service
+new Task("Read") bir nesne oluşturur. Kaydetmeden önce id null olabilir. Kayıt sırasında kimlik üretimini sağlayıcı yönetir.|new Task("Read") creates an object. Its ID may be null before saving. The persistence provider manages ID generation.
+@Id benzersiz kimliği belirtir. @GeneratedValue nasıl atanacağını yönetime bırakır. JPA nesne oluşturmak için parametresiz kurucuya ihtiyaç duyar.|@Id marks identity. @GeneratedValue delegates generation. JPA requires a no-argument constructor for instantiation.
+Kimliğin türü?|ID type?;Long;String;boolean
+Başlangıçta id ne olabilir?|Initial ID can be what?;null;Read;true
+Kimlik üretimini belirten ek?|Which annotation requests generated IDs?;@GeneratedValue;@Service;@GetMapping
+Repository
+Repository veri erişimini kapsar. Spring Data, JpaRepository arayüzünü genişlettiğinde onun için bir uygulama oluşturabilir. Tipler sırasıyla nesne ve kimlik türüdür.|A repository encapsulates data access. Spring Data can supply an implementation when you extend JpaRepository. Type arguments identify the entity and its ID.
+interface TaskRepository^    ~extends~ JpaRepository<Task, Long> {^  List<Task> findByTitle(String title);^}
+implements,import
+Servis kurucusuna TaskRepository repo ekle. repo.save(new Task("Read")) ile kaydet. repo.findById(7L) bir Optional<Task> verir.|Inject TaskRepository repo into the service. Save with repo.save(new Task("Read")). repo.findById(7L) returns Optional<Task>.
+findByTitle adı Task içindeki title alanını kullanır. İki görev aynı başlığa sahip olabileceği için liste döndürüyoruz.|findByTitle uses the title field of Task. Two tasks can share a title so we return a list.
+Kayıt yapan metot?|Which method saves?;save;findAll;get
+findById sonucu?|Result type of findById?;Optional<Task>;String;boolean
+Aynı başlıklı kayıtları getiren metot?|Which method finds matching titles?;findByTitle;findById;deleteAll
+Transaction
+Bir işlem sırasında yapılan değişiklikler birlikte başarılı olmalı. Spring tarafından yönetilen serviste @Transactional ile sınır tanımla.|Changes within one operation should succeed together. Use @Transactional on a Spring-managed service method to define the boundary.
+@~Transactional~^public void rename(long id, String title) {^  Task t = repo.findById(id).orElseThrow();^  t.title = title.strip();^}
+Entity,RequestBody
+Controller servis üzerinden rename çağırır. Görev bulunursa JPA yönetilen nesnenin değiştiğini algılar ve başarılı işlemde günceller.|The controller calls rename through the service. If found, JPA detects the managed object change and writes it on successful commit.
+Varsayılan olarak dışarı taşan RuntimeException geri almaya yol açar. Aynı sınıfta doğrudan çağrı proxy üzerinden geçmeyebilir.|An escaping RuntimeException triggers rollback by default. A direct call inside the same class may bypass the proxy.
+Aranan alan hangisi?|Which field is used for lookup?;id;title;name
+Değişen alan hangisi?|Which field changes?;title;id;repo
+Varsayılan geri alma örneği?|Which triggers rollback by default?;RuntimeException;IOException;SQLException
+Görev kaydetme|Saving a task
+Controller, servis ve repository parçalarını birleştir. Servise bu metodu ekle. Veri tabanı nesnesini dışarı vermeden bir TaskView üret.|Connect controller, service and repository. Add this service method. Return a TaskView without exposing the persistence entity.
+@Transactional^public TaskView create(CreateTask input) {^  Task t = repo.~save~(new Task(clean(input.title())));^  return new TaskView(t.id, t.title);^}
+delete,findById
+POST metodunda service.create(input) çağır ve ResponseEntity.status(201).body(view) döndür. Read kaydı için istemci kimlik ve başlık alır.|In POST call service.create(input) and return ResponseEntity.status(201).body(view). The client receives the saved ID and title.
+Akışı izle. JSON önce CreateTask olur. Servis Task oluşturur. Kayıttan dönen nesne TaskView verisini sağlar. H2 bellek modunda yeniden başlatınca veriyi kaybedebilirsin.|Trace the flow. JSON becomes CreateTask, the service constructs Task and the saved entity supplies TaskView. In-memory H2 can lose data on restart.
+Girdi tipi?|Input type?;CreateTask;TaskView;Long
+Çıktı tipi?|Output type?;TaskView;Task;CreateTask
+Veritabanına hangi tip kaydedilir?|Which type is persisted?;Task;CreateTask;TaskView
+
+#Test ve React bağlantısı|Tests and React integration
+Servis testi|Service test
+spring-boot-starter-test ile JUnit ve Mockito kullanabilirsin. Test için gerçek veritabanı açmadan repository yerine sahte bir nesne ver.|Use JUnit and Mockito from spring-boot-starter-test. Supply a mock repository in place of a real database.
+@Test^void trimsTitle() {^  var repo = Mockito.~mock~(TaskRepository.class);^  var service = new TaskService(repo);^  assertEquals("Read", service.clean(" Read "));^}
+verify,equals
+Serviste repo alanını ve onu alan kurucuyu tanımladığını varsayıyoruz. clean veritabanını çağırmadan boşlukları temizler.|This assumes a repo field and constructor in the service. clean trims whitespace without calling the database.
+Bu test yalnızca temizleme kuralını sınar. SQL sorgusunun doğru olduğunu veya HTTP isteğinin çalıştığını göstermez.|This checks only the cleanup rule. It does not prove SQL or HTTP behavior.
+Beklenen başlık?|Expected title?;Read;READ;read
+Taklit edilen bağımlılık?|Mocked dependency?;TaskRepository;TaskService;TaskView
+Doğrudan test edilen metot?|Method directly tested?;clean;save;findById
+API testi|API testing
+SpringBootTest uygulama bağlamını açar. Test bağımlılıkları ve MockMvc yapılandırmasıyla gerçek bir ağ portu açmadan istek gönderebilirsin.|SpringBootTest loads the application context. With test dependencies and MockMvc configured you can send requests without opening a network port.
+@SpringBootTest^@AutoConfigureMockMvc^class TaskApiTest {^  @Autowired MockMvc mvc;^  @Test void list() throws Exception {^    mvc.perform(~get~("/tasks"))^      .andExpect(status().isOk());^  }^}
+post,delete
+get ve status için MockMvcRequestBuilders ve MockMvcResultMatchers statik metotlarını kullan. GET /tasks sonucunda 200 bekliyoruz.|Use static get and status methods from MockMvcRequestBuilders and MockMvcResultMatchers. We expect 200 from GET /tasks.
+Yanıt gövdesi yanlış olsa da bu test geçebilir. İlk örnekteki sabit liste için jsonPath("$[0]").value("Read") kontrolünü ekleyebilirsin.|This test could pass with a wrong body. For the initial fixed list, add a jsonPath("$[0]").value("Read") assertion.
+Beklenen kod?|Expected status?;200;201;404
+Sınanan yol?|Path under test?;/tasks;/task;/login
+İsteği kim simüle eder?|What simulates the request?;MockMvc;JPA;TaskView
+React ve fetch|React and fetch
+İlk GET örneği metin listesi veriyor. React tarafında async bir fonksiyon içinde isteği gönder. Aynı kaynakta göreli adres kullanabilirsin.|Our first GET returns a list of strings. Make the request inside an async function on the React side. A relative URL works on the same origin.
+const res = await ~fetch~("/tasks");^if (!res.ok) throw new Error("Failed");^const tasks: string[] = await res.json();
+JSON.parse,Math.max
+200 ile ["Read","Code"] gelir. React içinde tasks.map ile iki öğe gösterebilirsin. Bu kod TypeScript tarafında çalışır.|A 200 brings ["Read","Code"]. Render two items with tasks.map in React. This snippet runs on the TypeScript side.
+fetch bir 404 aldığında otomatik olarak hata fırlatmaz. res.ok kontrolü bu yüzden var. Farklı geliştirme portlarında proxy veya uygun bir CORS yapılandırması gerekir.|fetch does not automatically throw for HTTP 404. Check res.ok. Separate development ports need a proxy or appropriate CORS configuration.
+JSON gövdesini hangi metot okur?|What reads the JSON body?;res.json();res.ok;tasks.map()
+404 durumunda res.ok?|res.ok on 404?;false;true;404
+Örnekte kaç başlık var?|How many titles in the example?;2;1;0
+Uçtan uca proje|End-to-end project
+Son hedefin eklediğin görevi listede görmek. İlk GET içindeki sabit listeyi değiştir. Controller service.all() çağırsın. Bu metodu servise ekle.|Your goal is to see a created task in the list. Replace the fixed GET list with a call to service.all(). Add this method to the service.
+public List<TaskView> all() {^  return repo.~findAll~().stream()^    .map(t -> new TaskView(t.id, t.title))^    .toList();^}
+deleteAll,count
+GET artık List<TaskView> döndürür. React türünü {id:number, title:string}[] yap. Bir görev oluştur, listeyi yeniden getir ve task.id değerini key olarak kullan.|GET now returns List<TaskView>. Change the React type to {id:number, title:string}[]. Create a task, reload the list and use task.id as the key.
+Kabul kontrolü yap. Geçerli POST 201 vermeli. Boş başlık 400 almalı. Sonraki GET yeni görevi bir kez içermeli. Sayfayı yenileyip sonucu kontrol et.|Check acceptance criteria. Valid POST should return 201. A blank title should give 400. The next GET should include the new task once. Refresh the page to confirm.
+Yeni listedeki öğe tipi?|New list item type?;TaskView;String;CreateTask
+React için kalıcı anahtar?|Stable React key?;task.id;Math.random();index
+Geçerli POST için beklenen durum?|Expected status for a valid POST?;201;404;400

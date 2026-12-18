@@ -1,0 +1,207 @@
+İki sıralı diziyi, tekrarları koruyarak A’nın içinde küçükten büyüğe birleştir. A’nın ilk m sayısı gerçek, kalan n kutusu B için ayrılmış.|Merge two sorted arrays into A in ascending order, keeping duplicates. Only the first m entries of A are data. The remaining n slots are reserved for B.
+A = [1,2,3,0,0,0]   m = 3 / B = [2,5,6]   n = 3 / A → [1,2,2,3,5,6]
+İki dizide de 2 var. İkisini de tut. Örneğin m=1 ve A=[0,0] ise ilk sıfır gerçek bir sayıdır.|Both inputs contain 2. Keep both. If m=1 and A=[0,0], the first zero is real data.
+B’yi boş yerlere yaz. [1,2,3,2,5,6] olur. Sonra sayısal sırala. Bu işe yarar ama zaten sıralı iki grubu baştan sıralar.|Copy B into the spare slots to get [1,2,3,2,5,6]. A numeric sort works but repeats work on two sorted groups.
+A=[4,0] ve B=[1] düşün. Başa 1 yazarsan 4 kaybolur. En büyük sayıyı sona yazarsan henüz okumadığın yere dokunmazsın.|With A=[4,0] and B=[1], writing 1 first destroys 4. Place the largest value at the back to protect unread data.
+Üç işaretçi. İndeksler sıfırdan başlar. i ve j iki grubun son gerçek sayılarını, k yazılacak yeri gösterir. Büyük olanı yaz, onun işaretçisini ve k’yı sola çek.|Three pointers. Indices start at zero. i and j point to the last real values and k to the destination. Write the larger one, then move its pointer and k left.
+O(m+n) · O(1)
+Her yazmada bir sayıyı bitirirsin. En fazla m+n yazma var. Üç indeks dışında yeni dizi yok.|Each write consumes one value, at most m+n writes. Three indices suffice without another array.
+I compare the last unread values and fill A from the back. This protects unread values and preserves duplicates. Once B is empty, the rest of A is already in place.
+6 ve 5 yerleşti. Şimdi 3 ile 2 yarışıyor. Sıradaki boş kutuya ne gelir?|After placing 6 and 5, compare 3 and 2. What fills the next empty slot?;3;2;5;Sağdan dolduruyoruz. 3 büyük olduğu için önce o gider.|We fill from the right, so the larger value 3 goes first.
+A=[2,0], m=1, B=[2]. Sonuç ne?|A=[2,0], m=1, B=[2]. What is the result?;[2,2];[2];[0,2];Sadece boş kutuyu değiştiririz. İki gerçek 2 de kalır.|Only the spare slot is replaced. Both real values remain.
+A’dan sayı yazdık. Hangi indeksler azalır?|We wrote a value from A. Which indices decrease?;i, k;j, k;i, j;A’yı okuyan i ve yazan k ilerler. B’yi kullanmadık.|Move the reader i and writer k. B is untouched.
+B bitince A’da kalanları kaç kez taşımalıyız?|How many times must we move remaining A values once B is empty?;0;1;m;Küçük değerler zaten solda doğru sırada.|The smaller values are already ordered on the left.
+
+Hedef sayının bütün kopyalarını diziden çıkar. Kalanları başa yaz ve kaç sayı kaldığını döndür. Sıraları değişebilir.|Remove every copy of the target in place. Return the remaining count with those values at the front. Order may change.
+[3,2,2,3]   target = 3 / k → 2   [2,2,_,_]
+Sadece ilk iki kutu kontrol edilir. Alt çizgiler artık önemsenmeyen yerlerdir.|Only the first two slots are checked. Underscores stand for ignored slots.
+Her 3 gördüğünde silip arkasındakileri sola çekebilirsin. Baştan çok sayıda silersen aynı değerleri tekrar tekrar taşırsın.|Delete each 3 and shift the tail left. Repeated early deletions move the same values many times.
+Boşlukları hemen kapatmaya çalışma. Sıradaki iyi sayı gelince ilk boşluğu doldur.|Leave gaps until a value worth keeping arrives. Use it to fill the first gap.
+Okuma ve yazma. i herkesi ziyaret eder. w sadece hedef olmayan bir sayı yazdığında artar.|Read and write. i visits every item. w advances only when you keep an item.
+O(n) · O(1)
+Her sayı bir kez kontrol edilir. Aynı dizinin başını kullanırız.|Inspect each value once and reuse the front of the input.
+I keep a write index for surviving values. I skip the target and return the length of the valid prefix.
+İlk sayı 3 ve hedef 3. w ne olur?|The first number and target are both 3. What is w now?;0;1;3;Hiçbir değer yazılmadı.|No value was written.
+[4,4] içinde hedef 4. Kaç sayı kalır?|Remove 4 from [4,4]. How many remain?;0;1;2;Her ikisi de hedef.|Both match the target.
+[1,2,1] içinde 2 silinirse başta ne kalır?|Remove 2 from [1,2,1]. Which prefix remains?;[1,1];[1];[2];Hedef dışındaki tekrarlar korunur.|Duplicates other than the target stay.
+n sayı için kaç hedef karşılaştırması yapılır?|How many target comparisons for n values?;n;n²;1;i her kutuyu bir kez okur.|i reads every slot once.
+
+Sıralı dizide her farklı sayıdan bir tane bırak. Benzersiz değerleri başa yazıp sayılarını döndür.|Keep one copy of each distinct number in a sorted array. Write them at the front and return their count.
+[1,1,3,3,5] / k → 3   [1,3,5,_,_]
+İki adet 1 tek 1’e, iki adet 3 tek 3’e iner. 5 zaten tek.|Both 1s collapse into one, as do the 3s. The 5 is already unique.
+Her sayı için daha önce yazdığın bütün sayılara bakabilirsin. Liste büyüdükçe bu pahalılaşır.|Search all previously kept numbers for each value. The search grows with the prefix.
+Sıralı dizide aynı sayılar yan yanadır. Tekrar olup olmadığını yalnızca son kabul edilen sayı söyler.|Equal values are adjacent in sorted input. The last kept value alone reveals a duplicate.
+İki indeks. i okur, w ilk boş konumdur. Son yazılan sayı w−1 konumundadır. İlk sayıyı koşulsuz al.|Two indices. i reads and w is the free slot. The last kept value is at w−1. Always accept the first.
+O(n) · O(1)
+Her sayıda en fazla bir önceki değerle karşılaştırma var. Ayrı küme gerekmiyor.|At most one value comparison per item. No extra set is needed.
+Because the input is sorted, duplicates are adjacent. I compare each value with the last one I kept and overwrite the prefix.
+İlk 1 yazıldı. İkinci 1 gelince w kaç olur?|The first 1 was written. What is w after the next 1?;1;2;0;Aynı sayıyı tekrar yazmayız.|We skip the duplicate.
+[2,2,2] için k kaç?|What is k for [2,2,2]?;1;0;3;Tek bir farklı sayı var.|Only one distinct value exists.
+w=3 ise son yazılan indeks kaç?|If w=3, where was the last write?;2;3;4;Yazılan yerler 0, 1 ve 2.|The occupied indices are 0, 1 and 2.
+Bu yöntem [1,2,1] üzerinde kaç değer tutar?|How many values would this method keep on [1,2,1]?;3;2;1;Sıralı olma şartı bozuldu. Son 1 ile 2 farklı olduğu için 1 yeniden kabul edilir.|The sorted assumption fails. The last 1 differs from 2 and is accepted again.
+
+Sıralı dizide her sayının en fazla iki kopyasını tut. Geçerli uzunluğu döndür.|Keep at most two copies of each number in a sorted array and return the valid length.
+[1,1,1,2,2,3] / k → 5   [1,1,2,2,3,_]
+Sadece üçüncü 1 fazla. İki adet 2 kurala uyuyor.|Only the third 1 exceeds the limit. Both 2s are allowed.
+Sayıları yeni bir listeye eklemeden önce o listede kaç kez olduklarını sayabilirsin.|Before appending each value to a new list, count how many copies it already contains.
+Sıradaki sayı iki yazma öncesiyle aynıysa aradaki de aynıdır. Üçüncüyü alma.|If the next number equals the one two writes back, the number between them must also match. Skip the third.
+İlk ikiyi tut. Sonra a[i] değerini a[w−2] ile karşılaştır. Burada w yazılanların sayısıdır.|Keep the first two. Then compare a[i] with a[w−2], where w counts writes.
+O(n) · O(1)
+Her sayı için tek kontrol yeter. Kopya sayıları için tablo tutmuyoruz.|One check per item suffices. No frequency table is needed.
+I allow two copies by comparing with the value two positions behind the write index. Sorted order makes that check sufficient.
+[1,1] yazıldı. Bir 1 daha gelirse w kaç olur?|After writing [1,1], another 1 arrives. What is w?;2;3;1;İzin verilen iki kopya zaten var.|Both allowed copies are present.
+[4,4,4,4] için k kaç?|What is k for [4,4,4,4]?;2;1;4;İlk iki kopyayı tutarız.|Keep the first two.
+w=5 iken hangi indekse bakarsın?|Which index is checked at w=5?;3;4;5;5−2=3. Okuma indeksini kullanma.|5−2=3. Use the write index.
+Üç kopyaya izin verilse ilk üçten sonra hangi konuma bakarsın?|For a limit of three, which slot do you check after the first three?;w−3;w−1;i+3;İzin verilen adet kadar geriye gideriz.|Look back by the permitted number of copies.
+
+Yarısından fazla görünen sayıyı bul. Böyle bir sayının varlığı garanti.|Find the number appearing more than half the time. A majority is guaranteed.
+[2,1,2,3,2] / → 2
+Beş oyun üçü 2’ye ait. Üç, beşin yarısından büyük.|Three of five votes are for 2. Three is more than half of five.
+Her aday için diziyi yeniden gezip kaç oy aldığını sayabilirsin.|Scan the array again for each candidate to count its votes.
+Birbirinden farklı iki oyu sil. Çoğunluğun bir oyu silinse bile rakiplerden de bir oy gider. Çoğunluk kaybolmaz.|Cancel two different votes. Losing a majority vote also removes an opposing vote, preserving the majority.
+Boyer–Moore oylaması. Sayaç sıfırken yeni adayı seç. Aynı oyda artır, farklı oyda azalt. Sayaç toplam oy sayısı değildir.|Boyer–Moore voting. Choose a candidate at zero. Increment for a match and decrement otherwise. This balance is not a frequency.
+O(n) · O(1)
+Tek taramada bir aday ve bir sayaç tutarız. Garanti yoksa adayın sıklığını ikinci turda doğrula.|One scan uses a candidate and a counter. Without a guarantee, verify the candidate in a second pass.
+I cancel pairs of different votes. A strict majority must survive. Without that guarantee I would verify the candidate afterward.
+2 ve 1 oylarını gördük. Sayaç kaç?|After votes 2 and 1, what is the balance?;0;1;2;Farklı oylar birbirini götürür.|Different votes cancel.
+Altı oyda çoğunluk için en az kaç oy gerekir?|How many of six votes guarantee a strict majority?;4;3;2;Yarısından fazla olması gerekir.|It must exceed half.
+Sayaç sıfırken 7 gelirse aday kim?|At zero balance a 7 arrives. Who is the candidate?;7;0;1;Yeni seri 7 ile başlar.|A fresh run starts with 7.
+[1,2,3] için son aday 3. Kaç kez gerçekten göründü?|For [1,2,3] the final candidate is 3. How often did it occur?;1;2;3;Tek oy çoğunluk değil. Garanti yoksa sayarak kontrol et.|One vote is insufficient. Verify if existence is not guaranteed.
+Diziyi k adım sağa döndür. Sağdan taşanlar soldan girsin. Aynı diziyi değiştir.|Rotate an array right by k steps in place. Values leaving the right end wrap to the front.
+[1,2,3,4,5]   k=2 / → [4,5,1,2,3]
+Son iki sayı 4 ve 5 başa gelir. İki grubun kendi sırası korunur.|The last two values move to the front. Each group keeps its internal order.
+Her adımda son sayıyı sakla, herkesi sağa kaydır ve sakladığını başa koy. Bunu k kez tekrarla.|Save the last item, shift the others right and put it first. Repeat k times.
+Beş adım başlangıca döndürür. Yedi adım iki adıma eşittir. Sadece iki grubun yerlerini değiştirelim.|Five steps return to the start. Seven equal two. We only need to swap two groups.
+Üç ters çevirme. Tüm diziyi ters çevirince [5,4] ve [3,2,1] oluşur. İki grubu ayrı ayrı düzelt. l ve r grubun uçlarıdır.|Three reversals. Reversing everything gives [5,4] and [3,2,1]. Reverse each group separately. l and r mark its ends.
+O(n) · O(1)
+İkinci ve üçüncü bölüm birlikte n eleman eder. Her takasta tek geçici değer saklanır.|The last two ranges together cover n elements. Each swap uses one temporary value.
+I reduce k modulo the length, reverse everything, then reverse each block to restore its internal order.
+Tüm diziyi ters çevirdikten hemen sonra ilk iki sayı nedir?|What are the first two values immediately after reversing everything?;[5,4];[4,5];[1,2];Önce son sayı başa gelir. Grup sırasını sonra düzeltiriz.|The last number comes first. We restore internal order later.
+Uzunluk 5 ve k=12. Etkin kayma kaç?|Length 5 and k=12. What is the effective shift?;2;5;7;İki tam turdan sonra 2 kalır.|Two full turns leave 2.
+[1,2,3] sağa bir kayarsa ilk değer ne?|Rotate [1,2,3] right once. What comes first?;3;1;2;Son eleman başa sarar.|The last item wraps around.
+Bir takasta soldaki sayı nerede bekler?|Where is the left value saved during a swap?;temp;k;r;Sağdaki değer üzerine yazılmadan önce temp onu saklar.|temp protects it before the overwrite.
+
+En fazla bir kez alıp daha sonraki bir gün sat. En yüksek kârı bul. Zarar edeceksen işlem yapma.|Buy once at most and sell on a later day. Find the maximum profit. You may skip trading.
+[7,2,5,1,4] / → 3
+2’ye alıp 5’e ya da 1’e alıp 4’e sat. 1’e alıp 7’ye satamazsın çünkü 7 önce geldi.|Buy at 2 and sell at 5, or buy at 1 and sell at 4. You cannot sell at 7 after buying at 1 because 7 came earlier.
+Her alış günü için sonraki bütün satış günlerini dene. Aynı günleri birçok kez incelersin.|Try every later sale for every purchase day. This revisits the same days repeatedly.
+Bugün satıyorsan önceki günlerden sadece en düşük fiyat işine yarar.|If selling today, the cheapest earlier price is all you need.
+Hareketli minimum. low önceki en ucuz alış, gain bugün satışın getirisi, best şimdiye kadarki rekor.|Running minimum. low is the cheapest purchase so far, gain is today’s potential profit and best is the record.
+O(n) · O(1)
+Her fiyatı bir defa ziyaret ederiz. Gün sayısı artsa da üç sayı yeter.|Visit each price once. The same few variables suffice for any number of days.
+For each selling day I subtract the cheapest earlier price and keep the best nonnegative profit.
+2’ye alıp bugün 5’e satarsan kâr kaç?|Buy for 2 and sell today for 5. What is the gain?;3;5;7;Satıştan alış fiyatını çıkar.|Subtract the purchase price from the sale price.
+[5,4,2] için sonuç?|Result for [5,4,2]?;0;3;−3;Düşen piyasada işlem yapmayabiliriz.|We can skip a losing trade.
+[4,1,8] için en iyi alış fiyatı?|Best purchase price for [4,1,8]?;1;4;8;1’den sonra 8 geliyor.|8 comes after 1.
+[1,4,2,6] tek işlemle kaç kazandırır?|Best single trade on [1,4,2,6]?;5;7;4;1’den al, 6’ya sat. İki ayrı kâr toplanamaz.|Buy at 1 and sell at 6. You cannot combine two trades.
+
+İstediğin kadar alıp satabilirsin ama aynı anda en fazla bir hisse tutabilirsin. Toplam kârı bul.|Trade as often as you like while holding at most one share. Maximize total profit.
+[1,4,2,6] / → 7
+1’den 4’e kazanç 3. Satıp 2’den tekrar alırsan 6’ya çıkıştan 4 daha kazanırsın.|The rise from 1 to 4 earns 3. Sell and buy again at 2 to earn 4 more at 6.
+Her gün için beklemek, almak ve satmak arasındaki tüm yasal karar dizilerini dene. Seçenekler hızla çoğalır.|Explore every legal sequence of waiting, buying and selling. The possibilities grow rapidly.
+1’den 4’e, oradan 6’ya yükselişte 3+2 ile 6−1 aynı. Yükselişleri gün gün toplamak yeterli.|With prices 1, 4, 6 the gains 3+2 equal 6−1. Daily gains capture the same rise.
+Açgözlü seçim. gain bugünkü fiyat eksi dünkü fiyat. Yalnız pozitif farkları total içine ekle. İşlem ücreti yok.|Greedy choice. gain is today’s price minus yesterday’s. Add only positive changes to total. There are no fees.
+O(n) · O(1)
+Yan yana n−1 fiyat çifti var. Tek toplam ve günlük fark yeter.|There are n−1 adjacent pairs. Keep a running total and a daily change.
+With unlimited fee-free trades I can capture every positive daily difference and avoid each decline.
+4’ten 2’ye düşerken toplam 3’tü. Şimdi kaç?|The total was 3 before a drop from 4 to 2. What is it now?;3;1;5;Düşüşte hisse tutmak zorunda değilsin.|You do not have to hold during the drop.
+[1,2,3] için kâr?|Profit on [1,2,3]?;2;3;1;İki kez 1 kazanılır.|There are two gains of 1.
+Aynı anda kaç hisse tutulabilir?|How many shares can you hold at once?;1;2;3;İşlem sayısı serbest ama eldeki hisse sınırlı.|Trades are unlimited but holdings are capped.
+[2,5,1,4] için toplam kâr?|Total profit on [2,5,1,4]?;6;3;4;3 ve 3 kazançlarını topla.|Add gains of 3 and 3.
+
+İlk kutudan başla. Her sayı en fazla kaç kutu ileri gidebileceğini söylüyor. Son kutuya ulaşabilir misin?|Start at index zero. Each number is the maximum distance you may jump forward. Can you reach the last slot?
+[2,0,2,0,1] / 0 → 2 → 4 / true
+Oklar kutu numarasıdır. İlk 2 sayesinde 1 numaralı sıfıra basmadan 2’ye geçebilirsin.|Arrows show indices. The first 2 lets you jump over the zero at index 1 to index 2.
+Her kutudan mümkün olan her atlayışı dene. Farklı yollarla aynı yere dönüp tekrar hesap yaparsın.|Explore every allowed jump. Multiple paths can lead to the same position and repeated work.
+Bir kutudan en fazla üç adım gidebiliyorsan aradaki bir ve iki adım da mümkün. Bu yüzden tek bir erişim sınırı yeter.|If a jump of three is possible, one and two are also legal. A single reach boundary is enough.
+Erişim sınırı. i mevcut konum, far ulaşılabilen en uzak indeks. i sınır içindeyse i+a[i] ile sınırı genişlet.|Reach frontier. i is the current index and far is the farthest reachable index. Extend it using i+a[i] only from reachable positions.
+O(n) · O(1)
+Her konumu en fazla bir kez deneriz. Yolları saklamıyoruz.|Check each position at most once. No paths are stored.
+I maintain the farthest reachable index. If the scan passes it we are stuck. If it covers the last index we succeed.
+2 numaralı yerde 2 yazıyor. Buradan en uzak indeks kaç?|Index 2 holds 2. How far can we reach from there?;4;2;3;Konuma adım sayısını ekle. 2+2=4.|Add the distance to the index. 2+2=4.
+[0] için sonuç?|Result for [0]?;true;false;−1;Başlangıç aynı zamanda hedef.|The start is already the goal.
+[1,0,3] için sonuç?|Result for [1,0,3]?;false;true;3;1 numaralı kutuda kalırsın. Son 3 kullanılamaz.|You get stuck at index 1. The 3 is unreachable.
+[2,0,0] için en uzak indeks?|Farthest index for [2,0,0]?;2;1;0;İlk kutudan sonuncuya atlayabilirsin.|Jump directly from the first to the last.
+
+Son kutuya ulaşabileceğin garanti. Aynı atlama kuralıyla en az kaç zıplama gerekir?|The last slot is reachable. Under the same maximum jump rule, what is the fewest jumps needed?
+[2,3,1,1,4] / 0 → 1 → 4 / → 2
+İlkinde bir adım gidip 3 yazan kutuya bas. İkinci zıplamada üç adım git. En uzun ilk atlayış her zaman iyi değildir.|Jump one step onto the 3, then jump three steps. The longest first jump is not always best.
+Tüm yolların uzunluğunu sayıp en küçüğünü seç. Aynı alt yollar tekrar tekrar oluşur.|Enumerate paths and choose the shortest. Many paths share repeated suffixes.
+Bir zıplamada 1 ve 2 konumları mümkün. İkisini de inceleyip ikinci zıplamanın en uzak sınırını bul.|One jump reaches indices 1 and 2. Check both to find the best reach of a second jump.
+Katmanlar. end bugünkü zıplama sayısıyla erişilen son yer. far bir zıplama sonrasının sınırı. i, end’e geldiğinde sayacı artır.|Layers. end is the current jump boundary and far is the next boundary. Increment the jump count when i reaches end.
+O(n) · O(1)
+Katmanlar diziyi bir kez tarar. Kuyruk yerine iki sınır ve sayaç kullanırız.|The layers scan the array once. Two boundaries and a counter replace a queue.
+I scan reachable layers like breadth-first search. I commit one jump after considering every position in the current layer.
+İlk zıplamayla ulaşılabilen son indeks hangisi?|What is the last index reachable with one jump?;2;1;4;İlk kutunun değeri 2.|The first slot holds 2.
+[0] için kaç zıplama gerekir?|How many jumps for [0]?;0;1;2;Hedefte başladın.|You start at the destination.
+[3,1,1,1] için minimum kaç?|Minimum for [3,1,1,1]?;1;2;3;Üç kutuyu tek atlayışta geçebilirsin.|One jump covers three positions.
+i=1 ve a[i]=3 ise bu kutunun ulaşabildiği son indeks?|At i=1 and a[i]=3, what is the last index this slot can reach?;4;3;2;1+3=4. Bu indeks, zıplama sayısı değil.|1+3=4. This is an index, not the jump count.
+Her sayı bir makalenin atıf sayısı. En az h makalenin her birinin en az h atıf aldığı en büyük h değerini bul.|Each number counts citations for one paper. Find the largest h such that at least h papers each have at least h citations.
+[3,0,6,1,5] / [6,5,3,1,0] → 3
+Üç makalenin atıfları 6, 5 ve 3. Hepsi en az 3. Dördüncü makalenin 1 atfı var, bu yüzden 4 olmaz.|Three papers have 6, 5 and 3 citations. All reach 3. The fourth has only 1 so 4 fails.
+Her olası h için yeterli atıf alan makaleleri baştan say.|For each possible h, count qualifying papers from scratch.
+En çok atıf alanı başa getir. Üçüncü makale 3’e yetiyorsa önündekiler de yeter.|Sort highest first. If the third paper reaches 3, both earlier ones do too.
+Azalan sıralama. h geçen makale sayısı. Sıradaki indeks h ama insan dilindeki sırası h+1. Bu eşiği kontrol et.|Descending sort. h counts accepted papers. The next index is h but its rank is h+1. Check that threshold.
+O(n log n) · O(n)*
+Tarama doğrusal. Karşılaştırmalı sıralama baskın. Yıldızlı alan tahmini geçici dizi kullanan bir sıralama içindir. Gerçek maliyet JavaScript motoruna bağlı.|The scan is linear and comparison sorting dominates. The starred space estimate assumes a temporary sorting buffer. Actual costs depend on the JavaScript engine.
+I sort citations in descending order and count consecutive papers meeting their one-based rank. Once one fails, no later paper can qualify.
+Dördüncü makaleye kaç atıf gerekirdi?|How many citations would the fourth paper need?;4;3;1;Dört makalenin her biri en az dört almalı.|All four need at least four each.
+[10] için h kaç?|What is h for [10]?;1;10;0;Sadece bir makale var.|There is only one paper.
+[0,0] için h kaç?|What is h for [0,0]?;0;1;2;İlk eşik bile sağlanmıyor.|Even the first threshold fails.
+[5,4,2] için h kaç?|What is h for [5,4,2]?;2;3;4;Üçüncü makale 3 atıfa ulaşmıyor.|The third paper falls short of 3.
+
+Tekrarsız bir sayı koleksiyonu tasarla. Ekleme, silme ve her sayıyı eşit olasılıkla seçme ortalamada sabit zaman alsın. Seçim sırasında küme dolu.|Design a set with average constant-time insert, remove and uniform random selection. The set is nonempty when sampling.
+insert(8), insert(3), insert(6) / remove(3) → [8,6] / getRandom() → 6
+3 silinince 8 ve 6 kalır. İkisinin de seçilme şansı yarı yarıya. Örnekte 6 çıkacak.|After removing 3, either 8 or 6 can be picked with equal probability. Our sample picks 6.
+Dizide rastgele kutu seçmek kolay. Ama bir sayıyı arayıp ortadan silmek tüm kuyruğu kaydırabilir.|Sampling an array is easy, but searching and deleting in the middle can shift the entire tail.
+Sıra önemli değil. Son sayıyı silinenin yerine koyup sondaki fazlalığı çıkar. Nerede olduğunu bulmak için bir adres defteri tut.|Order does not matter. Fill the hole with the last value and pop the tail. Maintain a directory of locations.
+Dizi ve Map. a sayıları tutar. pos tablosunda 6→2 ifadesi 6’nın indeksinin 2 olduğunu söyler. Taşınan sayının adresini güncelle.|Array and Map. a stores values. In pos, 6→2 means value 6 lives at index 2. Update that entry whenever 6 moves.
+O(1) · O(n)
+İşlem başına ortalama süreyi ölçüyoruz. Map erişimi ve sondan ekleme veya çıkarma ortalamada sabit. n sayı ve n adres saklıyoruz.|Time is per operation on average. Hash lookups and array tail operations take constant time on average. Store n values and n locations.
+I use an array for uniform sampling and a map for lookups. To delete I swap in the last value, update its index and pop the tail.
+3 silinince 6’nın yeni indeksi kaç?|After deleting 3, what is the new index of 6?;1;2;0;Dizide 3’ün boşalttığı yer 1.|The gap left by 3 is at index 1.
+Aynı 8’i tekrar eklemek ne döndürür?|What does inserting 8 again return?;false;true;8;Tekrar kabul edilmez.|Duplicates are rejected.
+İki eleman kaldığında 8’in şansı kaç?|With two items left, what is the chance of drawing 8?;1/2;1/3;1;İki kutu eşit olasılıklı.|The two slots are equally likely.
+100 farklı sayı için pos kaç kayıt içerir?|How many pos entries for 100 distinct numbers?;100;1;0;Her sayının adresi tutulur.|Each value has one location.
+
+Her kutu için kendisi dışındaki bütün sayıların çarpımını hesapla. Bölme kullanma. Doğrusal sürede çöz.|For each slot compute the product of all other values. Use no division and finish in linear time.
+[2,3,4] / [3×4, 2×4, 2×3] / → [12,8,6]
+Ortadaki 3 için yalnızca solundaki 2 ve sağındaki 4 çarpılır. Sonuç 8.|For the middle 3 multiply only 2 on its left and 4 on its right. The result is 8.
+Her kutuyu sırayla kapat ve kalan tüm sayıları tekrar çarp. n kutuda n−1 çarpımı tekrar edersin.|Cover each slot in turn and multiply all other numbers again. Each of n slots revisits n−1 values.
+Kutunun dışı iki parçadır. Solundakilerin çarpımını daha önce hesapladıysan tekrar kullan.|Everything outside a slot splits into two parts. Reuse the product already computed to the left.
+Ön ve son çarpımlar. Soldan giderken out içine önce left yaz, sonra sayıyı left’e kat. Sağdan gelirken aynı sırayla right kullan.|Prefix and suffix products. Store left in out before multiplying in the current item. Walk back using right in the same order.
+O(n) · O(1)*
+İki tarama 2n eder. Zorunlu çıktı dizisi hariç sadece iki çarpım tutuyoruz. Çıktı dahil alan O(n).|Two scans take 2n steps. Excluding the required output, only two running products are needed. Including output costs O(n).
+I store prefix products in the output and multiply by suffix products on the way back. This handles zeros without division.
+[2,3,4] için ilk geçiş bittiğinde out nedir?|What does out hold after the first pass over [2,3,4]?;[1,2,6];[2,6,24];[12,8,6];Her kutuya sadece solundakiler çarpılarak yazılır.|Each slot receives only the product to its left.
+[2,0,4] için ortadaki çıktı kaç?|What is the middle result for [2,0,4]?;8;0;6;Sıfırın kendisi hariç. 2×4=8.|Exclude the zero itself. 2×4=8.
+[0,3,0] için sonuç nedir?|Result for [0,3,0]?;[0,0,0];[3,0,3];[1,3,1];Hangi sayıyı atarsan at bir sıfır kalır.|At least one zero always remains.
+Başlangıç çarpımı kaç olmalı?|What is the initial product?;1;0;−1;1 ile çarpmak değeri korur.|Multiplication by 1 preserves the value.
+
+Dairesel yolda boş depoyla başla. Her durakta gas kadar yakıt al ve sonrakine gitmek için cost kadar harca. Tam tur atabileceğin başlangıç indeksini, yoksa −1 döndür.|Start empty on a circular route. At each station collect gas and pay cost to reach the next. Return a start index completing the loop or −1 if impossible.
+gas = [1,3,4] / cost = [3,2,2] / → 1
+1’den başlarsan depo sırasıyla 1, 3 ve 1 olur. Son duraktan sonra 0’a döner, oradan 1’e ulaşırsın.|Starting at index 1 gives balances 1, 3 and 1. After the last station wrap to 0, then return to 1.
+Her istasyondan ayrı ayrı başla. Depo eksiye düşünce sonraki istasyondan yeniden dene.|Simulate a full trip from each possible start. Restart whenever fuel runs out.
+Bir aralık boyunca eksiye düşmeden ilerleyip sonunda takıldıysan ortadan başlamak da kurtarmaz. Önceki birikimi kaybetmiş olursun.|If a stretch stays nonnegative until a failure, starting inside it cannot help. You would lose the earlier surplus.
+Açgözlü eleme. tank yalnız adaydan beri farkı, total bütün yolu tutar. tank negatifse start bir sonraki istasyon olur. total sıfırlanmaz.|Greedy elimination. tank tracks the candidate, total covers the whole trip. When tank goes negative start at the next station. Never reset total.
+O(n) · O(1)
+Başarısız bir aralığa dönmeyiz. Üç sayaç ve bir geçici fark yeter.|Never revisit failed candidates. Only a few counters are needed.
+I track local and global fuel balances. A local deficit eliminates all starts since the last reset. A negative global balance makes a tour impossible.
+0 numaralı istasyonda 1 alıp 3 harcamamız gerekiyor. Yeni aday kim?|Station 0 offers 1 and costs 3. Which start comes next?;1;0;2;İlk deneme −2 ile başarısız. Sonraki indeks 1.|The first attempt fails at −2. Try index 1.
+Toplam yakıt 5, maliyet 6. Sonuç?|Total fuel 5 and cost 6. Result?;−1;0;1;Hiçbir başlangıç eksik yakıtı yaratamaz.|Changing the start cannot create fuel.
+Yerel depo sıfırlanınca hangisi korunur?|What is preserved when the local tank resets?;total;tank;0;Bütün yolu kontrol etmek için genel farkı sakla.|Keep the global balance to check feasibility.
+Örnekte tam tur sonunda kaç yakıt kalır?|How much fuel remains after the full example trip?;1;3;0;Toplam 8 alır, 7 harcarız.|We collect 8 and spend 7.
+
+Her çocuğa en az bir şeker ver. Puanı yanındaki çocuktan yüksekse ondan daha fazla şeker almalı. En düşük toplamı bul.|Give each child at least one candy. A child rated higher than a neighbor must receive more than that neighbor. Minimize the total.
+[1,3,2,1] / [1,3,2,1] → 7
+En sağdaki 1 alır. Solundaki daha yüksek puanlı, en az 2 alır. Tepe en az 3 almalı. Eşit puanlarda fazladan şart yok.|The rightmost child gets 1. Its higher-rated neighbor needs 2 and the peak needs 3. Ties impose no extra rule.
+Herkese birer şeker ver. Kurala uymayan komşulara tekrar tekrar bakıp eksikleri artır. Uzun inişlerde çok tur gerekir.|Start everyone at one and repeatedly fix violations. Long descending runs can require many passes.
+Önce sol komşunun koşulunu çöz. Sonra sağdan gelip eksikleri artır. Önceden verdiğin miktarı düşürme.|Satisfy left neighbors first. Then walk back and increase insufficient amounts without lowering earlier allocations.
+İki yönlü tarama. a puanları, c şekerleri tutar. Dönüşte mevcut adetle sağ komşunun bir fazlasından büyük olanı seç.|Two passes. a holds ratings and c holds candies. On the return pass take the larger of the current count and one more than the right neighbor.
+O(n) · O(n)
+İki yön ve toplam için üç doğrusal geçiş var. Her çocuğun şeker sayısı ayrı saklanır.|Two directional passes and a sum are linear. Store one candy count per child.
+I enforce the left constraint first and the right constraint on the way back. Taking the maximum meets both requirements with the fewest candies.
+Sadece soldan sağa geçince şekerler nasıl?|What are the candies after only the left-to-right pass?;[1,2,1,1];[1,3,2,1];[1,1,1,1];Sadece ikinci çocuk solundan yüksek. Sağ koşulu henüz uygulanmadı.|Only the second child beats its left neighbor. The right rule comes later.
+[2,2] için en az toplam kaç?|Minimum total for [2,2]?;2;3;4;Eşit puanlar birer şeker alabilir.|Equal ratings allow one each.
+[3,2,1] için en az toplam kaç?|Minimum total for [3,2,1]?;6;3;4;Sağdan başlayınca 1, 2 ve 3 gerekir.|From the right we need 1, 2 and 3.
+Soldan 4 şeker gerekmiş. Sağ koşulu en az 2 diyor. Kaç verirsin?|The left rule requires 4 and the right rule needs at least 2. How many do you give?;4;2;6;Büyük olan iki koşulu da karşılar. Toplamak gerekmez.|The larger requirement satisfies both without adding them.
