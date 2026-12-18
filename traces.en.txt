@@ -1,0 +1,150 @@
+Fill A from the right so you never overwrite unread values.|Compare 5 and 4. Put 5 in the last slot.|Compare 2 with 4. Write 4 in the second slot from the right, then put 2 to its left.|Copy the remaining 1 from B. A is now [1, 2, 4, 5].
+Keep a write index for the next free slot.|Skip the first 3 without moving the write index.|Copy the two 2s into slots 0 and 1.|Skip the final 3. Only the first two values count.
+Equal values are adjacent in sorted input.|Keep the first 1 and skip its duplicate.|Write 3 once and skip the second copy.|Append 5. The valid prefix is [1, 3, 5].
+Allow at most two copies of each value.|Keep the first two 1s.|Compare against the value two output slots back. Skip the third 1 and accept 2.|Keep the second 2 and the 3. Five values remain.
+Cancel pairs of different votes.|Choose 2. The next vote cancels it.|Restart with 2. The 3 cancels another vote.|The last 2 survives. This works when a majority is guaranteed.
+Rotate right by two using three reversals.|Reverse the whole array.|Reverse the first two values to restore their order.|Reverse the suffix. The result is [4, 5, 1, 2, 3].
+Track the lowest purchase price seen so far.|A price of 2 replaces 7 as the minimum.|Selling at 5 earns 3. The next price lowers the minimum to 1.|Selling at 4 also earns 3. Keep the best profit.
+You can trade repeatedly. Add positive daily gains.|From 1 to 4, earn 3.|Skip the drop from 4 to 2.|From 2 to 6, earn another 4 for a total of 7.
+Track the farthest reachable index.|A jump of 2 reaches index 2.|Index 1 adds nothing. Index 2 extends the reach to 4.|The last index is reachable.
+Treat each jump as a layer of reachable positions.|The first jump covers indices 1 and 2.|Scan that layer. Index 1 can reach index 4.|Crossing the layer boundary costs one more jump. Two suffice.
+Sort citation counts in descending order.|The first paper has at least one citation.|Three papers each have at least three citations.|The fourth paper has fewer than four. The h-index is 3.
+Use an array for random access and a map for indices.|Find 3 at index 1 and read the last value, 6.|Move 6 into the gap and update its map entry.|Pop the redundant tail. The array now holds 8 and 6.
+For each position multiply everything except that value.|Store products to the left, starting with 1.|Walk backward, multiplying by the product to the right.|The result is [12, 8, 6]. No division is needed.
+Track total fuel and fuel since the proposed start.|The first station leaves a deficit of 2.|Discard that start and reset the tank at index 1.|The total is nonnegative, so starting at 1 completes the circuit.
+Give every child one candy.|Scan right and reward increases in rating.|Scan left to satisfy the other neighbor too. Keep the larger requirement.|The allocation [1, 3, 2, 1] uses seven candies.
+Water is limited by the lower of the two surrounding walls.|Record the highest wall to the right.|Track the left maximum as you scan. The three gaps hold 3, 1 and 3.|The total trapped water is 7.
+Compare each Roman numeral with the next.|X precedes a smaller value, so add 10.|I precedes V, so subtract 1.|Add the final V to get 14.
+Use the largest Roman symbol or pair that fits.|Take CM for 900, leaving 44.|Take XL for 40, leaving 4.|Take IV to finish CMXLIV.
+Start at the end of the string.|Skip both trailing spaces.|Count the letters of moon from right to left.|Stop at the separator. The last word has length 4.
+Compare the words one column at a time.|All three start with f.|All three share l in the next column.|The next letters differ, so return fl.
+Split the trimmed input into words.|Start at the last word.|Append sky, blue and red in that order.|Join with single spaces to get sky blue red.
+Move a row pointer down and back up.|Place A, B and C in rows 0, 1 and 2.|Reverse direction and place D and E in rows 1 and 0.|Read rows in order to get AEBDC.
+Try each possible starting index.|At index 0, ab matches but the third letter fails.|Skip index 1. Starting at 2 gives a complete match.|Return 2, the first matching index.
+Fit as many whole words as possible in width 9.|The first three words use four letters, leaving five spaces.|Give the left gap three spaces and the right gap two.|Left-align the last word and pad the remaining slot.
+Compare letters and digits from opposite ends.|A and a match after case folding.|Skip punctuation on both sides. Both pointers reach b.|No mismatch occurred, so the string is a palindrome.
+Scan the longer string once, tracking the next required letter.|Match a and start looking for c.|Skip b, match c, skip d and match e.|All letters of ace appeared in order.
+Find a pair summing to 7 in sorted input.|1 + 8 is too large. Move right inward.|1 + 4 is too small. Move left inward.|3 + 4 equals 7. Return one-based positions 2 and 3.
+Area equals width times the shorter wall.|The outer pair gives area 3. Move the shorter wall.|The next area is 4. Move the right wall.|The final area is 3, so the maximum stays 4.
+Sort, fix one value and find its opposite sum.|For −2, a pair sum of 1 is too small.|Move left inward. The pair 0 and 2 completes the triple.|Fix −1 next. The pair 0 and 1 works too.
+Find the shortest window with sum at least 7.|Expand until the sum reaches 8. Record length 4.|Remove from the left and expand again. A length of 3 now works.|The pair [4, 3] reaches 7 in just two slots.
+Keep a window without repeated characters.|Read a and b. The best length becomes 2.|The repeated b forces the left edge past the previous b.|The last window is ba. The longest length is 2.
+Read whole words of equal width.|Count bar once.|Adding foo completes one valid sequence.|Another foo exceeds its quota. Remove words from the left until counts fit.
+Track the letters still needed to cover ABC.|Expand through C. ADOBEC is the first valid window.|Shrink until A is missing, then expand to recover it.|Shrink again. BANC covers all three in four letters.
+Track digits separately for each row, column and box.|Record the first digit in all three sets.|The next highlighted digit repeats in the same box.|A single duplicate makes the board invalid.
+Peel the matrix one outer ring at a time.|Read the top row and then the right edge.|Traverse the bottom backward and climb the left edge.|Only the center 5 remains. Append it once.
+Rotate clockwise by transposing and reversing rows.|Swap cells across the main diagonal.|Reverse the first row.|Reverse the second row to complete the rotation.
+Remember which rows and columns originally contain a zero.|The zero marks row 0.|It also marks column 1.|Clear every marked row and column in a separate pass.
+Compute every new cell from the original generation.|The center survives with two live neighbors.|Cells with one neighbor die. Three neighbors create a live cell.|Apply all updates together.
+Count available letters in the magazine.|There is one a and one b.|Use the only a for the first letter.|A second a is missing, so construction fails.
+A one-to-one mapping must work in both directions.|Map a to c.|The next pair would also map b to c.|Reject the collision because c already belongs to a.
+Match each pattern symbol to exactly one word.|Assign red to a and blue to b.|Both repeated symbols match their assigned words.|The pattern holds in both directions.
+Equal strings up to rearrangement have the same letter counts.|Count the six letters of the first word.|Spend one matching count per letter in the second word.|No letters remain unmatched.
+Use sorted letters as a group key.|Two words share the key aet.|The third has key ant and starts another group.|Return the two groups.
+For each number, look up the missing partner before storing it.|For 3, another 3 is missing. Save index 0.|For 2, save index 1. At 4, the needed 2 is already in the map.|Return indices [1, 2]. The lookup order prevents using a value twice.
+Replace each number with the sum of its squared digits.|19 becomes 1² + 9² = 82.|82 becomes 68, then 100.|100 becomes 1. A repeated value before 1 would mean a cycle.
+Store the latest index of each value.|The first two values are new.|The first repeat is two positions away. Update its index.|The next repeat is only one position away, satisfying k.
+Use a set for fast membership tests.|Skip values with a predecessor. They are inside a run.|Start at 1 and count consecutive values through 4.|The isolated value cannot beat length 4.
+Start each range at the first unused number.|Extend the first run from 0 through 2.|A gap leaves 4 alone.|Combine 6 and 7 into the final range.
+Sort intervals by starting point.|Open the interval from 1 to 5.|An inner interval changes nothing. The next overlap extends the end to 8.|A gap starts a separate interval from 10 to 11.
+Insert the new interval [3, 9] in order.|Copy intervals entirely to its left.|Absorb overlaps and extend the end to 10.|Append [3, 10] followed by any intervals to its right.
+Sort balloons by their right endpoints.|Shoot at 4, the earliest ending point.|The next balloon also contains 4.|Shoot again at 8. Two arrows suffice.
+Remember unmatched opening brackets on a stack.|Push the two opening brackets.|Compare the closing bracket with the top opening bracket.|They disagree. The nesting is invalid.
+Split the path into segments.|Keep a, ignore the current directory and push b.|A parent segment removes b.|Push c and join the stack as /a/c.
+Store the minimum alongside each pushed value.|Push 5, 2 and 2. Both copies remember 2.|Pop twice. The minimum stays 2, then returns to 5.|Read the stored minimum in constant time.
+Push numbers until an operator appears.|Push 8 and 3.|Pop the right operand first. Compute 8 − 3 and push 5.|Push 2, then multiply to get 10.
+Track a running total and the sign of the next term.|Read 10, then save it with the minus sign before opening the group.|Inside the group, add 2 and 3.|Restore the outer expression and calculate 10 − 5 = 5.
+Start slow and fast at the head.|Move slow one link and fast two.|Following the cycle brings both pointers to C.|Meeting at the same node proves a cycle exists.
+Add digits from least significant to most significant.|Write 5 and carry 1 into the next column.|Include the carry. Write 0 and carry 1 again.|Append the remaining 1 to represent 105.
+Compare the heads of the sorted lists.|Take 1, then 2, advancing only the chosen list.|Take 3 next.|Attach the remaining 4 without copying it.
+Create a copy of each node before wiring references.|Map both originals to their own copies.|Use the map to connect the copied random pointer.|The new list points only to copied nodes.
+Keep a stable node just before the range.|The node with value 2 becomes the tail of the reversed section.|Detach 3 and move it before 2.|Move 4 to the front too. The section now reads 4, 3, 2.
+Check that a full group of two exists before reversing.|Reverse the first pair.|Repeat for the second pair.|The final node is alone. Leave it untouched.
+Start both pointers at a dummy node.|Give the fast pointer a lead of two links.|Advance both together until fast reaches the end.|Slow now precedes the target. Bypass it.
+Keep only values that occur once.|The first value is unique. Keep 1.|Skip the entire repeated run, then keep 3.|Discard the last repeated run as well.
+Measure the list and reduce the rotation modulo its length.|Locate the new tail at 3.|Join the old tail to the old head. The next head is 4.|Break the circle after 3.
+Build two lists while preserving input order.|Send 3 to the upper list and 1 to the lower list.|Append 4 to the upper list and 2 to the lower list.|Terminate the upper list and join them as 1, 2, 3, 4.
+Keep the least recently used key at the front.|Both slots are occupied by A and B.|Accessing A moves it to the back, leaving B first.|Adding C evicts B.
+An empty subtree contributes zero levels.|Each leaf has depth one.|The deeper child subtree has depth two.|Add the root to get depth three.
+Compare corresponding positions in both trees.|The roots agree.|The next pair differs.|One mismatch is enough to return false.
+Visit each node once.|Swap the root’s left and right children.|Repeat the swap inside each subtree.|After every swap the tree is mirrored.
+Compare the left subtree with the reflection of the right.|The paired values are both 2.|Compare the outer 3s and the inner empty positions.|Every mirrored pair matches.
+Read preorder to choose roots. Use inorder to split subtrees.|The first root is 2.|Build the left subtree from 1.|Build the right subtree from 3.
+Read postorder backward and split using inorder.|The last value, 2, is the root.|Build the right child 3 first.|Build the left child 1 next.
+Traverse the current level using its next links.|Start a fresh chain for the next level.|Append children in order, linking 4 to 5 and 5 to 7.|Terminate 7 with a null link.
+Use a stack to preserve preorder.|Visit 1. Push right before left so 2 comes out first.|Link 2 next. Only 3 remains pending.|Attach 3 and clear left links.
+Subtract each visited value from the target 9.|After 5 the remaining target is 4.|Subtract 4 to reach zero. This node still has a child.|At the leaf the remainder is −1. Only zero at a leaf counts.
+Build each number by shifting the current prefix one decimal place.|Start with prefix 1.|The two leaves form 12 and 13. Add them separately.|The total is 25.
+Track the best complete path separately from the gain returned upward.|The leaves contribute 15 and 7.|At 20, both arms give 42. Only one arm can continue upward.|The root cannot improve on 42.
+Keep unvisited ancestors on a stack.|Push the left spine, 4 then 2.|Pop 2 and push its right child 3.|Pop 3 and then 4 to produce sorted order.
+Compare the outer heights of each complete subtree.|Walk down its far left and far right edges.|Equal heights identify a perfect subtree with three nodes.|Count the other side and include the root for six.
+Search both branches for the two targets.|Each branch finds one target.|Their paths meet at node 3.|Return this lowest shared ancestor.
+Read the tree one level at a time.|The root 1 is visible.|Keep the last node in the next level, 3.|The last visible node is 5.
+Freeze the number of nodes in each level.|The root alone averages 4.|The next level sums to 10 across two nodes.|Divide by two to get 5.
+Use a queue to process levels in order.|Remove 1 and enqueue 2 and 3.|Process both nodes before starting the next level.|After 4 the queue is empty.
+Alternate the output direction at each level.|Write the root normally.|Place 2 on the right and 3 on the left.|Resume left-to-right order for 4 and 5.
+Inorder traversal gives sorted values.|Compare the first adjacent pair. The gap is 3.|The next gap is 2, then 4.|The smallest adjacent gap is 2.
+Visit values in sorted order using an inorder stack.|The first pop gives the smallest value.|The second pop reaches rank 2.|Return that node’s value.
+Pass a strict lower and upper bound down the tree.|Going right from 5 sets the lower bound to 5.|Going left from 8 keeps that lower bound and adds an upper bound of 8.|The highlighted value violates the inherited range.
+Scan for unvisited land.|Count one island and flood its connected land.|Marked cells cannot start a second island.|The isolated cell starts island two.
+Only open cells connected to the boundary can escape.|Mark the boundary cell as safe.|Flip the unmarked interior cells.|Restore the marked boundary cell.
+Map each original vertex to a new vertex.|Save the first copy before following edges.|Create the neighbor’s copy. Reuse existing copies on cycles.|Connect the copies to each other.
+Represent each ratio as an edge and add its reciprocal.|Start with a product of 1.|Multiply by 2 and then 3 to get 6.|In reverse, multiply by one third and one half to get one sixth.
+Count incoming prerequisites for each course.|Only A has no prerequisites.|Remove A and decrement the affected counts.|The remaining courses block each other. The schedule is impossible.
+Queue every course with zero prerequisites.|A and B are available. C needs both.|Take A and B. The count for C drops to zero.|Append C to complete the order.
+Explore board positions by number of dice rolls.|Translate a possible landing square to its board coordinates.|Follow the ladder immediately. It costs no extra roll.|The next roll reaches the goal in two moves.
+Start a breadth-first search from the original gene.|Try replacing a single letter.|Only enqueue unseen mutations present in the bank.|The target is two valid mutations away.
+Count the starting word as the first word.|Change one letter to reach another dictionary word.|Visit unseen neighbors one layer at a time.|The shortest sequence contains five words.
+Share nodes for common prefixes.|Follow c and then a.|The prefix ca exists but has no end marker.|Both car and cat have complete word markers.
+Search a trie using the pattern b.d.|Follow the literal b.|The dot allows any single child.|Follow d and check for an end marker.
+Store the dictionary in a trie to reject impossible prefixes early.|Follow adjacent cells spelling ca.|The next cell completes car. Record it once.|Restore visited cells before exploring another branch.
+Map each digit to its keypad letters.|Choose a and then d to form ad.|Keep a and try e and f.|Repeat for b and c. Three choices each give nine combinations.
+Choose two numbers in increasing order.|Fix 1 and pair it with each larger number.|Fix 2 and try 3 and 4.|The pair 3 and 4 completes six distinct choices.
+Build a path using each number once.|Choose 1, then 2, then 3.|Backtrack and try 3 before 2.|All three starting choices produce six permutations.
+Subtract chosen candidates from the target.|Reuse 2 twice to leave 3.|Choose 3 to complete [2, 2, 3].|Backtrack and choose 7 alone for the other solution.
+Place one queen per row, rejecting shared columns and diagonals.|Choose columns 1 and 3.|Columns 0 and 2 complete a safe placement.|Backtrack to find the second placement [2, 0, 3, 1].
+Never close more pairs than you have opened.|Start with one opening bracket.|Open the second pair, then close both.|Backtrack to also generate ()().
+Try matching the word from each possible starting cell.|Follow A and then B without reusing a cell.|Move to the adjacent D.|All letters of ABD match.
+Choose the middle value of the sorted range.|Use the midpoint as the root.|Choose the midpoint of each half as a child.|The four remaining single values become leaves.
+Split the list with slow and fast pointers.|Cut the link at the midpoint.|Recursively sort the two halves.|Merge by taking the smaller head each time.
+A uniform region can be represented by one leaf.|Inspect the first quadrant.|The other three quadrants each produce one leaf.|Join the four leaves under a parent.
+Keep the smallest remaining node from each list in a heap.|Take 1 and insert its successor 5.|Take 2 and 3, adding successors when available.|Taking 4 and 5 empties the heap.
+Track the best sum ending here and the best seen anywhere.|Start at −3. Restart at 4 because carrying −3 hurts.|The running sum drops to 3 and rises to 5.|Return the global best, 5.
+Compare an ordinary subarray with one that wraps around.|Track total, minimum and maximum subarray sums together.|The minimum segment is −3. Excluding it joins the two ends.|The wrapped sum is 7 − (−3) = 10. For all negatives, use the ordinary maximum.
+Find the first position whose value is at least 4.|The middle value is large enough. Keep it as a possible answer.|The next midpoint is too small. Advance the left boundary.|Both boundaries meet at insertion index 2.
+Treat the matrix as one sorted sequence.|The middle value 5 is below 9.|Convert the new midpoint back to row and column. It contains 9.|The target exists.
+Compare the midpoint with its right neighbor.|An uphill slope guarantees a peak on the right.|At 5 the slope falls. Keep this midpoint as a candidate.|The boundaries meet at index 2.
+At least one half of a rotated sorted range is ordered.|The target 0 is outside the ordered left half. Search right.|At 1, narrow the search toward smaller values.|Index 4 contains 0.
+Use two lower-bound searches.|Find the first occurrence at index 1.|The first position beyond the target is 4.|Subtract one to get the inclusive range [1, 3].
+Compare the middle value with the right endpoint.|At 6 the minimum must be farther right.|At 1 keep the midpoint and discard larger positions.|Both boundaries identify the minimum 1.
+Split both arrays so the left side holds half the values, rounded up.|The proposed left side contains 3, greater than 2 on the right.|Move the cut so the left side contains 1 and 2.|With three values, the largest value on the left is the median, 2.
+Keep only the two largest values in a min-heap.|Insert 3 and 1.|Whenever the size exceeds two, remove the smallest.|The minimum of the retained pair is 4, the second largest.
+Sort projects by required capital.|Put affordable projects in a max-heap by profit.|Take the best available profit to reach capital 1.|New projects become affordable. The next choice raises capital to 4.
+Start one sorted sequence of pairs for each first value.|Compare the smallest available sums.|Take the pair with sum 3 and advance only its sequence.|The next smallest sum is 4.
+Keep smaller values in a max-heap and larger ones in a min-heap.|With 2 and 8, average the two roots to get 5.|Insert 4 and rebalance so the lower half holds one extra value.|The lower root gives median 4.
+Add binary digits from the right with a carry.|The first column writes 0 and carries 1.|The next also writes 0 and carries 1.|Prefix the remaining 1 to get 100.
+Read the lowest bit and shift it into the result.|The first two bits are zero.|The next two bits are ones. The small example now reads 0011.|For the full problem, repeat for all 32 bits.
+Each operation clears the lowest set bit.|Clear one bit and increment the count.|Clear another bit. The value becomes zero.|Two bits were set.
+Start with XOR value zero.|XOR with 4 to get 4.|XOR with 1 and then 4. The two 4s cancel.|The unpaired value is 1.
+Count set bits independently by column.|Inspect each bit position of the input.|Reduce the counts 4 and 1 modulo three. Both leave 1.|The surviving bits form binary 11, or 3.
+Only the shared leading bits survive a range AND.|Shift both endpoints right once.|Shift again until the common prefix is 1.|Restore two zero bits to get binary 100.
+Reverse only the second half of the digits.|Move the final 1 into the reversed half.|Move 2 as well. Both halves now read 12.|The halves match. For odd lengths ignore the middle digit.
+Add one at the last digit.|A 9 becomes zero and carries one.|The next 9 also becomes zero.|Increment the first smaller digit and stop.
+Count factors of 5 in the factorial.|Multiples of 5 contribute five factors.|The multiple of 25 contributes one extra factor.|No multiple of 125 fits. The total is six.
+Search for the largest integer whose square fits.|A square of 25 is too large.|Squares 4 and 9 fit, but 16 does not.|The best integer root is 3.
+Halve the exponent while squaring the base.|An even exponent needs no change to the result.|For an odd exponent multiply the result by the current base.|The final multiplication gives 1024.
+Choose an anchor and count matching slopes.|The first pair defines slope 1.|Another point has the same slope, giving three collinear points.|Keep the largest count across all anchors.
+There is one way to stay at step zero.|There is one way to reach step one.|Add the previous two counts to get 2 and then 3.|Step four has five possible paths.
+Track the best totals for taking or skipping each house.|The first two houses offer 2 and 7. They cannot both be taken.|Taking 9 after skipping 7 gives 11.|Skipping the last house keeps the better total of 11.
+Mark position zero reachable before reading any words.|A dictionary word reaches position 4.|Another word extends that reachable prefix to 8.|The end is reachable, so the string can be segmented.
+Zero coins make amount zero.|Build amounts 1 and 2 from smaller answers.|Try every coin that fits and keep the cheapest previous answer plus one.|Amount 6 needs two coins.
+Track the smallest ending value for each increasing length.|Replace 3 with 1 to make future extensions easier.|Append 2 and then 5.|Replace 5 with 4. The longest length stays 3.
+Start with the bottom row as the cost of finishing there.|Add each parent to the cheaper adjacent child.|The next row reduces to costs 8 and 9.|The top gives minimum cost 10.
+Reach each cell from above or from the left.|The neighboring costs are 4 and 3.|Take the cheaper predecessor and add the destination cost.|The minimum path costs 4.
+Start with one path to the origin.|Only one route reaches an unobstructed edge cell.|Reset the blocked cell to zero and continue around it.|Add paths from above and left to get two routes.
+Try both single-letter centers and gaps between letters.|A single letter gives length one.|The middle pair matches, giving length two.|The outer letters differ. Stop expanding and keep the pair.
+Track whether two prefixes can form the target prefix.|Consume one character from each source in a valid order.|Extend using the next matching character from either source.|Both strings are consumed, so the interleaving works.
+Each cell measures the cost of converting one prefix to another.|The first letters match, costing zero.|Replace a with u for a cost of one.|The final letters match. The distance from cat to cut is one.
+Track balances after each of two purchases and sales.|Buy for 1 and sell for a profit of 3.|Buying again leaves a balance of 1.|The second sale brings the best profit to 8.
+Keep buy and sell balances for each allowed trade.|After buying for 2, the first sale leaves 4.|The next purchase leaves a balance of 3.|The last sale brings the total to 8.
+Track the largest square ending at each cell.|Edge cells can support a side of one.|Take one plus the smallest side above, left and diagonally above-left.|The best side is 2, so the area is 4.

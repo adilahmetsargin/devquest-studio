@@ -1,0 +1,1527 @@
+[
+ {
+  "code": "function merge(\n  a: number[],\n  m: number,\n  b: number[],\n  n: number,\n) {\n  let i = m - 1,\n    j = n - 1,\n    k = m + n - 1\n  while (j >= 0) {\n    if (i >= 0 && a[i] > b[j]) {\n      a[k--] = a[i--]\n    } else {\n      a[k--] = b[j--]\n    }\n  }\n  return a\n}",
+  "lines": [
+   6,
+   11,
+   13,
+   11,
+   13
+  ]
+ },
+ {
+  "code": "function remove(a: number[], target: number) {\n  let w = 0\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] === target) continue\n    a[w++] = a[i]\n  }\n  return w\n}",
+  "lines": [
+   1,
+   3,
+   4,
+   4,
+   6
+  ]
+ },
+ {
+  "code": "function unique(a: number[]) {\n  let w = 0\n  for (let i = 0; i < a.length; i++) {\n    if (w && a[i] === a[w - 1]) continue\n    a[w++] = a[i]\n  }\n  return w\n}",
+  "lines": [
+   1,
+   3,
+   4,
+   3,
+   4
+  ]
+ },
+ {
+  "code": "function twice(a: number[]) {\n  let w = 0\n  for (const x of a) {\n    if (w < 2 || x !== a[w - 2]) {\n      a[w++] = x\n    } else {\n      continue\n    }\n  }\n  return w\n}",
+  "lines": [
+   1,
+   4,
+   6,
+   4,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "function majority(a: number[]) {\n  let candidate = 0,\n    votes = 0\n  for (const x of a) {\n    if (!votes) candidate = x\n    if (x === candidate) {\n      votes++\n    } else {\n      votes--\n    }\n  }\n  return candidate\n}",
+  "lines": [
+   1,
+   6,
+   8,
+   6,
+   8,
+   6
+  ]
+ },
+ {
+  "code": "function rotate(a: number[], k: number) {\n  function reverse(l: number, r: number) {\n    while (l < r) {\n      ;[a[l], a[r]] = [a[r], a[l]]\n      l++\n      r--\n    }\n  }\n  k %= a.length\n  reverse(0, a.length - 1)\n  reverse(0, k - 1)\n  reverse(k, a.length - 1)\n  return a\n}",
+  "lines": [
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "code": "function profit(a: number[]) {\n  let min = a[0],\n    best = 0\n  for (const x of a) {\n    best = Math.max(best, x - min)\n    min = Math.min(min, x)\n  }\n  return best\n}",
+  "lines": [
+   1,
+   5,
+   4,
+   5,
+   4
+  ]
+ },
+ {
+  "code": "function profit(a: number[]) {\n  let gain = 0\n  for (let i = 1; i < a.length; i++) {\n    gain += Math.max(0, a[i] - a[i - 1])\n  }\n  return gain\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   3
+  ]
+ },
+ {
+  "code": "function canJump(a: number[]) {\n  let far = 0\n  for (let i = 0; i <= far && i < a.length; i++) {\n    far = Math.max(far, i + a[i])\n  }\n  return far >= a.length - 1\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   3,
+   5
+  ]
+ },
+ {
+  "code": "function jump(a: number[]) {\n  let far = 0,\n    end = 0,\n    count = 0\n  for (let i = 0; i < a.length - 1; i++) {\n    far = Math.max(far, i + a[i])\n    if (i === end) {\n      end = far\n      count++\n    }\n  }\n  return count\n}",
+  "lines": [
+   1,
+   8,
+   5,
+   5,
+   8
+  ]
+ },
+ {
+  "code": "function hIndex(a: number[]) {\n  a.sort((x, y) => y - x)\n  let h = 0\n  while (h < a.length && a[h] >= h) h++\n  return h\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   3,
+   4
+  ]
+ },
+ {
+  "code": "class RandomizedSet {\n  a: number[] = []\n  index = new Map<number, number>()\n  insert(x: number) {\n    if (this.index.has(x)) return false\n    this.index.set(x, this.a.length)\n    this.a.push(x)\n    return true\n  }\n  remove(x: number) {\n    const i = this.index.get(x)\n    if (i === undefined) return false\n    const last = this.a[this.a.length - 1]\n    this.a[i] = last\n    this.index.set(last, i)\n    this.a.pop()\n    this.index.delete(x)\n    return true\n  }\n  getRandom() {\n    return this.a[\n      Math.floor(Math.random() * this.a.length)\n    ]\n  }\n}",
+  "lines": [
+   10,
+   12,
+   14,
+   15
+  ]
+ },
+ {
+  "code": "function product(a: number[]) {\n  const out: number[] = []\n  let left = 1,\n    right = 1\n  for (const x of a) {\n    out.push(left)\n    left *= x\n  }\n  for (let i = a.length - 1; i >= 0; i--) {\n    out[i] *= right\n    right *= a[i]\n  }\n  return out\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   5,
+   9,
+   9,
+   9
+  ]
+ },
+ {
+  "code": "function circuit(gas: number[], cost: number[]) {\n  let total = 0,\n    tank = 0,\n    start = 0\n  for (let i = 0; i < gas.length; i++) {\n    let d = gas[i] - cost[i]\n    total += d\n    tank += d\n    if (tank < 0) {\n      start = i + 1\n      tank = 0\n    }\n  }\n  return total < 0 ? -1 : start\n}",
+  "lines": [
+   1,
+   7,
+   10,
+   7,
+   7,
+   13
+  ]
+ },
+ {
+  "code": "function candy(a: number[]) {\n  const c = Array(a.length).fill(1)\n  for (let i = 1; i < a.length; i++)\n    if (a[i] > a[i - 1]) {\n      c[i] = c[i - 1] + 1\n    }\n  for (let i = a.length - 2; i >= 0; i--)\n    if (a[i] > a[i + 1]) {\n      c[i] = Math.max(c[i], 1 + c[i + 1])\n    }\n  return c.reduce((x, y) => x + y, 0)\n}",
+  "lines": [
+   1,
+   4,
+   8,
+   8,
+   10
+  ]
+ },
+ {
+  "code": "function trap(a: number[]) {\n  const right: number[] = []\n  for (let i = a.length - 1; i >= 0; i--) {\n    right[i] = Math.max(right[i + 1] ?? 0, a[i])\n  }\n  let left = 0,\n    water = 0\n  for (let i = 0; i < a.length; i++) {\n    left = Math.max(left, a[i])\n    water += Math.min(left, right[i]) - a[i]\n  }\n  return water\n}",
+  "lines": [
+   1,
+   3,
+   9,
+   9,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "function roman(s: string) {\n  const v: Record<string, number> = {\n    I: 1,\n    V: 5,\n    X: 10,\n    L: 50,\n    C: 100,\n    D: 500,\n    M: 1000,\n  }\n  let sum = 0\n  for (let i = 0; i < s.length; i++) {\n    if (v[s[i]] < v[s[i + 1]]) {\n      sum -= v[s[i]]\n    } else {\n      sum += v[s[i]]\n    }\n  }\n  return sum\n}",
+  "lines": [
+   10,
+   15,
+   13,
+   15
+  ]
+ },
+ {
+  "code": "function roman(n: number) {\n  let s = ''\n  const parts: [number, string][] = [\n    [1000, 'M'],\n    [900, 'CM'],\n    [500, 'D'],\n    [400, 'CD'],\n    [100, 'C'],\n    [90, 'XC'],\n    [50, 'L'],\n    [40, 'XL'],\n    [10, 'X'],\n    [9, 'IX'],\n    [5, 'V'],\n    [4, 'IV'],\n    [1, 'I'],\n  ]\n  for (const [value, text] of parts)\n    while (n >= value) {\n      n -= value\n      s += text\n    }\n  return s\n}",
+  "lines": [
+   1,
+   20,
+   20,
+   20
+  ]
+ },
+ {
+  "code": "function lastWord(s: string) {\n  let i = s.length - 1\n  while (i >= 0 && s[i] === ' ') {\n    i--\n  }\n  let len = 0\n  while (i >= 0 && s[i] !== ' ') {\n    len++\n    i--\n  }\n  return len\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   7,
+   7,
+   7,
+   7,
+   10
+  ]
+ },
+ {
+  "code": "function prefix(a: string[]) {\n  const first = a[0] ?? ''\n  for (let i = 0; i < first.length; i++) {\n    if (a.some((s) => s[i] !== first[i])) {\n      return first.slice(0, i)\n    }\n  }\n  return first\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   4
+  ]
+ },
+ {
+  "code": "function reverseWords(s: string) {\n  const words = s.trim().split(/\\s+/)\n  const result: string[] = []\n  for (let i = words.length - 1; i >= 0; i--) {\n    result.push(words[i])\n  }\n  return result.join(' ')\n}",
+  "lines": [
+   1,
+   2,
+   4,
+   4,
+   4,
+   6
+  ]
+ },
+ {
+  "code": "function zigzag(s: string, n: number) {\n  if (n === 1) return s\n  const rows = Array(n).fill('')\n  let i = 0,\n    d = 1\n  for (const ch of s) {\n    rows[i] += ch\n    if (i === 0) d = 1\n    if (i === n - 1) d = -1\n    i += d\n  }\n  return rows.join('')\n}",
+  "lines": [
+   2,
+   6,
+   6,
+   6,
+   6,
+   6,
+   11
+  ]
+ },
+ {
+  "code": "function find(s: string, p: string) {\n  for (let i = 0; i <= s.length - p.length; i++) {\n    let j = 0\n    while (j < p.length && s[i + j] === p[j]) j++\n    if (j !== p.length) continue\n    return i\n  }\n  return -1\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   4,
+   3,
+   3,
+   3,
+   3,
+   5
+  ]
+ },
+ {
+  "code": "function justify(words: string[], width: number) {\n  const lines: string[] = []\n  for (let i = 0; i < words.length; ) {\n    let j = i,\n      len = 0\n    while (\n      j < words.length &&\n      len + words[j].length + j - i <= width\n    ) {\n      len += words[j++].length\n    }\n    const gaps = j - i - 1\n    let space = width - len\n    let line = words[i]\n    for (let k = i + 1; k < j; k++) {\n      const pad =\n        j === words.length\n          ? 1\n          : Math.ceil(space / (j - k))\n      line += ' '.repeat(pad) + words[k]\n      space -= pad\n    }\n    lines.push(line.padEnd(width))\n    i = j\n  }\n  return lines\n}",
+  "lines": [
+   1,
+   9,
+   12,
+   22
+  ]
+ },
+ {
+  "code": "function palindrome(s: string) {\n  let l = 0,\n    r = s.length - 1\n  while (l < r) {\n    if (!/[a-z0-9]/i.test(s[l])) {\n      l++\n      continue\n    }\n    if (!/[a-z0-9]/i.test(s[r])) {\n      r--\n      continue\n    }\n    if (s[l].toLowerCase() !== s[r].toLowerCase())\n      return false\n    l++\n    r--\n  }\n  return true\n}",
+  "lines": [
+   1,
+   12,
+   5,
+   12,
+   17
+  ]
+ },
+ {
+  "code": "function subsequence(s: string, t: string) {\n  let i = 0\n  for (const ch of t) {\n    if (s[i] === ch) {\n      i++\n    } else {\n      continue\n    }\n  }\n  return i === s.length\n}",
+  "lines": [
+   1,
+   4,
+   6,
+   4,
+   6,
+   4,
+   9
+  ]
+ },
+ {
+  "code": "function twoSumSorted(a: number[], target: number) {\n  let l = 0,\n    r = a.length - 1\n  while (l < r) {\n    const sum = a[l] + a[r]\n    if (sum < target) {\n      l++\n    } else if (sum > target) {\n      r--\n    } else {\n      return [l + 1, r + 1]\n    }\n  }\n  return []\n}",
+  "lines": [
+   1,
+   8,
+   6,
+   10
+  ]
+ },
+ {
+  "code": "function area(a: number[]) {\n  let l = 0,\n    r = a.length - 1,\n    best = 0\n  while (l < r) {\n    best = Math.max(\n      best,\n      (r - l) * Math.min(a[l], a[r]),\n    )\n    if (a[l] < a[r]) l++\n    else r--\n  }\n  return best\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   5
+  ]
+ },
+ {
+  "code": "function threeSum(a: number[]) {\n  a.sort((x, y) => x - y)\n  const out: number[][] = []\n  for (let i = 0; i < a.length - 2; i++) {\n    if (i && a[i] === a[i - 1]) continue\n    let l = i + 1,\n      r = a.length - 1\n    while (l < r) {\n      const sum = a[i] + a[l] + a[r]\n      if (sum < 0) {\n        l++\n      } else if (sum > 0) r--\n      else {\n        out.push([a[i], a[l], a[r]])\n        l++\n        r--\n        while (l < r && a[l] === a[l - 1]) l++\n      }\n    }\n  }\n  return out\n}",
+  "lines": [
+   1,
+   10,
+   13,
+   13
+  ]
+ },
+ {
+  "code": "function minLen(target: number, a: number[]) {\n  let l = 0,\n    sum = 0,\n    best = Infinity\n  for (let r = 0; r < a.length; r++) {\n    sum += a[r]\n    while (sum >= target) {\n      best = Math.min(best, r - l + 1)\n      sum -= a[l++]\n    }\n  }\n  return best === Infinity ? 0 : best\n}",
+  "lines": [
+   5,
+   5,
+   5,
+   7,
+   8,
+   5,
+   7,
+   8,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "function longest(s: string) {\n  const last = new Map<string, number>()\n  let l = 0,\n    best = 0\n  for (let r = 0; r < s.length; r++) {\n    l = Math.max(l, (last.get(s[r]) ?? -1) + 1)\n    last.set(s[r], r)\n    best = Math.max(best, r - l + 1)\n  }\n  return best\n}",
+  "lines": [
+   2,
+   7,
+   7,
+   5,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "function concatWords(s: string, words: string[]) {\n  const k = words[0].length,\n    need = new Map<string, number>(),\n    out: number[] = []\n  for (const w of words)\n    need.set(w, (need.get(w) ?? 0) + 1)\n  for (let start = 0; start < k; start++) {\n    let l = start\n    const have = new Map<string, number>()\n    for (let i = start; i + k <= s.length; i += k) {\n      const w = s.slice(i, i + k)\n      have.set(w, (have.get(w) ?? 0) + 1)\n      while (have.get(w)! > (need.get(w) ?? 0)) {\n        const x = s.slice(l, l + k)\n        have.set(x, have.get(x)! - 1)\n        l += k\n      }\n      if (i + k - l === k * words.length) {\n        out.push(l)\n      }\n    }\n  }\n  return out\n}",
+  "lines": [
+   1,
+   11,
+   18,
+   11,
+   14,
+   14
+  ]
+ },
+ {
+  "code": "function minWindow(s: string, t: string) {\n  const need = new Map<string, number>()\n  for (const c of t)\n    need.set(c, (need.get(c) ?? 0) + 1)\n  let l = 0,\n    missing = t.length,\n    start = 0,\n    len = Infinity\n  for (let r = 0; r < s.length; r++) {\n    const c = s[r]\n    if ((need.get(c) ?? 0) > 0) missing--\n    need.set(c, (need.get(c) ?? 0) - 1)\n    while (!missing && l <= r) {\n      if (r - l + 1 < len) {\n        start = l\n        len = r - l + 1\n      }\n      const x = s[l++]\n      need.set(x, need.get(x)! + 1)\n      if (need.get(x)! > 0) missing++\n    }\n  }\n  return len === Infinity\n    ? ''\n    : s.slice(start, start + len)\n}",
+  "lines": [
+   1,
+   11,
+   15,
+   19,
+   11,
+   11,
+   11,
+   15
+  ]
+ },
+ {
+  "code": "function validSudoku(board: string[][]) {\n  const seen = new Set<string>()\n  for (let i = 0; i < 9; i++)\n    for (let j = 0; j < 9; j++) {\n      const x = board[i][j]\n      if (x === '.') continue\n      const box =\n        3 * Math.floor(i / 3) + Math.floor(j / 3)\n      for (const key of [\n        'row' + i + x,\n        'col' + j + x,\n        'box' + box + x,\n      ]) {\n        if (!seen.has(key)) {\n          seen.add(key)\n        } else {\n          return false\n        }\n      }\n    }\n  return true\n}",
+  "lines": [
+   1,
+   14,
+   16,
+   16
+  ]
+ },
+ {
+  "code": "function spiral(a: number[][]) {\n  const out: number[] = []\n  let top = 0,\n    bottom = a.length - 1,\n    left = 0,\n    right = a[0].length - 1\n  while (top <= bottom && left <= right) {\n    for (let i = left; i <= right; i++) {\n      out.push(a[top][i])\n    }\n    top++\n    for (let i = top; i <= bottom; i++) {\n      out.push(a[i][right])\n    }\n    right--\n    if (top <= bottom)\n      for (let i = right; i >= left; i--) {\n        out.push(a[bottom][i])\n      }\n    bottom--\n    if (left <= right)\n      for (let i = bottom; i >= top; i--) {\n        out.push(a[i][left])\n      }\n    left++\n  }\n  return out\n}",
+  "lines": [
+   1,
+   8,
+   8,
+   8,
+   12,
+   12,
+   17,
+   17,
+   22,
+   8
+  ]
+ },
+ {
+  "code": "function rotate(a: number[][]) {\n  const n = a.length\n  for (let i = 0; i < n; i++)\n    for (let j = i + 1; j < n; j++) {\n      ;[a[i][j], a[j][i]] = [a[j][i], a[i][j]]\n    }\n  for (const row of a) {\n    row.reverse()\n  }\n}",
+  "lines": [
+   1,
+   4,
+   7,
+   7
+  ]
+ },
+ {
+  "code": "function zero(a: number[][]) {\n  const rows = new Set<number>(),\n    cols = new Set<number>()\n  a.forEach((row, i) =>\n    row.forEach((x, j) => {\n      if (x === 0) {\n        rows.add(i)\n        cols.add(j)\n      }\n    }),\n  )\n  a.forEach((row, i) =>\n    row.forEach((x, j) => {\n      if (rows.has(i) || cols.has(j)) {\n        row[j] = 0\n      }\n    }),\n  )\n}",
+  "lines": [
+   1,
+   6,
+   7,
+   14
+  ]
+ },
+ {
+  "code": "function life(a: number[][]) {\n  const next = a.map((row, i) =>\n    row.map((x, j) => {\n      let count = -x\n      for (let r = i - 1; r <= i + 1; r++)\n        for (let c = j - 1; c <= j + 1; c++)\n          count += a[r]?.[c] ?? 0\n      return Number(\n        count === 3 || (count === 2 && x === 1),\n      )\n    }),\n  )\n  a.splice(0, a.length, ...next)\n}",
+  "lines": [
+   1,
+   7,
+   7,
+   7,
+   7,
+   7,
+   12
+  ]
+ },
+ {
+  "code": "function canConstruct(\n  note: string,\n  magazine: string,\n) {\n  const counts = new Map<string, number>()\n  for (const c of magazine) {\n    counts.set(c, (counts.get(c) ?? 0) + 1)\n  }\n  for (const c of note) {\n    const n = counts.get(c) ?? 0\n    if (n) {\n      counts.set(c, n - 1)\n    } else {\n      return false\n    }\n  }\n  return true\n}",
+  "lines": [
+   6,
+   6,
+   11,
+   13
+  ]
+ },
+ {
+  "code": "function isomorphic(s: string, t: string) {\n  const a = new Map(),\n    b = new Map()\n  for (let i = 0; i < s.length; i++) {\n    let x = s[i],\n      y = t[i]\n    if (\n      (a.has(x) && a.get(x) !== y) ||\n      (b.has(y) && b.get(y) !== x)\n    ) {\n      return false\n    }\n    a.set(x, y)\n    b.set(y, x)\n  }\n  return true\n}",
+  "lines": [
+   1,
+   12,
+   6,
+   10
+  ]
+ },
+ {
+  "code": "function pattern(p: string, s: string) {\n  const words = s.split(' '),\n    a = new Map(),\n    b = new Map()\n  if (p.length !== words.length) return false\n  for (let i = 0; i < p.length; i++) {\n    let x = p[i],\n      y = words[i]\n    if (\n      (a.has(x) && a.get(x) !== y) ||\n      (b.has(y) && b.get(y) !== x)\n    )\n      return false\n    a.set(x, y)\n    b.set(y, x)\n  }\n  return true\n}",
+  "lines": [
+   1,
+   13,
+   13,
+   13,
+   13,
+   16
+  ]
+ },
+ {
+  "code": "function anagram(s: string, t: string) {\n  if (s.length !== t.length) return false\n  const count = new Map<string, number>()\n  for (const c of s) {\n    count.set(c, (count.get(c) ?? 0) + 1)\n  }\n  for (const c of t) {\n    if (!count.get(c)) return false\n    count.set(c, count.get(c)! - 1)\n  }\n  return true\n}",
+  "lines": [
+   4,
+   4,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   10
+  ]
+ },
+ {
+  "code": "function group(words: string[]) {\n  const groups = new Map<string, string[]>()\n  for (const word of words) {\n    const key = [...word].sort().join('')\n    if (!groups.has(key)) groups.set(key, [])\n    groups.get(key)!.push(word)\n  }\n  return [...groups.values()]\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "function twoSum(nums: number[], target: number) {\n  const seen = new Map<number, number>()\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i]\n    if (seen.has(need)) {\n      return [seen.get(need)!, i]\n    }\n    seen.set(nums[i], i)\n  }\n  return []\n}",
+  "lines": [
+   1,
+   7,
+   7,
+   3,
+   5
+  ]
+ },
+ {
+  "code": "function happy(n: number) {\n  const seen = new Set<number>()\n  while (n !== 1 && !seen.has(n)) {\n    seen.add(n)\n    n = [...String(n)].reduce(\n      (s, d) => s + Number(d) ** 2,\n      0,\n    )\n  }\n  return n === 1\n}",
+  "lines": [
+   1,
+   3,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "function nearby(nums: number[], k: number) {\n  const last = new Map<number, number>()\n  for (const [i, x] of nums.entries()) {\n    const prev = last.get(x)\n    if (prev !== undefined && i - prev <= k) {\n      return true\n    }\n    last.set(x, i)\n  }\n  return false\n}",
+  "lines": [
+   1,
+   7,
+   7,
+   3,
+   5
+  ]
+ },
+ {
+  "code": "function longest(nums: number[]) {\n  const set = new Set(nums)\n  let best = 0\n  for (const x of set) {\n    if (set.has(x - 1)) {\n      continue\n    }\n    let len = 0\n    while (set.has(x + len)) {\n      len++\n      best = Math.max(best, len)\n    }\n  }\n  return best\n}",
+  "lines": [
+   1,
+   5,
+   10,
+   10,
+   10,
+   10,
+   10
+  ]
+ },
+ {
+  "code": "function ranges(a: number[]) {\n  const out: string[] = []\n  for (let i = 0; i < a.length; i++) {\n    const start = a[i]\n    while (a[i + 1] === a[i] + 1) {\n      i++\n    }\n    out.push(\n      start === a[i]\n        ? String(start)\n        : start + '->' + a[i],\n    )\n  }\n  return out\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   7,
+   7
+  ]
+ },
+ {
+  "code": "function merge(a: number[][]) {\n  const out: number[][] = []\n  for (const [l, r] of a.sort(\n    (x, y) => x[0] - y[0],\n  )) {\n    const last = out.at(-1)\n    if (last && l <= last[1]) {\n      last[1] = Math.max(last[1], r)\n    } else {\n      out.push([l, r])\n    }\n  }\n  return out\n}",
+  "lines": [
+   1,
+   9,
+   7,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "function insert(a: number[][], [l, r]: number[]) {\n  const out: number[][] = []\n  let i = 0\n  while (i < a.length && a[i][1] < l) {\n    out.push(a[i++])\n  }\n  while (i < a.length && a[i][0] <= r) {\n    l = Math.min(l, a[i][0])\n    r = Math.max(r, a[i++][1])\n  }\n  return [...out, [l, r], ...a.slice(i)]\n}",
+  "lines": [
+   1,
+   4,
+   8,
+   8,
+   10
+  ]
+ },
+ {
+  "code": "function arrows(a: number[][]) {\n  let end = -Infinity,\n    count = 0\n  for (const [l, r] of a.sort(\n    (x, y) => x[1] - y[1],\n  )) {\n    if (l <= end) {\n      continue\n    }\n    end = r\n    count++\n  }\n  return count\n}",
+  "lines": [
+   1,
+   10,
+   7,
+   10
+  ]
+ },
+ {
+  "code": "function balanced(s: string) {\n  const stack: string[] = []\n  for (const c of s) {\n    const i = ')]}'.indexOf(c)\n    if (i < 0) {\n      stack.push(c)\n    } else {\n      if (stack.at(-1) !== '([{'[i]) {\n        return false\n      }\n      stack.pop()\n    }\n  }\n  return !stack.length\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   7,
+   8
+  ]
+ },
+ {
+  "code": "function simplify(path: string) {\n  const stack: string[] = []\n  for (const part of path.split('/')) {\n    if (!part || part === '.') {\n      continue\n    }\n    if (part === '..') {\n      stack.pop()\n    } else {\n      stack.push(part)\n    }\n  }\n  return '/' + stack.join('/')\n}",
+  "lines": [
+   1,
+   9,
+   4,
+   9,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "class MinStack {\n  private items: [number, number][] = []\n  push(x: number) {\n    this.items.push([\n      x,\n      Math.min(\n        x,\n        this.items.at(-1)?.[1] ?? Infinity,\n      ),\n    ])\n  }\n  pop() {\n    this.items.pop()\n  }\n  top() {\n    return this.items.at(-1)![0]\n  }\n  getMin() {\n    return this.items.at(-1)![1]\n  }\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   3,
+   12,
+   12,
+   18
+  ]
+ },
+ {
+  "code": "function evalRPN(tokens: string[]) {\n  const stack: number[] = []\n  for (const t of tokens) {\n    if (!['+', '-', '*', '/'].includes(t)) {\n      stack.push(Number(t))\n      continue\n    }\n    const b = stack.pop()!,\n      a = stack.pop()!\n    stack.push(\n      t === '+'\n        ? a + b\n        : t === '-'\n          ? a - b\n          : t === '*'\n            ? a * b\n            : Math.trunc(a / b),\n    )\n  }\n  return stack.pop()!\n}",
+  "lines": [
+   1,
+   4,
+   4,
+   9,
+   4,
+   9
+  ]
+ },
+ {
+  "code": "function calculate(s: string) {\n  let sum = 0,\n    sign = 1\n  const stack: number[] = []\n  for (let i = 0; i < s.length; i++) {\n    const c = s[i]\n    if (/[0-9]/.test(c)) {\n      let n = Number(c)\n      while (/[0-9]/.test(s[i + 1]))\n        n = n * 10 + Number(s[++i])\n      sum += sign * n\n    } else if (c === '+' || c === '-') {\n      sign = c === '+' ? 1 : -1\n    } else if (c === '(') {\n      stack.push(sum, sign)\n      sum = 0\n      sign = 1\n    } else if (c === ')') {\n      sum = sum * stack.pop()! + stack.pop()!\n    }\n  }\n  return sum\n}",
+  "lines": [
+   1,
+   10,
+   12,
+   15,
+   10,
+   10,
+   18
+  ]
+ },
+ {
+  "code": "function hasCycle(head: Link) {\n  let slow = head,\n    fast = head\n  while (fast?.next) {\n    slow = slow!.next\n    fast = fast.next.next\n    if (slow === fast) {\n      return true\n    }\n  }\n  return false\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "function add(a: Link, b: Link) {\n  const dummy = new ListNode()\n  let tail = dummy,\n    carry = 0\n  while (a || b || carry) {\n    const n = (a?.val ?? 0) + (b?.val ?? 0) + carry\n    carry = Math.floor(n / 10)\n    tail = tail.next = new ListNode(n % 10)\n    a = a?.next ?? null\n    b = b?.next ?? null\n  }\n  return dummy.next\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   1,
+   7,
+   7,
+   7
+  ]
+ },
+ {
+  "code": "function mergeLists(a: Link, b: Link) {\n  const dummy = new ListNode()\n  let tail = dummy\n  while (a && b) {\n    if (a.val <= b.val) {\n      tail.next = a\n      a = a.next\n    } else {\n      tail.next = b\n      b = b.next\n    }\n    tail = tail.next\n  }\n  tail.next = a ?? b\n  return dummy.next\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   1,
+   5,
+   8,
+   5,
+   13
+  ]
+ },
+ {
+  "code": "class Item {\n  next: Item | null = null\n  random: Item | null = null\n  constructor(public val: number) {}\n}\nfunction copy(head: Item | null) {\n  const map = new Map<Item, Item>()\n  for (let p = head; p; p = p.next) {\n    map.set(p, new Item(p.val))\n  }\n  for (const [p, q] of map) {\n    q.next = map.get(p.next!) ?? null\n    q.random = map.get(p.random!) ?? null\n  }\n  return map.get(head!) ?? null\n}",
+  "lines": [
+   6,
+   8,
+   8,
+   12,
+   14
+  ]
+ },
+ {
+  "code": "function reverseBetween(\n  head: Link,\n  left: number,\n  right: number,\n) {\n  const dummy = new ListNode(0, head)\n  let prev = dummy\n  for (let i = 1; i < left; i++) prev = prev.next!\n  const tail = prev.next!\n  for (let i = left; i < right; i++) {\n    const p = tail.next!\n    tail.next = p.next\n    p.next = prev.next\n    prev.next = p\n  }\n  return dummy.next\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   5,
+   8,
+   13,
+   13
+  ]
+ },
+ {
+  "code": "function reverseK(head: Link, k: number): Link {\n  let end = head\n  for (let i = 0; i < k; i++) {\n    if (!end) {\n      return head\n    }\n    end = end.next\n  }\n  let p = head,\n    prev = end\n  while (p !== end) {\n    const next: Link = p!.next\n    p!.next = prev\n    prev = p\n    p = next\n  }\n  head!.next = reverseK(end, k)\n  return prev\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   1,
+   13,
+   13,
+   4
+  ]
+ },
+ {
+  "code": "function removeNth(head: Link, n: number) {\n  const dummy = new ListNode(0, head)\n  let fast = dummy,\n    slow = dummy\n  while (n--) {\n    fast = fast.next!\n  }\n  while (fast.next) {\n    fast = fast.next\n    slow = slow.next!\n  }\n  slow.next = slow.next!.next\n  return dummy.next\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   2,
+   5,
+   9,
+   9,
+   11
+  ]
+ },
+ {
+  "code": "function distinct(head: Link) {\n  const dummy = new ListNode(0, head)\n  let tail = dummy\n  while (head) {\n    if (head.val === head.next?.val) {\n      const x = head.val\n      while (head?.val === x) head = head.next\n      tail.next = head\n    } else {\n      tail = head\n      head = head.next\n    }\n  }\n  return dummy.next\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   1,
+   9,
+   7,
+   9,
+   7
+  ]
+ },
+ {
+  "code": "function rotate(head: Link, k: number) {\n  if (!head) return null\n  let tail = head,\n    n = 1\n  while (tail.next) {\n    tail = tail.next\n    n++\n  }\n  let cut = head\n  for (let i = 1; i < n - (k % n); i++) {\n    cut = cut.next!\n  }\n  tail.next = head\n  const start = cut.next\n  cut.next = null\n  return start\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   2,
+   10,
+   12,
+   14
+  ]
+ },
+ {
+  "code": "function partition(head: Link, x: number) {\n  const low = new ListNode(),\n    high = new ListNode()\n  let l = low,\n    r = high\n  while (head) {\n    if (head.val < x) {\n      l = l.next = head\n    } else {\n      r = r.next = head\n    }\n    head = head.next\n  }\n  r.next = null\n  l.next = high.next\n  return low.next\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   1,
+   9,
+   7,
+   9,
+   7,
+   14
+  ]
+ },
+ {
+  "code": "class LRUCache {\n  private map = new Map<number, number>()\n  constructor(private capacity: number) {}\n  get(k: number) {\n    if (!this.map.has(k)) return -1\n    const v = this.map.get(k)!\n    this.put(k, v)\n    return v\n  }\n  put(k: number, v: number) {\n    this.map.delete(k)\n    this.map.set(k, v)\n    if (this.map.size > this.capacity) {\n      this.map.delete(this.map.keys().next().value!)\n    }\n  }\n}",
+  "lines": [
+   1,
+   11,
+   11,
+   13
+  ]
+ },
+ {
+  "code": "function depth(root: Tree): number {\n  if (!root) return 0\n  return (\n    1 +\n    Math.max(depth(root.left), depth(root.right))\n  )\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "code": "function same(a: Tree, b: Tree): boolean {\n  if (!a || !b) return a === b\n  if (a.val !== b.val) {\n    return false\n  }\n  return (\n    same(a.left, b.left) && same(a.right, b.right)\n  )\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   2,
+   2,
+   3
+  ]
+ },
+ {
+  "code": "function invert(root: Tree): Tree {\n  if (!root) return null\n  ;[root.left, root.right] = [root.right, root.left]\n  invert(root.left)\n  invert(root.right)\n  return root\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   2,
+   2,
+   5
+  ]
+ },
+ {
+  "code": "function symmetric(root: Tree) {\n  function mirror(a: Tree, b: Tree): boolean {\n    if (!a || !b) return a === b\n    if (a.val !== b.val) return false\n    return (\n      mirror(a.left, b.right) &&\n      mirror(a.right, b.left)\n    )\n  }\n  const ok = mirror(\n    root?.left ?? null,\n    root?.right ?? null,\n  )\n  return ok\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   4,
+   3,
+   3,
+   2,
+   13
+  ]
+ },
+ {
+  "code": "function build(pre: number[], mid: number[]) {\n  let i = 0\n  const index = new Map(mid.map((x, j) => [x, j]))\n  function visit(l: number, r: number): Tree {\n    if (l > r) return null\n    const node = new NodeT(pre[i++])\n    const m = index.get(node.val)!\n    node.left = visit(l, m - 1)\n    node.right = visit(m + 1, r)\n    return node\n  }\n  return visit(0, mid.length - 1)\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   5,
+   7,
+   8
+  ]
+ },
+ {
+  "code": "function build(mid: number[], post: number[]) {\n  let i = post.length - 1\n  const index = new Map(mid.map((x, j) => [x, j]))\n  function visit(l: number, r: number): Tree {\n    if (l > r) return null\n    const node = new NodeT(post[i--])\n    const m = index.get(node.val)!\n    node.right = visit(m + 1, r)\n    node.left = visit(l, m - 1)\n    return node\n  }\n  return visit(0, i)\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   5,
+   7,
+   8
+  ]
+ },
+ {
+  "code": "function connect(root: Tree) {\n  let level = root\n  while (level) {\n    const dummy = new NodeT(0)\n    let tail = dummy\n    for (let p: Tree = level; p; p = p.next) {\n      for (const child of [p.left, p.right])\n        if (child) {\n          tail = tail.next = child\n        }\n    }\n    tail.next = null\n    level = dummy.next\n  }\n  return root\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   3,
+   8,
+   8,
+   11
+  ]
+ },
+ {
+  "code": "function flatten(root: Tree) {\n  const stack = root ? [root] : []\n  while (stack.length) {\n    const p = stack.pop()!\n    if (p.right) stack.push(p.right)\n    if (p.left) stack.push(p.left)\n    p.left = null\n    p.right = stack.at(-1) ?? null\n  }\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   7,
+   7,
+   7
+  ]
+ },
+ {
+  "code": "function hasPath(\n  root: Tree,\n  target: number,\n): boolean {\n  if (!root) return false\n  const rest = target - root.val\n  if (!root.left && !root.right) return rest === 0\n  return (\n    hasPath(root.left, rest) ||\n    hasPath(root.right, rest)\n  )\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   4,
+   5,
+   5,
+   5
+  ]
+ },
+ {
+  "code": "function sum(root: Tree) {\n  let total = 0\n  function visit(p: Tree, n: number) {\n    if (!p) return\n    n = n * 10 + p.val\n    if (!p.left && !p.right) {\n      total += n\n    }\n    visit(p.left, n)\n    visit(p.right, n)\n  }\n  visit(root, 0)\n  return total\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   4,
+   6,
+   6,
+   12
+  ]
+ },
+ {
+  "code": "function maxPath(root: Tree) {\n  let best = -Infinity\n  function gain(p: Tree): number {\n    if (!p) return 0\n    const l = Math.max(0, gain(p.left)),\n      r = Math.max(0, gain(p.right))\n    best = Math.max(best, p.val + l + r)\n    return p.val + Math.max(l, r)\n  }\n  gain(root)\n  return best\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   6,
+   6,
+   6,
+   7
+  ]
+ },
+ {
+  "code": "class BSTIterator {\n  private stack: NodeT[] = []\n  constructor(root: Tree) {\n    this.pushLeft(root)\n  }\n  private pushLeft(p: Tree) {\n    while (p) {\n      this.stack.push(p)\n      p = p.left\n    }\n  }\n  next() {\n    const p = this.stack.pop()!\n    this.pushLeft(p.right)\n    return p.val\n  }\n  hasNext() {\n    return this.stack.length > 0\n  }\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   7,
+   7,
+   14,
+   14,
+   14
+  ]
+ },
+ {
+  "code": "function count(root: Tree): number {\n  let a = root,\n    b = root,\n    l = 0,\n    r = 0\n  while (a) {\n    a = a.left\n    l++\n  }\n  while (b) {\n    b = b.right\n    r++\n  }\n  if (l === r) {\n    return 2 ** l - 1\n  }\n  return 1 + count(root!.left) + count(root!.right)\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   6,
+   10,
+   14,
+   16,
+   16
+  ]
+ },
+ {
+  "code": "function lca(root: Tree, p: NodeT, q: NodeT): Tree {\n  if (!root || root === p || root === q) return root\n  const l = lca(root.left, p, q),\n    r = lca(root.right, p, q)\n  return l && r ? root : (l ?? r)\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   1,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "function levels(root: Tree) {\n  const q: NodeT[] = root ? [root] : [],\n    out: number[] = []\n  let i = 0\n  while (i < q.length) {\n    const stop = q.length,\n      size = stop - i\n    for (let j = 0; j < size; j++) {\n      const node = q[i++]\n      if (node.left) q.push(node.left)\n      if (node.right) q.push(node.right)\n      if (j === size - 1) {\n        out.push(node.val)\n      }\n    }\n  }\n  return out\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   12,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "function levels(root: Tree) {\n  const q: NodeT[] = root ? [root] : [],\n    out: number[] = []\n  let i = 0\n  while (i < q.length) {\n    const stop = q.length,\n      size = stop - i\n    let total = 0\n    for (let j = 0; j < size; j++) {\n      const node = q[i++]\n      if (node.left) q.push(node.left)\n      if (node.right) q.push(node.right)\n      total += node.val\n    }\n    out.push(total / size)\n  }\n  return out\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   12,
+   12,
+   14,
+   14
+  ]
+ },
+ {
+  "code": "function levels(root: Tree) {\n  const q: NodeT[] = root ? [root] : [],\n    out: number[][] = []\n  let i = 0\n  while (i < q.length) {\n    const stop = q.length,\n      size = stop - i\n    const row: number[] = []\n    for (let j = 0; j < size; j++) {\n      const node = q[i++]\n      if (node.left) q.push(node.left)\n      if (node.right) q.push(node.right)\n      row.push(node.val)\n    }\n    out.push(row)\n  }\n  return out\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   12,
+   12,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "function levels(root: Tree) {\n  const q: NodeT[] = root ? [root] : [],\n    out: number[][] = []\n  let i = 0\n  while (i < q.length) {\n    const stop = q.length,\n      size = stop - i\n    const row: number[] = []\n    for (let j = 0; j < size; j++) {\n      const node = q[i++]\n      if (node.left) q.push(node.left)\n      if (node.right) q.push(node.right)\n      row[out.length % 2 ? size - 1 - j : j] =\n        node.val\n    }\n    out.push(row)\n  }\n  return out\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   12,
+   12,
+   12,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "function minDiff(root: Tree) {\n  let prev = -Infinity,\n    best = Infinity\n  function walk(p: Tree) {\n    if (!p) return\n    walk(p.left)\n    best = Math.min(best, p.val - prev)\n    prev = p.val\n    walk(p.right)\n  }\n  walk(root)\n  return best\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   6,
+   6,
+   6,
+   11
+  ]
+ },
+ {
+  "code": "function kth(p: Tree, k: number) {\n  const stack: NodeT[] = []\n  while (p || stack.length) {\n    while (p) {\n      stack.push(p)\n      p = p.left\n    }\n    p = stack.pop()!\n    if (--k === 0) {\n      return p.val\n    }\n    p = p.right\n  }\n  throw Error('Invalid k')\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   1,
+   8,
+   8,
+   9
+  ]
+ },
+ {
+  "code": "function valid(\n  p: Tree,\n  lo = -Infinity,\n  hi = Infinity,\n): boolean {\n  if (!p) return true\n  if (p.val <= lo || p.val >= hi) {\n    return false\n  }\n  return (\n    valid(p.left, lo, p.val) &&\n    valid(p.right, p.val, hi)\n  )\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   6,
+   6,
+   6,
+   7
+  ]
+ },
+ {
+  "code": "function islands(a: string[][]) {\n  let count = 0\n  function sink(i: number, j: number) {\n    if (a[i]?.[j] !== '1') return\n    a[i][j] = '0'\n    sink(i, j + 1)\n    sink(i, j - 1)\n    sink(i + 1, j)\n    sink(i - 1, j)\n  }\n  a.forEach((row, i) =>\n    row.forEach((x, j) => {\n      if (x === '1') {\n        count++\n        sink(i, j)\n      }\n    }),\n  )\n  return count\n}",
+  "lines": [
+   1,
+   13,
+   4,
+   4,
+   4,
+   13
+  ]
+ },
+ {
+  "code": "function capture(a: string[][]) {\n  const m = a.length,\n    n = a[0].length\n  function mark(i: number, j: number) {\n    if (a[i]?.[j] !== 'O') return\n    a[i][j] = '#'\n    mark(i + 1, j)\n    mark(i - 1, j)\n    mark(i, j + 1)\n    mark(i, j - 1)\n  }\n  for (let i = 0; i < m; i++) {\n    mark(i, 0)\n    mark(i, n - 1)\n  }\n  for (let j = 0; j < n; j++) {\n    mark(0, j)\n    mark(m - 1, j)\n  }\n  for (const row of a)\n    for (let j = 0; j < n; j++) {\n      if (row[j] !== '#') {\n        row[j] = 'X'\n      } else {\n        row[j] = 'O'\n      }\n    }\n}",
+  "lines": [
+   1,
+   5,
+   22,
+   22,
+   24
+  ]
+ },
+ {
+  "code": "class Vertex {\n  neighbors: Vertex[] = []\n  constructor(public val: number) {}\n}\nfunction clone(root: Vertex | null) {\n  const copies = new Map<Vertex, Vertex>()\n  function visit(p: Vertex): Vertex {\n    if (copies.has(p)) return copies.get(p)!\n    const q = new Vertex(p.val)\n    copies.set(p, q)\n    q.neighbors = p.neighbors.map(visit)\n    return q\n  }\n  return root ? visit(root) : null\n}",
+  "lines": [
+   5,
+   9,
+   9,
+   10
+  ]
+ },
+ {
+  "code": "function divide(\n  eq: string[][],\n  v: number[],\n  queries: string[][],\n) {\n  const g = new Map<string, [string, number][]>()\n  function add(a: string, b: string, w: number) {\n    if (!g.has(a)) g.set(a, [])\n    g.get(a)!.push([b, w])\n  }\n  eq.forEach(([a, b], i) => {\n    add(a, b, v[i])\n    add(b, a, 1 / v[i])\n  })\n  return queries.map(([a, b]) => {\n    const q: [string, number][] = [[a, 1]],\n      seen = new Set([a])\n    for (const [x, n] of q) {\n      if (!g.has(x)) return -1\n      if (x === b) return n\n      for (const [y, w] of g.get(x)!)\n        if (!seen.has(y)) {\n          seen.add(y)\n          q.push([y, n * w])\n        }\n    }\n    return -1\n  })\n}",
+  "lines": [
+   5,
+   15,
+   23,
+   23,
+   15,
+   23,
+   23
+  ]
+ },
+ {
+  "code": "function canFinish(n: number, pairs: number[][]) {\n  const graph = Array.from(\n      { length: n },\n      (): number[] => [],\n    ),\n    degree = Array(n).fill(0)\n  for (const [v, u] of pairs) {\n    graph[u].push(v)\n    degree[v]++\n  }\n  const queue = graph\n    .map((_, i) => i)\n    .filter((i) => !degree[i])\n  const order: number[] = []\n  for (const u of queue) {\n    order.push(u)\n    for (const v of graph[u]) {\n      if (--degree[v] === 0) queue.push(v)\n    }\n  }\n  return order.length === n\n}",
+  "lines": [
+   1,
+   10,
+   17,
+   20
+  ]
+ },
+ {
+  "code": "function schedule(n: number, pairs: number[][]) {\n  const graph = Array.from(\n      { length: n },\n      (): number[] => [],\n    ),\n    degree = Array(n).fill(0)\n  for (const [v, u] of pairs) {\n    graph[u].push(v)\n    degree[v]++\n  }\n  const queue = graph\n    .map((_, i) => i)\n    .filter((i) => !degree[i])\n  const order: number[] = []\n  for (const u of queue) {\n    order.push(u)\n    for (const v of graph[u]) {\n      if (--degree[v] === 0) queue.push(v)\n    }\n  }\n  return order.length === n ? order : []\n}",
+  "lines": [
+   1,
+   10,
+   17,
+   17,
+   15
+  ]
+ },
+ {
+  "code": "function snakes(board: number[][]) {\n  const n = board.length,\n    q = [[1, 0]],\n    seen = new Set([1])\n  for (const [x, d] of q) {\n    if (x === n * n) return d\n    for (\n      let y = x + 1;\n      y <= Math.min(x + 6, n * n);\n      y++\n    ) {\n      const r = Math.floor((y - 1) / n),\n        c = (y - 1) % n\n      const jump =\n        board[n - 1 - r][r % 2 ? n - 1 - c : c]\n      const next = jump < 0 ? y : jump\n      if (!seen.has(next)) {\n        seen.add(next)\n        q.push([next, d + 1])\n      }\n    }\n  }\n  return -1\n}",
+  "lines": [
+   1,
+   11,
+   13,
+   11
+  ]
+ },
+ {
+  "code": "function mutate(\n  start: string,\n  end: string,\n  words: string[],\n) {\n  const pool = new Set(words),\n    queue: [string, number][] = [[start, 0]]\n  pool.delete(start)\n  for (const [s, n] of queue) {\n    if (s === end) return n\n    for (let i = 0; i < s.length; i++)\n      for (const c of 'ACGT') {\n        const next =\n          s.slice(0, i) + c + s.slice(i + 1)\n        if (pool.delete(next)) {\n          queue.push([next, n + 1])\n        }\n      }\n  }\n  return -1\n}",
+  "lines": [
+   5,
+   9,
+   15,
+   15
+  ]
+ },
+ {
+  "code": "function ladder(\n  start: string,\n  end: string,\n  words: string[],\n) {\n  const pool = new Set(words),\n    queue: [string, number][] = [[start, 1]]\n  pool.delete(start)\n  for (const [s, n] of queue) {\n    if (s === end) return n\n    for (let i = 0; i < s.length; i++)\n      for (const c of 'abcdefghijklmnopqrstuvwxyz') {\n        const next =\n          s.slice(0, i) + c + s.slice(i + 1)\n        if (pool.delete(next)) {\n          queue.push([next, n + 1])\n        }\n      }\n  }\n  return 0\n}",
+  "lines": [
+   5,
+   9,
+   15,
+   15,
+   15,
+   15
+  ]
+ },
+ {
+  "code": "class Trie {\n  private children = new Map<string, Trie>()\n  private end = false\n  insert(s: string) {\n    let p: Trie = this\n    for (const c of s) {\n      if (!p.children.has(c))\n        p.children.set(c, new Trie())\n      p = p.children.get(c)!\n    }\n    p.end = true\n  }\n  private find(s: string) {\n    let p: Trie | undefined = this\n    for (const c of s) p = p?.children.get(c)\n    return p\n  }\n  startsWith(s: string) {\n    return !!this.find(s)\n  }\n  search(s: string) {\n    return !!this.find(s)?.end\n  }\n}",
+  "lines": [
+   1,
+   8,
+   8,
+   18,
+   21,
+   21
+  ]
+ },
+ {
+  "code": "class WordDictionary {\n  private children = new Map<\n    string,\n    WordDictionary\n  >()\n  private end = false\n  addWord(s: string) {\n    let p: WordDictionary = this\n    for (const c of s) {\n      if (!p.children.has(c))\n        p.children.set(c, new WordDictionary())\n      p = p.children.get(c)!\n    }\n    p.end = true\n  }\n  search(s: string) {\n    function visit(\n      p: WordDictionary,\n      i: number,\n    ): boolean {\n      if (i === s.length) return p.end\n      if (s[i] !== '.') {\n        const child = p.children.get(s[i])\n        return !!child && visit(child, i + 1)\n      }\n      return [...p.children.values()].some(\n        (child) => visit(child, i + 1),\n      )\n    }\n    return visit(this, 0)\n  }\n}",
+  "lines": [
+   20,
+   22,
+   25,
+   22
+  ]
+ },
+ {
+  "code": "class Trie {\n  next = new Map<string, Trie>()\n  word = ''\n}\nfunction find(a: string[][], words: string[]) {\n  const root = new Trie(),\n    out: string[] = []\n  for (const word of words) {\n    let p = root\n    for (const c of word) {\n      if (!p.next.has(c)) p.next.set(c, new Trie())\n      p = p.next.get(c)!\n    }\n    p.word = word\n  }\n  function visit(i: number, j: number, p: Trie) {\n    const c = a[i]?.[j]\n    const child = p.next.get(c)\n    if (!child) return\n    if (child.word) {\n      out.push(child.word)\n      child.word = ''\n    }\n    a[i][j] = '#'\n    visit(i, j + 1, child)\n    visit(i + 1, j, child)\n    visit(i, j - 1, child)\n    visit(i - 1, j, child)\n    a[i][j] = c\n  }\n  a.forEach((row, i) =>\n    row.forEach((_, j) => visit(i, j, root)),\n  )\n  return out\n}",
+  "lines": [
+   5,
+   17,
+   17,
+   20,
+   28
+  ]
+ },
+ {
+  "code": "function phone(s: string) {\n  const out: string[] = [],\n    letters = [\n      '',\n      '',\n      'abc',\n      'def',\n      'ghi',\n      'jkl',\n      'mno',\n      'pqrs',\n      'tuv',\n      'wxyz',\n    ]\n  function visit(path: string) {\n    if (path.length === s.length) {\n      out.push(path)\n      return\n    }\n    for (const c of letters[+s[path.length]])\n      visit(path + c)\n  }\n  if (s) visit('')\n  return out\n}",
+  "lines": [
+   1,
+   16,
+   16,
+   16,
+   16,
+   16
+  ]
+ },
+ {
+  "code": "function combine(n: number, k: number) {\n  const out: number[][] = []\n  function visit(start: number, path: number[]) {\n    if (path.length === k) {\n      out.push(path)\n      return\n    }\n    for (let i = start; i <= n; i++)\n      visit(i + 1, [...path, i])\n  }\n  visit(1, [])\n  return out\n}",
+  "lines": [
+   1,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "function permutations(nums: number[]) {\n  const out: number[][] = []\n  function visit(path: number[]) {\n    if (path.length === nums.length) out.push(path)\n    for (const x of nums)\n      if (!path.includes(x)) {\n        visit([...path, x])\n      }\n  }\n  visit([])\n  return out\n}",
+  "lines": [
+   1,
+   6,
+   6,
+   6,
+   6,
+   6,
+   10
+  ]
+ },
+ {
+  "code": "function sum(nums: number[], target: number) {\n  const out: number[][] = []\n  function visit(\n    start: number,\n    left: number,\n    path: number[],\n  ) {\n    if (!left) {\n      out.push(path)\n      return\n    }\n    for (let i = start; i < nums.length; i++)\n      if (nums[i] <= left) {\n        visit(i, left - nums[i], [...path, nums[i]])\n      }\n  }\n  visit(0, target, [])\n  return out\n}",
+  "lines": [
+   1,
+   13,
+   13,
+   8,
+   8
+  ]
+ },
+ {
+  "code": "function queens(n: number) {\n  let count = 0\n  function visit(cols: number[]) {\n    const row = cols.length\n    if (row === n) {\n      count++\n      return\n    }\n    for (let c = 0; c < n; c++)\n      if (\n        cols.every(\n          (x, i) =>\n            x !== c && Math.abs(x - c) !== row - i,\n        )\n      ) {\n        visit([...cols, c])\n      }\n  }\n  visit([])\n  return count\n}",
+  "lines": [
+   1,
+   15,
+   15,
+   15,
+   5,
+   5
+  ]
+ },
+ {
+  "code": "function generate(n: number) {\n  const out: string[] = []\n  function visit(s: string, l: number, r: number) {\n    if (r === n) out.push(s)\n    if (l < n) {\n      visit(s + '(', l + 1, r)\n    }\n    if (r < l) {\n      visit(s + ')', l, r + 1)\n    }\n  }\n  visit('', 0, 0)\n  return out\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   8,
+   8,
+   12
+  ]
+ },
+ {
+  "code": "function exists(a: string[][], word: string) {\n  function visit(\n    i: number,\n    j: number,\n    k: number,\n  ): boolean {\n    if (a[i]?.[j] !== word[k]) return false\n    const c = a[i][j]\n    if (k === word.length - 1) {\n      return true\n    }\n    a[i][j] = '#'\n    const ok =\n      visit(i, j + 1, k + 1) ||\n      visit(i + 1, j, k + 1) ||\n      visit(i - 1, j, k + 1) ||\n      visit(i, j - 1, k + 1)\n    a[i][j] = c\n    return ok\n  }\n  return a.some((row, i) =>\n    row.some((_, j) => visit(i, j, 0)),\n  )\n}",
+  "lines": [
+   1,
+   7,
+   7,
+   7,
+   9
+  ]
+ },
+ {
+  "code": "function bst(\n  a: number[],\n  l = 0,\n  r = a.length - 1,\n): Tree {\n  if (l > r) return null\n  const m = (l + r) >> 1\n  const p = new NodeT(a[m])\n  p.left = bst(a, l, m - 1)\n  p.right = bst(a, m + 1, r)\n  return p\n}\ntype Tree = NodeT | null\nclass NodeT {\n  left: Tree = null\n  right: Tree = null\n  next: Tree = null\n  constructor(public val: number) {}\n}",
+  "lines": [
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7
+  ]
+ },
+ {
+  "code": "function sortList(head: Link): Link {\n  if (!head?.next) return head\n  let slow = head,\n    fast: Link = head.next\n  while (fast?.next) {\n    slow = slow.next!\n    fast = fast.next.next\n  }\n  const mid = slow.next\n  slow.next = null\n  let a = sortList(head),\n    b = sortList(mid)\n  const dummy = new ListNode()\n  let tail = dummy\n  while (a && b) {\n    if (a.val < b.val) {\n      tail = tail.next = a\n      a = a.next\n    } else {\n      tail = tail.next = b\n      b = b.next\n    }\n  }\n  tail.next = a ?? b\n  return dummy.next\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}",
+  "lines": [
+   2,
+   9,
+   10,
+   23
+  ]
+ },
+ {
+  "code": "function quad(\n  grid: number[][],\n  i = 0,\n  j = 0,\n  n = grid.length,\n): {\n  val: boolean\n  isLeaf: boolean\n  children: ReturnType<typeof quad>[]\n} {\n  const val = !!grid[i][j]\n  let same = true\n  for (let r = i; r < i + n; r++)\n    for (let c = j; c < j + n; c++)\n      if (!!grid[r][c] !== val) same = false\n  if (same) {\n    return { val, isLeaf: true, children: [] }\n  }\n  const h = n / 2,\n    children = [\n      quad(grid, i, j, h),\n      quad(grid, i, j + h, h),\n      quad(grid, i + h, j, h),\n      quad(grid, i + h, j + h, h),\n    ]\n  return { val, isLeaf: false, children }\n}",
+  "lines": [
+   10,
+   16,
+   16,
+   16,
+   16,
+   25
+  ]
+ },
+ {
+  "code": "function mergeK(lists: Link[]) {\n  const heap = new Heap<ListNode>(\n    (a, b) => a.val - b.val,\n  )\n  for (const p of lists) if (p) heap.push(p)\n  const dummy = new ListNode()\n  let tail = dummy\n  while (heap.size) {\n    const p = heap.pop()\n    if (p.next) heap.push(p.next)\n    tail = tail.next = p\n  }\n  return dummy.next\n}\ntype Link = ListNode | null\nclass ListNode {\n  constructor(\n    public val = 0,\n    public next: Link = null,\n  ) {}\n}\nclass Heap<T> {\n  private a: T[] = []\n  constructor(\n    private compare: (x: T, y: T) => number,\n  ) {}\n  get size() {\n    return this.a.length\n  }\n  get top() {\n    return this.a[0]\n  }\n  push(x: T) {\n    let i = this.a.length\n    while (i > 0) {\n      const p = (i - 1) >> 1\n      if (this.compare(this.a[p], x) <= 0) break\n      this.a[i] = this.a[p]\n      i = p\n    }\n    this.a[i] = x\n  }\n  pop() {\n    const root = this.top,\n      x = this.a.pop()!\n    if (this.size) {\n      let i = 0\n      while (2 * i + 1 < this.size) {\n        let j = 2 * i + 1\n        if (\n          j + 1 < this.size &&\n          this.compare(this.a[j + 1], this.a[j]) < 0\n        )\n          j++\n        if (this.compare(x, this.a[j]) <= 0) break\n        this.a[i] = this.a[j]\n        i = j\n      }\n      this.a[i] = x\n    }\n    return root\n  }\n}",
+  "lines": [
+   5,
+   10,
+   10,
+   10,
+   10,
+   10
+  ]
+ },
+ {
+  "code": "function maxSubarray(a: number[]) {\n  let local = 0,\n    best = -Infinity\n  for (const x of a) {\n    local = Math.max(x, x + local)\n    best = Math.max(best, local)\n  }\n  return best\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   5,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "function circular(a: number[]) {\n  let total = 0,\n    lo = 0,\n    hi = 0,\n    min = Infinity,\n    max = -Infinity\n  for (const x of a) {\n    total += x\n    lo = Math.min(x, lo + x)\n    hi = Math.max(x, hi + x)\n    min = Math.min(min, lo)\n    max = Math.max(max, hi)\n  }\n  const wrap = total - min\n  return max < 0 ? max : Math.max(max, wrap)\n}",
+  "lines": [
+   1,
+   10,
+   10,
+   10,
+   13,
+   14
+  ]
+ },
+ {
+  "code": "function insertAt(a: number[], target: number) {\n  let l = 0,\n    r = a.length\n  while (l < r) {\n    const m = (l + r) >> 1\n    if (a[m] < target) {\n      l = m + 1\n    } else {\n      r = m\n    }\n  }\n  return l\n}",
+  "lines": [
+   1,
+   8,
+   6,
+   11
+  ]
+ },
+ {
+  "code": "function search(a: number[][], target: number) {\n  let l = 0,\n    n = a[0].length,\n    r = a.length * n - 1\n  while (l <= r) {\n    const m = (l + r) >> 1\n    const x = a[Math.floor(m / n)][m % n]\n    if (x === target) {\n      return true\n    }\n    if (x < target) l = m + 1\n    else r = m - 1\n  }\n  return false\n}",
+  "lines": [
+   1,
+   6,
+   6,
+   8
+  ]
+ },
+ {
+  "code": "function peak(a: number[]) {\n  let l = 0,\n    r = a.length - 1\n  while (l < r) {\n    const m = (l + r) >> 1\n    if (a[m] < a[m + 1]) {\n      l = m + 1\n    } else {\n      r = m\n    }\n  }\n  return l\n}",
+  "lines": [
+   1,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "code": "function rotated(a: number[], target: number) {\n  let l = 0,\n    r = a.length - 1\n  while (l <= r) {\n    const m = (l + r) >> 1\n    if (a[m] === target) {\n      return m\n    }\n    if (a[l] <= a[m]) {\n      if (a[l] <= target && target < a[m]) r = m - 1\n      else l = m + 1\n    } else if (a[m] < target && target <= a[r])\n      l = m + 1\n    else r = m - 1\n  }\n  return -1\n}",
+  "lines": [
+   1,
+   4,
+   4,
+   6
+  ]
+ },
+ {
+  "code": "function range(a: number[], target: number) {\n  function lower(x: number) {\n    let l = 0,\n      r = a.length\n    while (l < r) {\n      const m = (l + r) >> 1\n      if (a[m] < x) l = m + 1\n      else r = m\n    }\n    return l\n  }\n  const first = lower(target)\n  if (a[first] !== target) return [-1, -1]\n  const last = lower(target + 1) - 1\n  return [first, last]\n}",
+  "lines": [
+   2,
+   11,
+   13,
+   14
+  ]
+ },
+ {
+  "code": "function minimum(a: number[]) {\n  let l = 0,\n    r = a.length - 1\n  while (l < r) {\n    const m = (l + r) >> 1\n    if (a[m] > a[r]) {\n      l = m + 1\n    } else {\n      r = m\n    }\n  }\n  return a[l]\n}",
+  "lines": [
+   1,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "code": "function median(a: number[], b: number[]): number {\n  let n = a.length + b.length\n  const half = (n + 1) >> 1\n  let l = Math.max(0, half - b.length),\n    r = Math.min(half, a.length)\n  while (l <= r) {\n    const i = (l + r + 1) >> 1,\n      j = ((n + 1) >> 1) - i\n    const al = a[i - 1] ?? -Infinity,\n      ar = a[i] ?? Infinity,\n      bl = b[j - 1] ?? -Infinity,\n      br = b[j] ?? Infinity\n    if (al > br) {\n      r = i - 1\n    } else if (bl > ar) l = i + 1\n    else {\n      const left = Math.max(al, bl)\n      return n % 2\n        ? left\n        : (left + Math.min(ar, br)) / 2\n    }\n  }\n  throw Error('Invalid input')\n}",
+  "lines": [
+   1,
+   13,
+   16,
+   17
+  ]
+ },
+ {
+  "code": "function kth(a: number[], k: number) {\n  const heap = new Heap<number>((x, y) => x - y)\n  for (const x of a) {\n    heap.push(x)\n    if (heap.size > k) {\n      heap.pop()\n    }\n  }\n  return heap.top\n}\nclass Heap<T> {\n  private a: T[] = []\n  constructor(\n    private compare: (x: T, y: T) => number,\n  ) {}\n  get size() {\n    return this.a.length\n  }\n  get top() {\n    return this.a[0]\n  }\n  push(x: T) {\n    let i = this.a.length\n    while (i > 0) {\n      const p = (i - 1) >> 1\n      if (this.compare(this.a[p], x) <= 0) break\n      this.a[i] = this.a[p]\n      i = p\n    }\n    this.a[i] = x\n  }\n  pop() {\n    const root = this.top,\n      x = this.a.pop()!\n    if (this.size) {\n      let i = 0\n      while (2 * i + 1 < this.size) {\n        let j = 2 * i + 1\n        if (\n          j + 1 < this.size &&\n          this.compare(this.a[j + 1], this.a[j]) < 0\n        )\n          j++\n        if (this.compare(x, this.a[j]) <= 0) break\n        this.a[i] = this.a[j]\n        i = j\n      }\n      this.a[i] = x\n    }\n    return root\n  }\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   5,
+   5,
+   5,
+   8
+  ]
+ },
+ {
+  "code": "function ipo(\n  k: number,\n  w: number,\n  profits: number[],\n  capital: number[],\n) {\n  const jobs = capital\n    .map((c, i) => [c, profits[i]])\n    .sort((a, b) => a[0] - b[0])\n  const heap = new Heap<number>((a, b) => b - a)\n  let i = 0\n  while (k--) {\n    while (i < jobs.length && jobs[i][0] <= w) {\n      heap.push(jobs[i++][1])\n    }\n    if (!heap.size) break\n    w += heap.pop()\n  }\n  return w\n}\nclass Heap<T> {\n  private a: T[] = []\n  constructor(\n    private compare: (x: T, y: T) => number,\n  ) {}\n  get size() {\n    return this.a.length\n  }\n  get top() {\n    return this.a[0]\n  }\n  push(x: T) {\n    let i = this.a.length\n    while (i > 0) {\n      const p = (i - 1) >> 1\n      if (this.compare(this.a[p], x) <= 0) break\n      this.a[i] = this.a[p]\n      i = p\n    }\n    this.a[i] = x\n  }\n  pop() {\n    const root = this.top,\n      x = this.a.pop()!\n    if (this.size) {\n      let i = 0\n      while (2 * i + 1 < this.size) {\n        let j = 2 * i + 1\n        if (\n          j + 1 < this.size &&\n          this.compare(this.a[j + 1], this.a[j]) < 0\n        )\n          j++\n        if (this.compare(x, this.a[j]) <= 0) break\n        this.a[i] = this.a[j]\n        i = j\n      }\n      this.a[i] = x\n    }\n    return root\n  }\n}",
+  "lines": [
+   6,
+   13,
+   16,
+   16
+  ]
+ },
+ {
+  "code": "function pairs(\n  a: number[],\n  b: number[],\n  k: number,\n) {\n  const out: number[][] = [],\n    heap = new Heap<number[]>((x, y) => x[0] - y[0])\n  for (let i = 0; i < Math.min(k, a.length); i++) {\n    heap.push([a[i] + b[0], i, 0])\n  }\n  while (heap.size && k--) {\n    const [, i, j] = heap.pop()\n    out.push([a[i], b[j]])\n    if (j + 1 < b.length)\n      heap.push([a[i] + b[j + 1], i, j + 1])\n  }\n  return out\n}\nclass Heap<T> {\n  private a: T[] = []\n  constructor(\n    private compare: (x: T, y: T) => number,\n  ) {}\n  get size() {\n    return this.a.length\n  }\n  get top() {\n    return this.a[0]\n  }\n  push(x: T) {\n    let i = this.a.length\n    while (i > 0) {\n      const p = (i - 1) >> 1\n      if (this.compare(this.a[p], x) <= 0) break\n      this.a[i] = this.a[p]\n      i = p\n    }\n    this.a[i] = x\n  }\n  pop() {\n    const root = this.top,\n      x = this.a.pop()!\n    if (this.size) {\n      let i = 0\n      while (2 * i + 1 < this.size) {\n        let j = 2 * i + 1\n        if (\n          j + 1 < this.size &&\n          this.compare(this.a[j + 1], this.a[j]) < 0\n        )\n          j++\n        if (this.compare(x, this.a[j]) <= 0) break\n        this.a[i] = this.a[j]\n        i = j\n      }\n      this.a[i] = x\n    }\n    return root\n  }\n}",
+  "lines": [
+   5,
+   8,
+   12,
+   12
+  ]
+ },
+ {
+  "code": "class MedianFinder {\n  private low = new Heap<number>((a, b) => b - a)\n  private high = new Heap<number>((a, b) => a - b)\n  addNum(x: number) {\n    this.low.push(x)\n    this.high.push(this.low.pop())\n    if (this.high.size > this.low.size) {\n      this.low.push(this.high.pop())\n    }\n  }\n  findMedian() {\n    return this.low.size > this.high.size\n      ? this.low.top\n      : (this.low.top + this.high.top) / 2\n  }\n}\nclass Heap<T> {\n  private a: T[] = []\n  constructor(\n    private compare: (x: T, y: T) => number,\n  ) {}\n  get size() {\n    return this.a.length\n  }\n  get top() {\n    return this.a[0]\n  }\n  push(x: T) {\n    let i = this.a.length\n    while (i > 0) {\n      const p = (i - 1) >> 1\n      if (this.compare(this.a[p], x) <= 0) break\n      this.a[i] = this.a[p]\n      i = p\n    }\n    this.a[i] = x\n  }\n  pop() {\n    const root = this.top,\n      x = this.a.pop()!\n    if (this.size) {\n      let i = 0\n      while (2 * i + 1 < this.size) {\n        let j = 2 * i + 1\n        if (\n          j + 1 < this.size &&\n          this.compare(this.a[j + 1], this.a[j]) < 0\n        )\n          j++\n        if (this.compare(x, this.a[j]) <= 0) break\n        this.a[i] = this.a[j]\n        i = j\n      }\n      this.a[i] = x\n    }\n    return root\n  }\n}",
+  "lines": [
+   7,
+   5,
+   7,
+   11
+  ]
+ },
+ {
+  "code": "function binary(a: string, b: string) {\n  let i = a.length - 1,\n    j = b.length - 1,\n    carry = 0\n  const out: number[] = []\n  while (i >= 0 || j >= 0 || carry) {\n    const n =\n      Number(a[i--] ?? 0) +\n      Number(b[j--] ?? 0) +\n      carry\n    carry = n >> 1\n    out.push(n % 2)\n  }\n  return out.reverse().join('')\n}",
+  "lines": [
+   1,
+   11,
+   11,
+   11
+  ]
+ },
+ {
+  "code": "function reverseBits(n: number) {\n  let out = 0\n  for (let i = 0; i < 32; i++) {\n    out = (out << 1) | (n & 1)\n    n >>>= 1\n  }\n  return out >>> 0\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   3,
+   3,
+   6
+  ]
+ },
+ {
+  "code": "function weight(n: number) {\n  let count = 0\n  while (n) {\n    n &= n - 1\n    count++\n  }\n  return count\n}",
+  "lines": [
+   1,
+   4,
+   4,
+   6
+  ]
+ },
+ {
+  "code": "function single(a: number[]) {\n  let xor = 0\n  for (const x of a) {\n    xor ^= x\n  }\n  return xor\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   3,
+   5
+  ]
+ },
+ {
+  "code": "function single(a: number[]) {\n  const counts = Array<number>(32).fill(0)\n  for (const x of a)\n    for (let bit = 0; bit < 32; bit++) {\n      counts[bit] += (x >>> bit) & 1\n    }\n  let out = 0\n  for (let bit = 0; bit < 32; bit++) {\n    out |= counts[bit] % 3 << bit\n  }\n  return out\n}",
+  "lines": [
+   1,
+   1,
+   4,
+   8,
+   10
+  ]
+ },
+ {
+  "code": "function andRange(l: number, r: number) {\n  let shift = 0\n  while (l !== r) {\n    l >>>= 1\n    r >>>= 1\n    shift++\n  }\n  return l << shift\n}",
+  "lines": [
+   1,
+   5,
+   5,
+   7
+  ]
+ },
+ {
+  "code": "function palindrome(x: number) {\n  if (x < 0 || (x % 10 === 0 && x !== 0))\n    return false\n  let rev = 0\n  while (x > rev) {\n    rev = rev * 10 + (x % 10)\n    x = Math.floor(x / 10)\n  }\n  return x === rev || x === Math.floor(rev / 10)\n}",
+  "lines": [
+   3,
+   6,
+   6,
+   8
+  ]
+ },
+ {
+  "code": "function plusOne(a: number[]) {\n  for (let i = a.length - 1; i >= 0; i--) {\n    if (a[i] < 9) {\n      a[i]++\n      return a\n    }\n    a[i] = 0\n  }\n  return [1, ...a]\n}",
+  "lines": [
+   1,
+   6,
+   6,
+   3
+  ]
+ },
+ {
+  "code": "function zeros(n: number) {\n  let count = 0\n  for (let d = 5; d <= n; d *= 5) {\n    count += Math.floor(n / d)\n  }\n  return count\n}",
+  "lines": [
+   1,
+   3,
+   3,
+   5
+  ]
+ },
+ {
+  "code": "function sqrt(x: number) {\n  let l = 1,\n    r = x,\n    best = 0\n  while (l <= r) {\n    const m = Math.floor((l + r) / 2)\n    if (m * m <= x) {\n      best = m\n      l = m + 1\n    } else {\n      r = m - 1\n    }\n  }\n  return best\n}",
+  "lines": [
+   1,
+   10,
+   7,
+   7,
+   10,
+   13
+  ]
+ },
+ {
+  "code": "function pow(x: number, n: number): number {\n  if (n < 0) return pow(1 / x, -n) as number\n  let result = 1\n  while (n) {\n    if (n % 2) result *= x\n    x *= x\n    n = Math.floor(n / 2)\n  }\n  return result\n}",
+  "lines": [
+   2,
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ {
+  "code": "function maxPoints(points: number[][]) {\n  function gcd(a: number, b: number): number {\n    return b ? gcd(b, a % b) : a\n  }\n  let best = 1\n  for (let i = 0; i < points.length; i++) {\n    const slopes = new Map<string, number>()\n    for (let j = i + 1; j < points.length; j++) {\n      const dx = points[j][0] - points[i][0],\n        dy = points[j][1] - points[i][1],\n        d = gcd(dx, dy)\n      const key = dy / d + '/' + dx / d\n      const n = (slopes.get(key) ?? 1) + 1\n      slopes.set(key, n)\n      best = Math.max(best, n)\n    }\n  }\n  return best\n}",
+  "lines": [
+   4,
+   14,
+   14,
+   17
+  ]
+ },
+ {
+  "code": "function stairs(n: number) {\n  let a = 1\n  let b = 1\n  for (let i = 2; i <= n; i++) {\n    ;[a, b] = [b, a + b]\n  }\n  return b\n}",
+  "lines": [
+   1,
+   2,
+   4,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "function rob(nums: number[]) {\n  let take = 0,\n    skip = 0\n  for (const x of nums) {\n    ;[take, skip] = [skip + x, Math.max(take, skip)]\n  }\n  return Math.max(take, skip)\n}",
+  "lines": [
+   1,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "function wordBreak(s: string, words: string[]) {\n  const dp = new Set([0])\n  for (let i = 0; i < s.length; i++)\n    if (dp.has(i))\n      for (const w of words)\n        if (s.startsWith(w, i)) {\n          dp.add(i + w.length)\n        }\n  return dp.has(s.length)\n}",
+  "lines": [
+   1,
+   6,
+   6,
+   8
+  ]
+ },
+ {
+  "code": "function change(coins: number[], amount: number) {\n  const dp = Array<number>(amount + 1).fill(\n    Infinity,\n  )\n  dp[0] = 0\n  for (let i = 1; i <= amount; i++)\n    for (const c of coins)\n      if (c <= i) {\n        dp[i] = Math.min(dp[i], 1 + dp[i - c])\n      }\n  return isFinite(dp[amount]) ? dp[amount] : -1\n}",
+  "lines": [
+   4,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "code": "function lis(a: number[]) {\n  const tails: number[] = []\n  for (const x of a) {\n    let l = 0,\n      r = tails.length\n    while (l < r) {\n      const m = (l + r) >> 1\n      if (tails[m] < x) l = m + 1\n      else r = m\n    }\n    tails[l] = x\n  }\n  return tails.length\n}",
+  "lines": [
+   1,
+   10,
+   10,
+   10,
+   10,
+   10
+  ]
+ },
+ {
+  "code": "function minimum(a: number[][]) {\n  const dp = a.at(-1)!.slice()\n  for (let i = a.length - 2; i >= 0; i--)\n    for (let j = 0; j <= i; j++) {\n      dp[j] = a[i][j] + Math.min(dp[j], dp[j + 1])\n    }\n  return dp[0]\n}",
+  "lines": [
+   1,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ {
+  "code": "function minPath(a: number[][]) {\n  const dp = Array<number>(a[0].length).fill(\n    Infinity,\n  )\n  dp[0] = 0\n  for (const row of a)\n    row.forEach((x, j) => {\n      dp[j] =\n        x + Math.min(dp[j], dp[j - 1] ?? Infinity)\n    })\n  return dp.at(-1)!\n}",
+  "lines": [
+   4,
+   7,
+   7,
+   7,
+   10
+  ]
+ },
+ {
+  "code": "function paths(a: number[][]) {\n  const dp = Array<number>(a[0].length).fill(0)\n  dp[0] = 1\n  for (const row of a)\n    row.forEach((x, j) => {\n      if (x) {\n        dp[j] = 0\n      } else {\n        dp[j] += dp[j - 1] ?? 0\n      }\n    })\n  return dp.at(-1)!\n}",
+  "lines": [
+   2,
+   8,
+   6,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "code": "function longest(s: string) {\n  let start = 0,\n    len = 1\n  function expand(l: number, r: number) {\n    while (\n      l >= 0 &&\n      r < s.length &&\n      s[l] === s[r]\n    ) {\n      if (r - l + 1 > len) {\n        start = l\n        len = r - l + 1\n      }\n      l--\n      r++\n    }\n  }\n  for (let i = 0; i < s.length; i++) {\n    expand(i, i)\n    expand(i, i + 1)\n  }\n  return s.slice(start, start + len)\n}",
+  "lines": [
+   1,
+   4,
+   11,
+   4
+  ]
+ },
+ {
+  "code": "function interleave(\n  a: string,\n  b: string,\n  c: string,\n) {\n  if (a.length + b.length !== c.length) return false\n  const dp = Array<boolean>(b.length + 1).fill(\n    false,\n  )\n  dp[0] = true\n  for (let i = 0; i <= a.length; i++)\n    for (let j = 0; j <= b.length; j++) {\n      if (!i && !j) continue\n      const x = c[i + j - 1]\n      dp[j] =\n        (i > 0 && dp[j] && a[i - 1] === x) ||\n        (j > 0 && dp[j - 1] && b[j - 1] === x)\n    }\n  return dp[b.length]\n}",
+  "lines": [
+   9,
+   14,
+   14,
+   14,
+   18
+  ]
+ },
+ {
+  "code": "function distance(a: string, b: string) {\n  const dp = Array.from(\n    { length: a.length + 1 },\n    (_, i) =>\n      Array.from(\n        { length: b.length + 1 },\n        (_, j) => i + j,\n      ),\n  )\n  for (let i = 1; i <= a.length; i++)\n    for (let j = 1; j <= b.length; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1]\n      } else {\n        dp[i][j] =\n          1 +\n          Math.min(\n            dp[i - 1][j],\n            dp[i][j - 1],\n            dp[i - 1][j - 1],\n          )\n      }\n    }\n  return dp[a.length][b.length]\n}",
+  "lines": [
+   1,
+   12,
+   14,
+   12
+  ]
+ },
+ {
+  "code": "function profit(prices: number[]) {\n  let buy1 = -Infinity,\n    sell1 = 0,\n    buy2 = -Infinity,\n    sell2 = 0\n  for (const p of prices) {\n    buy1 = Math.max(buy1, -p)\n    sell1 = Math.max(sell1, buy1 + p)\n    buy2 = Math.max(buy2, sell1 - p)\n    sell2 = Math.max(sell2, buy2 + p)\n  }\n  return sell2\n}",
+  "lines": [
+   1,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "code": "function profit(k: number, prices: number[]) {\n  const buy = Array<number>(k + 1).fill(-Infinity),\n    sell = Array<number>(k + 1).fill(0)\n  for (const p of prices)\n    for (let i = 1; i <= k; i++) {\n      buy[i] = Math.max(buy[i], sell[i - 1] - p)\n      sell[i] = Math.max(sell[i], buy[i] + p)\n    }\n  return sell[k]\n}",
+  "lines": [
+   1,
+   5,
+   6,
+   5,
+   6
+  ]
+ },
+ {
+  "code": "function square(a: string[][]) {\n  let best = 0\n  const dp = Array<number>(a[0].length + 1).fill(0)\n  for (const row of a) {\n    let diag = 0\n    for (let j = 1; j <= row.length; j++) {\n      const above = dp[j]\n      dp[j] =\n        row[j - 1] === '1'\n          ? 1 + Math.min(diag, above, dp[j - 1])\n          : 0\n      diag = above\n      best = Math.max(best, dp[j])\n    }\n  }\n  return best * best\n}",
+  "lines": [
+   1,
+   12,
+   12,
+   12,
+   15
+  ]
+ }
+]

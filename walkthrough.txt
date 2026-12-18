@@ -1,0 +1,110 @@
+En büyük sayıyı ararken ilk elemanı geçici cevap seç. [3,7,2] için aday 3.|7 gelince aday 7 olur. 2 daha küçük, aday değişmez. Döngüden sonra 7 döndür. İçeride döndürseydin yalnız ilk turu görürdün.
+Üç çekmeceye 0,1,2 etiketi koy. Çekmece sayısı 3 ama son etiket 2.|Bir döngüyü i <= length ile yazarsan 3 etiketli olmayan çekmeceyi de açmaya çalışırsın. Boş girişte önce hangi değeri döndüreceğini belirle.
+Sekiz sayıdan en büyüğünü bulurken ilkini aday alıp yedi kez karşılaştır. On altı sayı için on beş karşılaştırma gerekir.|Girdi iki katına çıkınca iş de yaklaşık ikiye katlandı. n−1 için sabit farkı at. İki tam tarama da aynı sınıfta kalır.
+Bin siparişin toplamı için yalnız tek sayaç yeter. Tüm siparişleri ikinci bir listeye kopyalarsan bin ek kutu gerekir.|Girdi listesini iki kez sayma. Yeni ayrılan ve aynı anda yaşayan alanı ölç. Yalnızca toplam tutmak O(1), kopya O(n).
+Dört oyuncunun her birini dört oyuncuyla karşılaştır. İlk oyuncuda dört, tüm oyuncularda on altı işlem.|İki ayrı tur olsaydı yalnız sekiz işlem gerekirdi. Döngülerin iç içe mi ardışık mı olduğuna bak. Her iç döngü de tam tarama olmayabilir.
+Ziyaretçiler A,B,A. İlk A için kümeye bir kayıt ekle. B ikinci kayıt olur.|Son A zaten var, boyut iki kalır. Ziyaret sayısı üç, farklı ziyaretçi sayısı iki. Ziyaret adetleri için sayaç tablosu gerekir.
+Sepete elma, armut, elma ekleniyor. İlk elmada kayıt olmadığı için sayacı sıfırdan başlat.|Son elmada mevcut 1 değerini oku, 1 ekle ve aynı anahtara 2 yaz. Anahtar sayısı iki, ürün adedi üç.
+[1,4,6,9] içinde 10 arıyorsun. Uçlar hedefi veriyor. Hedef 7 olsaydı 9’un en küçük eşle bile fazla olduğunu bilirdin.|Sağı 6’ya çekince 1+6=7. Her hamlede elenen tarafı neden bir daha aramadığını açıkla. Bu kanıt sıralamaya bağlı.
+Sayaç 4 iken aynı tıklamada iki kez count+1 gönder. İki çağrı da aynı render içindeki 4’ü okur.|Kuyruğa 5 ve 5 gider. Güncelleme fonksiyonu kullansaydın ilk sonuç 5, ikinci 6 olurdu. Önceki duruma bağlı işlemi fonksiyonla ifade et.
+A ve B satırlarında düzenlenebilir alanlar var. Başa X ekleyince A artık ikinci sırada.|İndeks kimlikse React ilk satırın durumunu X ile ilişkilendirebilir. Kimlik olarak kayıt ID’si kullanırsan A yer değiştirse bile kendisi olarak kalır.
+[2,5,8,12,16] içinde 12’yi ara. Ortadaki 8 küçük olduğu için 8 ve öncesini ele.|[12,16] kaldı. Alt orta 12 hedef. Sınırı mid yerine mid+1 yapmak aynı indekste takılmanı önler.
+[4,2,6,1] içinde üçlü toplamları karşılaştır. İlk pencere 12.|Sağa kayınca 4 çıkar, 1 girer. Yeni toplam 9. Ortadaki 2 ile 6’yı tekrar toplamadın. Çok sayıda pencere için fark büyür.
+[3,1,5] için başlangıca sıfır koy. Birikimli toplamlar [0,3,4,9].|İndeks 1 ve 2 toplamını istiyorsan ilk üç elemandan ilkini çıkar. 9−3=6. Bir kere hesaplayıp tekrar kullanırsın.
+3! için 3×2! gerekir. 2! kendi sırasıyla 2×1! bekler. 1! temel durumdur.|1 döndükten sonra bekleyen işlemler ters sırada tamamlanır. 2×1=2, ardından 3×2=6. Temel duruma yaklaşmayan çağrı durmaz.
+Editörde önce yazı ekledin, sonra rengini değiştirdin. İşlemler sırayla yığına girer.|İlk geri almada renk değişimi çıkar. İkinci geri almada yazı çıkar. Son işlemi en hızlı bulmak istediğin için yığın uygundur.
+Yazıcıya A ve sonra B gönderildi. A işlenirken C geldi.|A çıkınca sıranın başı B’dir. C sona katılır. Büyük listelerde baştan sürekli kaydırma yerine baş indeksi tutabilirsin.
+A’nın komşuları B,C. İkisinden de D’ye ulaşılabiliyor. A’yı çıkar, B ve C’yi işaretleyip ekle.|B ile D’yi keşfet ve hemen işaretle. C tekrar D’yi kuyruğa koymaz. D iki kenar uzaklıktadır.
+A’dan B ve C’ye, B’den D’ye yol var. B dalını seçtiğinde C’yi beklet.|Önce D’ye kadar in, sonra B ve A’ya dönüp C’yi işle. Geri dönüş için çağrı yığını veya açık bir yığın kullanılır.
+320 piksel satırda iki adet 60 piksel buton var. Kullanılmayan alan 200 piksel.|space-between tüm boşluğu araya koyar. center iki kenara 100’er piksel bırakır. flex-direction değişirse ana eksen de değişir.
+600 piksel panelde 30 piksel sütun aralığı var. Önce aralığı çıkar, 570 piksel kaldı.|1fr 2fr üç paydır. Uygun minimum genişliklerde ilk sütun 190, ikincisi 380 piksel alır. Taşma varsa içeriğin minimum boyutuna bak.
+200 piksel karta her iki yanda 12 piksel padding ve 2 piksel kenarlık ekle.|content-box ile toplam 228 olur. border-box ile toplam 200 kalır ve içerik 172’ye iner. Mobilde yüzde 100 genişlikte bu fark taşma yaratır.
+Dar ekranda tek sütunla başla. İki kart ve boşlukları rahatça sığdırabildiğin noktayı bul.|768 pikselden itibaren iki sütun tanımlarsan 767’de eski, 768’de yeni kural çalışır. Her iki sınırı test et.
+Bir öğe yeni bir adrese gidiyorsa bağlantı, form kaydediyorsa buton seç.|Gerçek buton klavyeyle etkinleştirilebilir. Görünümü CSS ile değişse de davranışı korunur. Sadece tıklama eklenmiş bir kutu bunu otomatik sağlamaz.
+E-posta alanında örnek metin kullanıcı yazınca kaybolur. Kalıcı bir etiket oluştur.|Etiketin for değerini alanın benzersiz id değeriyle eşleştir. Etikete dokununca alan odaklanıyorsa ilişki çalışıyor.
+Diyalog açmadan önce hangi düğmeye basıldığını hatırla. Açılınca odağı pencerenin içine al.|Tab ile odağı içeride tut. Kapanınca tetikleyici hâlâ varsa ona geri dön. Kullanıcı listeyi baştan dolaşmaz.
+Sepete ürün eklendiğinde kullanıcı ürün listesinden ayrılmak istemez.|Önceden var olan nazik bildirim alanını güncelle. Ekran okuyucu sıradaki uygun anda mesajı okur. Her küçük güncellemede odağı taşıma.
+Aynı ürün kartını iki fiyatla göster. Üst bileşen her örneğe farklı değer gönderir.|Kart bu girdiden görünümü hesaplar. Fiyat değişikliğini kendisi girdiye yazmaz. Üste bir olay bildirir, güncel değer tekrar aşağı gelir.
+Arama alanının başlangıç değeri boş metin. Kullanıcı A tuşuna basınca olay yeni metni taşır.|Durumu A yaparsın. Yeni render hem alanı hem sonuç filtresini aynı değerden üretir. Durum güncellenmezse yazdığın karakter geri kaybolur.
+Bir panel ürün seçiyor, diğeri detay gösteriyor. İki ayrı seçili ürün kaydı tutarsan farklılaşabilirler.|Ortak üstte yalnız seçili ID tut. Seçim olayı yukarı, yeni ID iki panele aşağı gider. Böylece tek bilgi kaynağı kalır.
+Kart çerçevesinde bir yerde grafik, başka yerde form istiyorsun. Her tür için özel bir bayrak eklemek hızla karmaşıklaşır.|Çerçeve boşlukları ve kenarları yönetsin. İçeriği çağıran taraf geçsin. Aynı çerçeve içindeki bileşenin türünü bilmez.
+1011 sayısına sağdan sola 1,2,4,8 ağırlıklarını ver.|Bir olan basamakları topla. 8+2+1=11. Bir basamak sola kaydırmak taşma yoksa değeri ikiye katlar.
+checkout fonksiyonu total, o da tax çağırıyor. Her çağrı dönüş adresini ve yerel durumunu saklar.|Önce tax, sonra total, son olarak checkout tamamlanır. Çok derin çağrılar yığın sınırına ulaşabilir.
+A yaz, sıfır gecikmeli B zamanlayıcısı kur, C mikro görevini ekle ve D yaz.|Senkron bölüm A,D üretir. Ardından mikro görev C çalışır. Zamanlayıcı B sonraki uygun turda çalışır. Sıfır gecikme hemen demek değildir.
+İki değişken aynı nesneyi gösteriyor. Birini boşaltmak nesneyi erişilemez yapmaz.|Diğer referans da kaybolunca nesne temizlenmeye adaydır. Unutulmuş olay dinleyicileri referans tutarak bunu engelleyebilir.
+Bir sipariş ekranını yenilediğinde aynı detay tekrar okunur. Okuma isteği yeni sipariş oluşturmamalı.|Sunucu önce erişim yetkisini kontrol eder. Bulunan kaydı 200 ile döndürür. Kayıt yoksa 404 uygun olabilir.
+Sipariş gövdesi gönderildi ve yeni kayıt oluştu. Sunucu yeni kimliği ve 201 yanıtını üretti.|Ağ yanıtı kaybederse istemci oluşturma işleminin tamamlandığını bilemez. Güvenli tekrar için işlem anahtarı kullan.
+Kullanıcı önce a, hemen ardından ab aradı. İlk istek yavaşsa eski sonuçlar sonradan ekranı ezebilir.|Yeni aramada önceki sinyali iptal et. İptali kullanıcı hatası gibi gösterme. Gerekirse sadece son isteğin sonucunu kabul et.
+İlk yanıtta ürün bilgisi ve v7 etiketi var. Yeniden okurken istemci mevcut etiketi gönderir.|Sürüm değişmediyse 304 ile gövdeyi tekrar indirmezsin. Değiştiyse yeni gövdeyi ve etiketi sakla.
+Yüz siparişin yalnız ödenmiş olanlarını saymak istiyorsun. Önce status koşuluyla satırları ele.|Geriye 60 satır kaldıysa COUNT bu 60 satırı sayar. Grupların toplamına koşul koymak farklı bir aşamadır.
+A,A,B mağazalarına ait üç satış satırını düşün. Mağaza anahtarları iki grup oluşturur.|COUNT her grup için ayrı çalışır. A için 2, B için 1. Orijinal üç satır yerine iki özet satır döner.
+A müşterisinin iki siparişi var, B’nin yok. Müşterileri sol tablo yap.|A iki eşleşme üretir. B için tek satır ve boş sipariş alanı gelir. Sağ tabloyu WHERE içinde filtrelersen B yanlışlıkla kaybolabilir.
+Kaynak hesaptan 20 düştün, hedef güncellenirken hata aldın. İki değişiklik aynı işlemde olmalı.|Hata durumunda rollback ilk değişimi de geri alır. İkisi başarılıysa commit kalıcı hale getirir.
+Eski API full_name, yeni ekran name bekliyor. Her sayfada ayrı dönüşüm yapmak değişikliği yayar.|Servis sınırında tek dönüştürücü yaz. Ekrana daima name ver. API değişince yalnız dönüştürücü ve testi değişir.
+Sipariş hizmeti kendi posta istemcisini oluşturursa test gerçek posta gönderebilir.|Göndericiyi dışarıdan al. Testte çağrıları kaydeden sahte bir gönderici ver. Böylece iş kuralını ağdan bağımsız doğrula.
+Stok sayısı değişince liste ve sepet ayrı ayrı güncellenmeli. İkisi de değişim olayına abone olur.|Yayıncı yeni değeri her dinleyiciye iletir. Ekran kapanınca abonelik kaldırılmazsa eski dinleyiciler çalışmaya devam eder.
+İlk ürün okumasında anahtar yok. DB’den oku, önbelleğe yaz, yanıtı döndür.|İkinci okuma hızlıdır. Fiyat güncellendiğinde eski anahtarı sil veya güncelle. Aksi halde hız karşılığında eski veri sunarsın.
+İndirim fonksiyonuna 100 ve yüzde 20 ver. Beklenen sonuç 80. Ağ ve DB bu hesapta rol oynamaz.|Sonucu tek davranışla karşılaştır. Başarısızlık olursa önce hesap kuralına bak. Sıfır indirim için ayrı örnek ekle.
+Yeni kayıt oluşturma hizmetini test veritabanıyla çalıştır. Servisten kayıt kimliğini al.|Kaydı DB’den tekrar okuyup alanları karşılaştır. Yanlış sütun eşlemesi tek başına fonksiyon testinde fark edilmeyebilir.
+Kullanıcı olarak giriş yap, ürün seç, ödeme taklidiyle siparişi tamamla.|Son ekranda doğru sipariş numarasını ara. Bu akış birçok parçayı kapsadığından temel kullanıcı yolculuklarını seç.
+Kural en az sekiz karakter ise yedi reddedilmeli, sekiz ve dokuz kabul edilmeli.|Yalnız on iki karakter denemek yanlışlıkla > yerine >= kullanılması gibi eşik hatalarını göstermeyebilir.
+Boş dizide ilk öğe yok. Önce bu anlaşmayı belirle ve boşsa null döndür.|Normal akış artık en az bir öğe olduğunu bilir. [0] geçerli bir dizidir. İlk değerin doğruluğunu değil uzunluğu kontrol et.
+A=[1,2]. B’ye de A’nın referansını verirsen B’ye ekleme yapınca A da değişir.|Yeni bir dizi üretip 3 ekle. Önceki sürüm [1,2] kalır. İç içe nesneler için sığ kopyanın sınırlarını unutma.
+Tuşlar 0,100,180 ms anlarında geliyor. Bekleme 300 ms. İlk zamanlayıcıyı ikinci tuş iptal eder.|Üçüncü tuş ikinciyi iptal eder. Başka giriş yoksa arama en erken 480 ms anında bir kere yapılır.
+Ana sayfa açıldığında yönetim ekranına ait ağır bir grafik paketi gerekmiyor.|Paketi ayrı yükle. Kullanıcı sayfayı açınca yüklenme durumu göster. İlk indirme azalır, sonraki açılışta bekleme olabilir.
+10 kayıtta son indekse git. Ardından bir milyon kayıtta aynı işlemi düşün.|Adres doğrudan hesaplanır. Önceki kayıtları gezmediğin için okuma sayısı değişmez.
+Bir milyon kaydı doğrula, sonra hepsini dönüştür.|İki milyon adım vardır. Girdi iki katına çıkınca iş de iki katına çıkar.
+16 adayı yarıya indir. Sırasıyla 8,4,2,1 kalır.|32 adaydan başlarsan sadece bir adım eklenir. Bu yüzden büyük girdilerde etkilidir.
+Dört oyuncudan altı farklı çift çıkar. Sekiz oyuncuda 28 çift vardır.|Girdi iki katına çıkınca iş yaklaşık dört katına yaklaşır. 100 bin öğede başka yöntem ara.
+aabc ve abbc aynı uzunlukta ve aynı harf kümesine sahip.|İlkinde iki a, diğerinde bir a var. Sayaç farkı anagram olmadıklarını kanıtlar.
+[2,4,7,10] içinde 11 ara. 2+10 fazla, 10’u ele.|2+7 düşük, 2’yi ele. 4+7 hedefi verir. Her eleme aday sayısını azaltır.
+[3,6,2,9] üzerinde üçlü toplamlar 11 ve 17.|İlk toplamdan 3’ü çıkarıp 9 ekle. Ortak iki sayıya dokunma.
+[5,2,8] için P=[0,5,7,15]. İlk gün hariç toplamı bul.|15−5=10. Dizi değişirse sonraki ön toplamların da güncellenmesi gerekir.
+[2,6,9,12] içinde 9 ara. Orta 6 ise küçük tarafı geride bırak.|Yeni başlangıç 9’un indeksi olur. Aynı ortayı tekrar kontrol etmemek için sınırı ilerlet.
+[2,7] ve [3,5] başlarından küçük olan 2’yi al.|Şimdi 7 ile 3, sonra 7 ile 5 kıyaslanır. Kalan 7’yi ekle. Her öğe bir kez çıkar.
+Sıralı dizide daima ilk değeri pivot seç. Sol taraf boş, sağ taraf n−1 olur.|Her adımda yalnız bir eleman azalır. Rastgele pivot bu kötü dizilimin olasılığını düşürür.
+En iyi iki puan için [5,9] tut. 3 gelince kökten küçük olduğu için atla.|8 gelince 5’i çıkar. [8,9] kalır. Tüm geçmişi saklamadan sınırı biliyorsun.
+A→B→C listesinde A bağlantısını ters çevirirken önce B’yi sakla.|Önceki, şimdiki ve sıradaki düğümü kaydır. C→B→A oluşur, ek liste gerekmez.
+Kök 8, sol 3, sağ 12. 10 ararken 8’i geçip sağa dön.|12 büyük olduğu için sola git. Dengeli ağaçta az adım gerekir, tek tarafa uzanırsa doğrusal olabilir.
+A’dan B ve C’ye birer adım, C’den hedefe bir adım var.|Bütün birinci seviye komşuları ikinci seviyeden önce işlenir. İlk ulaşılan hedef en az kenarlı yoldadır.
+A’dan C’ye doğrudan 8, B üzerinden 2+3 maliyet var.|Önce B’nin 2 maliyeti kesinleşir. C için 8’i 5’e indir. Kenar sayısı tek başına yeterli değildir.
+09–12 toplantısı yerine 09–10 seçersen 10–11 ve 11–12 de sığar.|Erken bitiş sonraki seçeneklere yer bırakır. Kazanç ağırlıkları farklıysa bu kanıt yetmez.
+1 ve 2 basamaklı hamlelerle üçüncü basamağa 3 farklı yolla varılır.|Dördüncüye ya üçüncüden bir ya ikinciden iki adım atılır. 3+2=5. Alt sonuçları sakla.
+ABC harflerinde ilk seçimin A olsun. B ve C ile ABC’yi tamamla.|Geri dönüp B seçimini bırak, C’yi seç. ACB oluşur. Her dal kendi seçimlerini temizler.
+[6,2,6] içindeki 6’ları yan yana düşün. 6 XOR 6 sıfırdır.|0 XOR 2 geriye 2 bırakır. Bu yöntem diğer değerlerin çift sayıda görünmesine dayanır.
+Önce iptal edilen siparişleri WHERE ile ele. Kalanları müşteri bazında grupla.|Dört ve altı siparişli iki müşteri kaldıysa HAVING COUNT(*) >= 5 yalnız ikinciyi geçirir.
+İki müşteri var. Birinin üç siparişi var, diğerinin hiç yok.|LEFT JOIN dört satır üretir. İkinci müşteride COUNT(*) bir, COUNT(order.id) sıfır olur.
+A kullanıcısının iki kaydı aynı saniyede geldi. Sadece tarihe göre sıralamak belirsizdir.|İkinci ölçüt olarak id DESC ekle. Her kullanıcı için sıra 1 olanı dış sorgudan seç.
+100,100,90,80 ücretleri için yoğun sıralar 1,1,2,3 olur.|Normal RANK ise 1,1,3,4 verir. İkinci farklı ücreti ararken boşluksuz sırayı seç.
+Müşteri ve tarih sırasındaki bir rehberde önce müşteri bölümüne git.|Bu bölümde tarihe göre ararsın. Yalnız tarih filtresinde birçok bölüme bakmak gerekebilir. Sorgu planını ölç.
+Müşteri adını elli sipariş satırında tutarsan değişiklikte elli güncelleme gerekir.|Tek müşteri kaydı ve yabancı anahtar kullan. Ancak tarihsel fatura adresi gibi değişmemesi gereken alanları ayrıca değerlendir.
+A’dan 10 düştükten sonra B bulunamadı. İlk yazı tek başına kalırsa para kaybolur.|Aynı işlemde iki değişikliği başarısız say. Atomiklik eşzamanlılık problemlerinin tamamını çözmez.
+İki cihaz sürüm 5’i okudu. İlki kaydı güncelledi ve sürümü 6 yaptı.|İkinci cihaz 5 koşuluyla yazamaz. Yeni kaydı oku, farklı alanları birleştir ve tekrar dene.
+İki program aynı sayısal adresi kullanabilir. Her birinin sanal bellek eşlemesi farklıdır.|Veri geçirmek için açık bir iletişim yolu seç. Bir programın değişkeni otomatik olarak diğerinde görünmez.
+İki iş parçacığı aynı sipariş tablosuna bellekten erişiyor. Her birinin yerel çağrı durumu ayrı.|Paylaşılan nesne üzerinde eşzamanlı değişiklik varsa kritik bölgeyi koru.
+Sayaç 4. İki çalışan da 4 okuyor ve 5 yazıyor.|Beklenen 6 yerine 5 kaldı. Tek atomik artırma veya uygun kilit ile okuma ve yazmayı birlikte koru.
+Bir çalışan A sonra B, diğeri B sonra A kilidini almaya çalışır.|İkisine de önce A sonra B kuralını uygula. Böylece döngüsel bekleme oluşamaz.
+Tarayıcı site adının IP adresini önce önbellekte arar. Yoksa çözümleyiciye sorar.|Ad çözümleme başarısız olursa HTTP isteği sunucuya ulaşmayabilir. Uygulama loglarında iz olmamasının bir nedeni budur.
+Bağlantıda sertifika adı ve güven zinciri kontrol edilir. Taraflar oturum anahtarları üzerinde anlaşır.|Ağdaki veri korunur. Sunucuya ulaştığında erişim kontrolü hâlâ uygulamanın sorumluluğudur.
+Bir kişi kendi 41 numaralı siparişini görüntüleyebiliyor. Adresteki kimliği 42’ye değiştiriyor.|Sunucu 42’nin sahibini de kontrol etmeli. Sadece giriş yapılmış olması başka birinin kaydına izin vermez.
+Ödeme sunucusu tahsilatı yaptı ancak istemci zaman aşımı gördü.|Aynı işlem anahtarıyla tekrar geldiğinde saklanan sonucu döndür. Yeni anahtar yeni ödeme anlamına gelebilir.
+Dört sunucu saniyede toplam 800 istek alır. Birinin sağlık kontrolü başarısız olur.|Kalan üç örneğin her biri ortalama 267 istek alır. Arıza payı için kapasite bırak.
+Fiyat 100 iken önbelleğe yazıldı, DB fiyatı 90 oldu.|Anahtarı geçersiz kılmazsan kullanıcı eski fiyatı görebilir. Ödeme sırasında tutarı yetkili kaynaktan doğrula.
+Dakikada 300 iş geliyor ama yalnız 240 iş bitiyor.|On dakikada 600 iş birikir. Kuyruk iş yükünü zamana yayar ama tek başına kapasite yaratmaz.
+Müşteri kimliğine göre dört bölüme dağıt. Müşteri 8 ve 12 aynı bölüme gelir.|Biri aşırı trafik üretirse bölüm ısınır. Dağılımı yalnız kayıt sayısıyla ölçme.
+Paylaşılan dalda hatalı değişiklikten sonra iki kişi daha commit ekledi.|Geçmişi silmeden hatalı değişikliği tersine çevir. Yeni commit’in sonraki değişikliklerle uyumunu test et.
+Derleme sonucu tek imaj üret. Test ve üretime aynı sürümü gönder.|Ortam ayarlarını çalışırken ver. Böylece test edilen paket ile dağıtılan paket aynı kalır.
+Bir değişiklik geldiğinde bağımlılıkları kur, derle ve testleri çalıştır.|Test bozulursa birleştirmeyi durdur. Başarı bu değişikliğin otomatik olarak üretime çıktığı anlamına gelmez.
+Yeni sürüm trafiğin yüzde beşini alıyor. Eski sürümde hata yüzde bir, yenide yüzde yedi.|Dağıtımı büyütmeden durdur. Yeterli örnekle aynı zaman aralığındaki sürümleri karşılaştır.
+Uygulama başladı ama yerel veriyi hâlâ hazırlıyor. Süreç yaşıyor fakat istek alamıyor.|Hazırlık kontrolü geçene kadar trafik gönderme. Hazır olmaması tek başına yeniden başlatma nedeni değildir.
+Süreç var ancak kilitlenmiş ve kendi sağlık kontrolüne yanıt veremiyor.|Eşik aşılırsa yeniden başlat. Geçici dış servis arızalarını buna bağlarsan gereksiz yeniden başlatma döngüsü oluşabilir.
+Yüz isteği hızlarına göre diz. İlk 95 hızlı olsa bile en yavaş beşi kullanıcıları zorlayabilir.|p95’i p99 ve hata oranıyla birlikte incele. Ortalama tek başına bu kuyruğu gizleyebilir.
+Yeni sürüm eski bir sütunu kaldırdıysa eski kod geri döndüğünde o sütunu arayabilir.|Önce uyumluluğu kontrol et. Şemayı kademeli değiştirerek güvenli geri dönüş alanı bırak.
+Sepet istemcisi ürün 7 ve miktar 2 gönderir. Tarayıcıdaki birim fiyat değiştirilebilir.|Sunucu yetkili fiyattan toplamı hesaplar. Başarılı cevap sipariş kimliğini ve nihai tutarı taşır.
+Bir mobil istemci miktarı metin veya negatif sayı gönderebilir. Şemada tür ve aralık tanımla.|Geçersiz gövdeyi ödeme başlatmadan reddet. Alan adını belirten hata cevabı istemcinin doğru mesajı göstermesini sağlar.
+Web ve çağrı merkezi aynı ürünü satıyor. İndirim kuralları iki arayüzde ayrı olursa zamanla farklılaşır.|İki giriş de aynı sipariş hizmetini çağırsın. İndirim ve stok denetimini bu akışta test et.
+Sipariş ekranı yalnız kimlikle kayıt istiyor. Ayrıntılı SQL’i HTTP işleyicisine dağıtma.|Depolama bileşeni satırı alan nesnesine dönüştürsün. Servis bulunamayan sipariş durumunu ayrıca yönetsin.
+İki cihaz aynı ödeme anahtarını aynı anda gönderdi. İkisi de ön kontrolde kayıt görmeyebilir.|Benzersiz kısıt ikinci yazıyı engeller. Aynı anahtarın aynı isteğe ait olduğunu doğrulayıp önceki sonucu oku.
+Sipariş kaydı yazıldıktan hemen sonra süreç çökerse mesaj hiç gönderilmeyebilir.|Olayı siparişle aynı işlemde sakla. İşçi sonra yayınlasın. Tekrar teslim ihtimaline karşı alıcı aynı olayı iki kez uygulamamalı.
+Bir servis geçici olarak yoğun. Bin istemci aynı anda tekrar denerse yük yeniden yükselir.|Beklemeyi artır, küçük rastgele farklar ekle ve bir sınırda dur. Kalıcı doğrulama hatasını tekrar deneme.
+İstemci siparişin bir saniye sürdüğünü söylüyor. API, DB ve ödeme servisi aynı iz kimliğini taşır.|Sıralı çağrılarda ödeme adımı 900 ms ise önce onu incele. Paralel adımlarda süreleri doğrudan toplamak yanıltır.

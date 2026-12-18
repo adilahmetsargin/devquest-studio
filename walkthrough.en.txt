@@ -1,0 +1,110 @@
+Find the largest value in [3, 7, 2]. Start with 3.|Replace 3 with 7 and ignore 2. Return 7 after the loop. Returning inside it would stop after the first pass.
+Three drawers have labels 0, 1 and 2.|The count is 3 but index 3 does not exist. Use i < length and decide what empty input should return.
+A list grows from 100 to 200 names. You inspect every name once.|The work doubles. This is O(n) even if each check takes several instructions.
+Compare a running sum with a copy of every value.|The sum needs one variable. A copy grows with the input, so it takes O(n) extra space.
+Count positive numbers in [2, −1, 4].|Start at zero, increment for 2 and 4, then return 2. Check that the loop advances even on negative values.
+Three visits come from users A, B and A.|Adding A twice to a set still leaves only A and B. The set size counts distinct visitors.
+Count the letters in tea and then read another t.|Look up t, add one and store 2. A missing letter starts at zero.
+Find a pair totaling 9 in [1, 3, 6, 10].|1 + 10 is too large, then 1 + 6 is too small. Moving inward finds 3 + 6.
+A button must increment a counter twice in one click.|Queue two updates using the previous value. Each update receives the result of the one before it.
+Insert a task before two existing editable tasks.|Stable task IDs keep edits attached to the right tasks. Position keys can attach an edit to the new row.
+Find 7 in [1, 3, 5, 7, 9].|The midpoint is 5. Discard it and everything smaller. The remaining range contains 7.
+Compare adjacent windows of size two in [2, 5, 4].|The first sum is 7. Subtract 2 and add 4 to get 9 without rescanning.
+Build cumulative totals [0, 2, 7, 11] for [2, 5, 4].|To sum indices 1 through 2, subtract the earlier prefix. 11 − 2 gives 9.
+Compute factorial of 3 using smaller calls.|Stop at 1. Returning through the calls gives 2 × 1 and then 3 × 2. Each call must approach the stopping condition.
+Open a folder and then a subfolder. Press Back twice.|The subfolder closes first. A stack removes the most recently added item first.
+Requests A, B and C enter a single waiting line.|A leaves first. Enqueue at the back and dequeue at the front to preserve arrival order.
+A connects to B and C. B connects to D.|A queue visits both immediate neighbors before D. Mark nodes when queued to avoid duplicates.
+Explore a directory containing nested folders.|Finish one branch before moving to its sibling. Recursion or an explicit stack remembers where to resume.
+Arrange a logo and a menu in a horizontal header.|Use space-between along the main axis and center along the cross axis to align their heights.
+Place six cards in three equal columns.|Three equal tracks place three cards per row. Gaps sit between tracks without adding outer margins.
+A box is 100 pixels wide with 10 pixels of padding on each side.|Content-box expands to 120 pixels. Border-box keeps the total at 100 and leaves 80 for content.
+A phone shows one column. A wider screen has room for two.|Start with one column and switch at the width where both cards fit comfortably.
+A clickable icon submits a form.|A real submit button supplies keyboard behavior. Give an icon-only button an accessible name.
+A form asks for an email address.|Connect the label to the input ID. Clicking the label focuses the field and its name remains available after typing.
+A settings button opens a modal.|Move focus into the modal, keep keyboard navigation inside and return focus to the button on close.
+Saving a draft finishes in the background.|Update a polite live region with a short confirmation so screen readers announce it without moving focus.
+The same avatar component displays two users.|Pass each name and image as props. The parent selects the data and the child renders it.
+A search field also drives a live result count.|Store the field value in state and update it on change. Both the input and count now use the same value.
+Two sibling panels share a selected date.|Store the date in their common parent. Pass the value and change handler to each panel.
+A dialog can contain either a form or a warning.|Let the dialog provide the layout and accept children. Each caller supplies its own content.
+Read binary 1011 from right to left.|The active places contribute 1, 2 and 8. Their sum is 11 in decimal.
+Function A calls B, which calls C.|C returns first, then B, then A. Each suspended call retains its local state.
+Schedule a timer and a resolved promise, then log a message.|The synchronous message appears first. The promise callback runs before the next timer task.
+A long-lived listener closes over a large object.|Removing the last reference to the listener can make the object collectible. Leaving the listener registered can retain it.
+A client requests the details of order 42.|GET retrieves a representation. Repeating the request should not create another order.
+A checkout form creates an order.|POST sends the order data. A retry may create a duplicate unless the service recognizes repeated requests.
+A user types a new search while the previous request is pending.|Abort the stale request and handle cancellation separately from an actual connection failure.
+A browser already has a product page with tag v3.|Send the tag with If-None-Match. A 304 response lets the browser reuse the unchanged representation.
+List only paid orders.|WHERE filters individual rows before grouping. Unpaid rows never enter the totals.
+Calculate revenue for each store.|Group orders by store ID and sum each group. Each store with matching orders contributes one row.
+Show customers including those with no orders.|Start from customers and left join orders. Missing order columns become NULL.
+Move 20 from one account to another.|Debit and credit inside one transaction. Roll back both if the second write fails.
+A vendor returns amounts in cents while your UI expects dollars.|Convert at the integration boundary so every screen receives the same internal representation.
+A notification service needs a mail sender.|Pass in the sender. Tests can use a recording substitute without sending real email.
+Several widgets display the same changing price.|Subscribers receive updates when the price changes. Unsubscribe widgets when removed.
+A product lookup misses the cache.|Read the database, cache the value and return it. Later reads can reuse it until expiry or invalidation.
+Test a function that adds tax to a price.|Use a fixed price and rate, then compare with an exact expected amount. No browser or database is required.
+Save an order through a repository and read it back.|A real test database exposes mapping and constraint failures that a mocked repository can hide.
+A shopper adds an item and completes checkout.|Drive the browser through the whole flow and verify an order confirmation appears.
+A coupon requires a total of at least 50.|Test 49.99, 50 and 50.01. The middle case catches an accidental strict comparison.
+A function expects a nonempty list.|Handle empty input before accessing the first item. The main path can then assume a value exists.
+Change one task in a React list.|Create a new list and replace the changed object. Keep the prior snapshot intact for comparison.
+A user types five letters rapidly.|Restart a short timer after each keystroke. Send one search after typing pauses.
+A chart is visible only when a reports panel opens.|Load its module on demand and show a loading state while it arrives.
+Read the last item of a million-element array.|The index follows from length. One indexed lookup does not grow with the list.
+Check whether any value in an unsorted list is negative.|The first value might match, but in the worst case all n values must be checked.
+Search a sorted range of 1,024 possible positions.|Ten halvings reduce it to one candidate. Doubling the range adds one halving.
+Compare every user against every other user.|Doubling the users roughly quadruples the number of pairs, even if each pair is checked only once.
+Which letter occurs most often in banana?|Increment a counter per letter. The final counts are a = 3, n = 2 and b = 1.
+Check whether level reads the same backward.|Match l with l and e with e. The pointers meet at v without a mismatch.
+Find the longest substring without repeats in abba.|On the second b, skip past the first b. Keep the left edge from moving backward when a repeats.
+Answer many range sums over the same sales records.|Build a leading zero and cumulative totals once. Each later range needs only a subtraction.
+Find the first version with a regression.|If the midpoint fails, keep it in the search. If it passes, discard it and all earlier versions.
+Sort [4, 1, 3, 2] by splitting and merging.|Sort the halves into [1, 4] and [2, 3]. Repeatedly choose the smaller front to rebuild sorted order.
+Partition [4, 1, 3, 2] around 3.|Place 1 and 2 before the pivot and 4 after it. Recurse on each side. Poor pivots can produce quadratic work.
+Keep the three highest scores seen so far.|Use a min-heap of size three. Its root is the smallest retained score and the next candidate for eviction.
+Remove B from A → B → C when A is known.|Set A’s next link to C. Finding A may require a scan even though changing the link is constant time.
+Search for 6 in a search tree rooted at 8 with left child 4.|Move left at 8 and right at 4. Search cost depends on height, which can become linear in a skewed tree.
+Find the fewest transfers between stations with equal edge costs.|Expand one layer at a time. The first visit to a station gives its minimum number of edges.
+A direct route costs 9. Two connecting roads cost 2 and 3.|Process the cheapest tentative distance first. The indirect route improves 9 to 5. Edge costs must be nonnegative.
+Schedule the largest number of non-overlapping meetings.|Take the compatible meeting ending earliest. Its finish leaves at least as much room for later meetings.
+Count ways to climb four steps, taking one or two at a time.|The last move came from step three or two. Add their cached counts, 3 and 2, to get 5.
+Build a seating order with two people who cannot sit together.|Try a seat, reject a conflicting prefix immediately and undo the choice before trying the next person.
+All numbers except one occur twice in [5, 2, 5].|XOR cancels equal pairs in any order. The result is 2.
+Find stores with more than ten paid orders.|Filter paid rows with WHERE, group by store and apply HAVING to the count.
+Count orders for every customer, including customers with none.|Left join and count a non-null order ID. COUNT(*) would also count the unmatched placeholder row.
+Return the latest event per device.|Partition by device and sort by time descending with an ID tie-breaker. Keep row number one in an outer query.
+Rank scores 100, 100 and 90 without leaving gaps.|Both top scores receive rank 1. The next distinct score receives rank 2.
+Search orders by customer and then by a time range.|A composite index starting with customer ID and then time can narrow the scan. Check the query plan and account for write cost.
+A customer address appears on many editable records.|Keep a single current address referenced by ID. Preserve a separate snapshot if invoices require historical addresses.
+An order write succeeds but inventory reservation fails.|One transaction can roll back both database changes so no partial order remains.
+Two editors load version 7 of a document.|Update only where the version is still 7. After one save increments it, the other must resolve a conflict.
+Two running applications each hold a variable named count.|Their virtual address spaces are normally separate. Sharing data requires an explicit communication mechanism.
+Two workers in the same process update a shared table.|Threads share process memory but have their own stacks. Coordinate access to shared mutable data.
+Two workers both read 10, increment it and write 11.|One increment disappears. An atomic increment or protected critical section produces 12.
+Worker A holds lock X and waits for Y. Worker B holds Y and waits for X.|Acquire locks in one consistent order to prevent this circular wait.
+A browser needs the address for a domain name.|A resolver checks cached records or queries DNS. The record lifetime limits how long a cached answer can be reused.
+A browser connects to a secure checkout page.|It verifies the server certificate and establishes shared session keys. Encryption and integrity checks protect traffic in transit.
+A signed-in user requests another customer’s invoice.|Verify permission for that specific invoice on the server. Identity alone does not grant access.
+A payment succeeds but the response is lost.|Retry with the same operation key. A service that records the result can return it without charging again.
+Three healthy instances serve requests and one stops responding.|A load balancer routes new traffic to healthy instances after its checks detect the failure.
+A price changes while an older value is cached.|Invalidate or update the cached entry and choose a lifetime that bounds acceptable staleness.
+Checkout creates a receipt email job.|A worker processes it asynchronously. Acknowledge after success and handle repeat delivery safely.
+Distribute customer records across several database nodes.|A shard key directs lookups to a node. A very active customer can overload one shard.
+A faulty commit has already been shared.|Revert creates a new commit that undoes its changes while preserving shared history.
+A service runs locally but fails on a different machine.|Package the runtime and dependencies into an image. Start containers from the same image digest across environments.
+A pull request changes a shared library.|Run automated build and test checks on the change to catch integration failures early.
+Release a new version to five percent of traffic.|Compare errors and latency with the previous version. Expand only if the results remain healthy.
+A server is running but still warming its cache.|Keep it out of the traffic pool until it is ready. A temporary readiness failure need not restart it.
+A process is stuck and cannot recover without a restart.|A failed liveness check can trigger a restart. Avoid tying it to a temporary external outage.
+Sort 100 request durations from fastest to slowest.|Using nearest rank, p95 is the 95th duration. The slowest five requests can be substantially slower.
+A release causes a sudden increase in errors.|Restore a known working version and verify recovery. Confirm that database changes remain compatible with the old code.
+A mobile client expects a numeric price field.|Changing its type can break existing clients. Document the schema and plan a compatible migration.
+A request asks to order a negative quantity.|Reject invalid types and ranges at the server boundary before changing stock.
+A checkout must validate inventory, calculate totals and save an order.|Coordinate these steps in a service so HTTP handlers and background jobs use the same business rules.
+A service needs to load a customer by ID.|Hide query details behind a repository method. The service can work with the returned domain data.
+Two requests try to register the same email at once.|A database unique constraint resolves the race. Handle the rejected insert with a clear conflict response.
+An order must be saved and an event published.|Write the order and an outbox entry in one transaction. A publisher retries delivery and consumers handle duplicates.
+Many clients retry after a brief outage.|Increase the delay between attempts and add random jitter. Cap retries and repeat only operations safe to retry.
+A slow checkout crosses the gateway, order service and database.|Propagate a trace ID and inspect the spans. Their timing reveals which dependency accounts for the delay.

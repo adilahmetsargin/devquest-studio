@@ -18,7 +18,7 @@ export default function Studio({id,title,t,notes,save}){
  },[key])
  useEffect(()=>{let v=view.current;if(v.state.doc.toString()!==code)v.dispatch({changes:{from:0,to:v.state.doc.length,insert:code}})},[code])
  return <div className="studio" onKeyDown={e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();launch()}}}>
- <div className="tools"><select aria-label="Language" disabled={busy} value={ts?'ts':'js'} onChange={e=>{localStorage.dqTS=e.target.value==='ts';T(e.target.value==='ts')}}><option value="js">JavaScript</option><option value="ts">TypeScript</option></select>
+ <div className="tools"><select aria-label={t('Programlama dili','Language')} disabled={busy} value={ts?'ts':'js'} onChange={e=>{localStorage.dqTS=e.target.value==='ts';T(e.target.value==='ts')}}><option value="js">JavaScript</option><option value="ts">TypeScript</option></select>
  <button disabled={busy} onClick={()=>{if(confirm(t('Bu dildeki kod sıfırlansın mı?','Reset code for this language?')))save(key,start)}}><RotateCcw/>{t('Sıfırla','Reset')}</button>
  <button disabled={busy} className="primary" onClick={launch}><Play/>{busy?'…':cases.length?t('Testleri çalıştır','Run tests'):t('Çalıştır','Run')}</button></div>
  <div ref={host}/><div className="results">
